@@ -607,6 +607,27 @@
       "key": "wecantbeatthemelonmuskpubliclyconcededdefeatintheaimodelrace",
       "occasion": "AI 모델 경쟁과 xAI 현황에 대한 머스크 본인의 공개 발언 및 직원 대상 발언",
       "remark": "「우리는 그들을 이길 수 없다」며 AI 모델 경쟁에서 뒤처졌음을 인정했고, GPU 자원을 낭비하는 사람은 해고하겠다고 경고했다."
+    },
+    {
+      "date": "2026-11-29",
+      "person": "일론 머스크",
+      "key": "elonmusksaysoverloadingoneaibotisamistakewantsuserstobuildte",
+      "occasion": "Grok 에이전트 활용에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "AI 봇 하나에 일을 몰아주는 것은 실수이며, 사람 회사처럼 Grok 에이전트 팀을 꾸려야 한다고 말했다."
+    },
+    {
+      "date": "2026-11-29",
+      "person": "일론 머스크",
+      "key": "elonmuskandgoogledeepmindsdemishassabisfloathallmonitortypea",
+      "occasion": "AI 군집 감독 AI에 대한 머스크와 데미스 허사비스의 공개 대화(SNS 글로 추정)",
+      "remark": "AI 군집을 감시하는 복도 감독관 같은 AI를 두자는 구상을 제시했다."
+    },
+    {
+      "date": "2026-11-29",
+      "person": "일론 머스크",
+      "key": "elonmuskbrandsrivalcloudgiantsslowpokesandhyposcalerswhilesa",
+      "occasion": "경쟁 클라우드 기업과 SpaceX AI 컴퓨팅 임대에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "경쟁 클라우드 업체들을 느림보와 하이포스케일러로 부르며, 구글이 SpaceX의 컴퓨팅을 더 빌리는 데 관심을 보였다고 말했다."
     }
   ]
 }
