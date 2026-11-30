@@ -734,6 +734,24 @@
       "company": "OpenAI",
       "occasion": "OpenAI, 투자자에게 경쟁 AI 5개사 투자 자제 요청",
       "key": "openaiaskedinvestorstosteerclearofxaianthropicandthreeothern"
+    },
+    {
+      "date": "2026-11-30",
+      "company": "SpaceX",
+      "occasion": "스페이스X 40억 달러 회사채 발행 착수 보도",
+      "key": "spcxstockinfocusspacextoreportedlylaunch4bbondsalethisweek"
+    },
+    {
+      "date": "2026-11-30",
+      "company": "Anthropic",
+      "occasion": "블랙스톤의 앤트로픽 630억 달러 칩 계약 금융 지원 보도",
+      "key": "blackstonefinances63billionchipdealforanthropic"
+    },
+    {
+      "date": "2026-11-30",
+      "company": "OpenAI",
+      "occasion": "OpenAI 상장 시점 2027년으로 연기 보도(WSJ)",
+      "key": "openaiplanstowaituntil2027tolistwsjreportsascognitionandelev"
     }
   ]
 }
