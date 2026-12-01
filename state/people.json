@@ -642,6 +642,13 @@
       "key": "billackmansaysusstocksmayriseashedgefundsresumebuying",
       "occasion": "미국 증시 전망과 헤지펀드 매수 재개에 대한 애크먼 본인의 공개 발언(SNS 글로 추정)",
       "remark": "헤지펀드가 매수를 재개하면서 미국 증시가 오를 수 있다고 말했다."
+    },
+    {
+      "date": "2026-12-01",
+      "person": "일론 머스크",
+      "key": "elonmusksayshesheardanailabmayhavecrackedtheencryptionthatpr",
+      "occasion": "AI 연구소의 암호 해독 가능성에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "한 AI 연구소가 인터넷을 보호하는 암호(RSA-2048)를 풀었을 수 있다는 얘기를 들었다고 말했다."
     }
   ]
 }
