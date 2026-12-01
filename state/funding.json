@@ -752,6 +752,12 @@
       "company": "OpenAI",
       "occasion": "OpenAI 상장 시점 2027년으로 연기 보도(WSJ)",
       "key": "openaiplanstowaituntil2027tolistwsjreportsascognitionandelev"
+    },
+    {
+      "date": "2026-12-01",
+      "company": "OpenAI",
+      "occasion": "OpenAI 200억 달러 투자 유치 난항(FT 보도)",
+      "key": "openaistrugglestoclose20billionfundraiseasinvestordoubtsgrow"
     }
   ]
 }
