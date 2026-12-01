@@ -380,3 +380,9 @@ youtube:
   channels: ["@BG2Pod", "@DwarkeshPatel", "@joincolossus", "@a16z", "@NoPriorsPodcast", "@AcquiredFM",
              "@allin", "@20VC", "@stanfordgsb", "@StanfordOnline", "@SemiAnalysis", "@lexfridman"]
   extra_queries: ["Altimeter Brad Gerstner", "Apoorv Agrawal AI", "AI capex interview", "data center power interview"]
+
+# ---------- 에펨코리아 주식 게시판 이슈 (매일 08:07) ----------
+community:
+  max_items: 10                 # 화제 + 소수 의견 합쳐서
+  pick_model: claude-haiku-5-5  # 글 목록에서 후보 고르기
+  model: claude-sonnet-5-5      # 본문 읽고 정리
