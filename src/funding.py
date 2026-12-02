@@ -24,7 +24,7 @@ import re
 import sys
 
 from common import html_escape, load_config, load_state, save_state, notify_error_once
-from news import ask_claude_json, google_news, llm_available, send_long
+from news import ask_claude_schema, ask_claude_json, google_news, llm_available, send_long
 from thirteenf import sec_get
 
 COUNTED = {"회사채", "전환사채", "보통주", "우선주", "IPO", "지분투자"}
@@ -368,10 +368,20 @@ def plan_statements(cfg, st, today, since):
               "제외: 이미 끝난 개별 채권·주식 발행 소식 자체(가격 확정·발행 완료), 애널리스트·언론의 추측·평가, 주가 기사, 동명이인.\n"
               "같은 발표·같은 보도는 기사 1개만. 아래 '이미 보낸 것'과 같은 발표는 제외.\n"
               f"[이미 보낸 것]\n{json.dumps(already, ensure_ascii=False)}\n\n"
-              f'출력: [{{"company": 회사, "id": 기사 id, "kind": "{PLAN_KINDS}", "official": true/false, '
-              '"occasion": "어떤 발표인지 짧게 (중복 확인용)", "summary": "한국어 1~2문장, 숫자 그대로"}] — 없으면 [].\n\n'
+              "결과는 items 목록으로 제출. 해당하는 게 없으면 빈 목록.\n\n"
               + json.dumps(payload, ensure_ascii=False))
-    picks = ask_claude_json(prompt, max_tokens=2000) or []
+    schema = {"type": "object", "properties": {"items": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "company": {"type": "string", "description": "회사 이름 (목록에 있는 그대로)"},
+            "id": {"type": "integer", "description": "기사 id"},
+            "kind": {"type": "string", "enum": PLAN_KINDS.split("|")},
+            "official": {"type": "boolean", "description": "회사가 직접 밝혔으면 true, 언론 보도면 false"},
+            "occasion": {"type": "string", "description": "어떤 발표인지 짧게 (중복 확인용)"},
+            "summary": {"type": "string", "description": "한국어 1~2문장, 숫자 그대로"}},
+        "required": ["company", "id", "kind", "official", "occasion", "summary"]}}},
+        "required": ["items"]}
+    picks = (ask_claude_schema(prompt, schema, max_tokens=2000, name="plan_mentions") or {}).get("items") or []
     res, occs = [], set()
     for p in picks:
         n, i = p.get("company"), p.get("id")

@@ -104,12 +104,16 @@ def llm_available():
 USAGE = {}  # 모델별 사용 토큰 {model: [입력, 출력]}
 
 
-def ask_claude(prompt, system="", max_tokens=3000, model=None):
+def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
+    """tool={"name","description","input_schema"}를 주면 그 형식으로만 답하게 강제하고 dict를 돌려줌 (JSON 깨짐 없음)."""
     model = model or os.environ.get("CLAUDE_MODEL") or "claude-sonnet-5-5"
     body = {"model": model, "max_tokens": max_tokens,
             "messages": [{"role": "user", "content": prompt}]}
     if system:
         body["system"] = system
+    if tool:
+        body["tools"] = [tool]
+        body["tool_choice"] = {"type": "tool", "name": tool["name"]}
     for attempt in range(3):
         r = requests.post("https://api.anthropic.com/v1/messages", json=body, timeout=180, headers={
             "x-api-key": os.environ["ANTHROPIC_API_KEY"],
@@ -121,6 +125,11 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None):
             u = USAGE.setdefault(model, [0, 0])
             u[0] += j.get("usage", {}).get("input_tokens", 0)
             u[1] += j.get("usage", {}).get("output_tokens", 0)
+            if tool:
+                for b in j["content"]:
+                    if b.get("type") == "tool_use":
+                        return b.get("input") or {}
+                raise RuntimeError(f"형식 강제 답이 없음: {str(j)[:300]}")
             return "".join(b.get("text", "") for b in j["content"])
         print(f"claude error {r.status_code}: {r.text[:300]}", file=sys.stderr)
         if r.status_code in (429, 500, 502, 503, 529):
@@ -171,6 +180,12 @@ def _parse_json(text):
             return json.loads(fixed)
         except json.JSONDecodeError:
             return json.loads(_escape_inner_quotes(fixed))
+
+
+def ask_claude_schema(prompt, schema, system="", max_tokens=3000, model=None, name="answer"):
+    """정해진 형식(JSON 스키마)으로만 답받기. 형식 오류가 생길 수 없음."""
+    return ask_claude(prompt, system, max_tokens, model=model,
+                      tool={"name": name, "description": "결과를 이 형식으로 제출", "input_schema": schema})
 
 
 def ask_claude_json(prompt, system="", max_tokens=3000, model=None):
