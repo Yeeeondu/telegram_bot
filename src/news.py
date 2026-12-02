@@ -34,7 +34,11 @@ def _strip(html):
 
 def fetch_rss(url, timeout=30):
     """RSS/Atom → [{title, link, date(datetime|None), desc, source}]"""
-    r = requests.get(url, headers={"User-Agent": UA}, timeout=timeout)
+    for attempt in range(3):  # 구글 뉴스가 연속 요청을 잠시 막을 때(429) 쉬었다가 다시
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=timeout)
+        if r.status_code != 429:
+            break
+        time.sleep(15 * (attempt + 1))
     r.raise_for_status()
     root = ET.fromstring(r.content)
     out = []
@@ -112,8 +116,11 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
     if system:
         body["system"] = system
     if tool:
+        # 이 모델은 도구 강제 선택(tool_choice=tool)을 지원하지 않아 auto로 두고, 도구로 제출하라고 지시
         body["tools"] = [tool]
-        body["tool_choice"] = {"type": "tool", "name": tool["name"]}
+        body["tool_choice"] = {"type": "auto"}
+        body["system"] = ((system + "\n\n") if system else "") + \
+            f"결과는 반드시 '{tool['name']}' 도구를 한 번 호출해서 제출하라. 일반 글로 답하지 마라."
     for attempt in range(3):
         r = requests.post("https://api.anthropic.com/v1/messages", json=body, timeout=180, headers={
             "x-api-key": os.environ["ANTHROPIC_API_KEY"],
@@ -129,7 +136,11 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
                 for b in j["content"]:
                     if b.get("type") == "tool_use":
                         return b.get("input") or {}
-                raise RuntimeError(f"형식 강제 답이 없음: {str(j)[:300]}")
+                text = "".join(b.get("text", "") for b in j["content"])
+                try:  # 도구 대신 글로 답했으면 JSON으로 읽어 봄
+                    return _parse_json(text)
+                except Exception:  # noqa: BLE001
+                    raise RuntimeError(f"형식에 맞는 답이 없음: {text[:300]}")
             return "".join(b.get("text", "") for b in j["content"])
         print(f"claude error {r.status_code}: {r.text[:300]}", file=sys.stderr)
         if r.status_code in (429, 500, 502, 503, 529):

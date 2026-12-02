@@ -22,6 +22,7 @@ import html
 import json
 import re
 import sys
+import time
 
 from common import html_escape, load_config, load_state, save_state, notify_error_once
 from news import ask_claude_schema, ask_claude_json, google_news, llm_available, send_long
@@ -337,6 +338,7 @@ def plan_news(company, hours=26):
                     for i in google_news(q, lang, hours=hours)[:20]]
         except Exception as e:  # noqa: BLE001
             print(f"{company['name']} 계획 뉴스 실패: {e}", file=sys.stderr)
+        time.sleep(1.5)  # 구글 뉴스 연속 요청 제한(429) 피하기
     seen, res = set(), []
     for i in out:
         k = re.sub(r"\W+", "", i["title"].lower())[:60]
