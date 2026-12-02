@@ -1,5 +1,13 @@
 {
-  "done": {},
+  "done": {
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/stealthgas-gass-q3-2026-earnings-call-transcript/": "2026-12-01",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/chagee-cha-q3-2026-earnings-call-transcript/": "2026-12-01",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/citi-trends-ctrn-q3-2026-earnings-call-transcript/": "2026-12-01",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/addex-adxn-q3-2026-earnings-call-transcript/": "2026-12-01",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/vestis-vsts-q4-2026-earnings-call-transcript/": "2026-12-01",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/heidmar-hmr-q3-2026-earnings-call-transcript/": "2026-12-01",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/trx-gold-trx-q4-2026-earnings-call-transcript/": "2026-12-01"
+  },
   "index": {
     "CDLR": [
       {
@@ -75,6 +83,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/01/citi-trends-ctrn-q2-2026-earnings-call-transcript/",
         "date": "2026-09-01",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/citi-trends-ctrn-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
       }
     ],
     "BMO": [
@@ -151,6 +164,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/01/ncino-ncno-q2-2027-earnings-call-transcript/",
         "date": "2026-09-01",
         "q": "Q2 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/ncino-ncno-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-02",
+        "q": "Q3 2027"
       }
     ],
     "SMTC": [
@@ -287,6 +305,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/02/ooma-ooma-q2-2027-earnings-call-transcript/",
         "date": "2026-09-02",
         "q": "Q2 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/ooma-ooma-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-02",
+        "q": "Q3 2027"
       }
     ],
     "GASS": [
@@ -294,6 +317,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/02/stealthgas-gass-q2-2026-earnings-call-transcript/",
         "date": "2026-09-02",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/stealthgas-gass-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
       }
     ],
     "HAFN": [
@@ -325,6 +353,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/04/chagee-cha-q2-2026-earnings-call-transcript/",
         "date": "2026-09-04",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/chagee-cha-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
       }
     ],
     "CANG": [
@@ -332,6 +365,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/07/cango-cang-q2-2026-earnings-call-transcript/",
         "date": "2026-09-07",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/cango-cang-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
       }
     ],
     "MDT": [
@@ -363,6 +401,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/08/nio-nio-q2-2026-earnings-call-transcript/",
         "date": "2026-09-08",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/nio-nio-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
       }
     ],
     "SBSW": [
@@ -389,6 +432,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/08/mongodb-mdb-q2-2027-earnings-call-transcript/",
         "date": "2026-09-08",
         "q": "Q2 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/mongodb-mdb-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-02",
+        "q": "Q3 2027"
       }
     ],
     "CRDO": [
@@ -610,6 +658,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/amber-ambr-q2-2026-earnings-call-transcript/",
         "date": "2026-09-09",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/amber-ambr-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
       }
     ],
     "IOT": [
@@ -1315,6 +1368,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/11/copart-cprt-q4-2026-earnings-call-transcript/",
         "date": "2026-09-11",
         "q": "Q4 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/copart-cprt-q1-2027-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q1 2027"
       }
     ],
     "MNY": [
@@ -1647,6 +1705,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/28/addex-adxn-q2-2026-earnings-call-transcript/",
         "date": "2026-09-28",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/addex-adxn-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
       }
     ],
     "IDT": [
@@ -23224,6 +23287,69 @@
         "date": "2026-11-27",
         "q": "Q3 2026"
       }
+    ],
+    "RBRK": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/rubrik-rbrk-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2027"
+      }
+    ],
+    "BMA": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/banco-macro-bma-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
+      }
+    ],
+    "NNE": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/nano-nuclear-nne-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q4 2026"
+      }
+    ],
+    "BOSC": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/bos-bosc-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
+      }
+    ],
+    "VSTS": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/vestis-vsts-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q4 2026"
+      }
+    ],
+    "HMR": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/heidmar-hmr-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
+      }
+    ],
+    "TRX": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/trx-gold-trx-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q4 2026"
+      }
+    ],
+    "TCOM": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/01/tripcom-tcom-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-01",
+        "q": "Q3 2026"
+      }
+    ],
+    "CRNC": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/cerence-crnc-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-02",
+        "q": "Q4 2026"
+      }
     ]
   },
   "full_months": [
@@ -23231,6 +23357,21 @@
     "2026-10"
   ],
   "spend": {
-    "2026Q4": 0.0
+    "2026Q4": 0.0421
+  },
+  "fail": {
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/cango-cang-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/nio-nio-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/copart-cprt-q1-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/amber-ambr-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/rubrik-rbrk-q3-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/banco-macro-bma-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/bos-bosc-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/nano-nuclear-nne-q4-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/01/tripcom-tcom-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/02/ncino-ncno-q3-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/02/ooma-ooma-q3-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/02/mongodb-mdb-q3-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/02/cerence-crnc-q4-2026-earnings-call-transcript/": 1
   }
 }
