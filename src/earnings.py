@@ -190,12 +190,24 @@ def screen(text, model):
     return [int(i) for i in (res.get("ids") or []) if str(i).isdigit()]
 
 
-def extract(cur, cur_text, prev, prev_text, model):
-    prev_part = (f"\n\n[직전 분기 콜: {prev['q']}, {prev['date']}]\n{prev_text}" if prev_text
-                 else "\n\n[직전 분기 콜 원문 없음]")
+def extract(cur, cur_text, prev, prev_text, model, nums_text="", prev_nums=""):
+    prev_part = (f"\n\n[직전 분기 콜: {prev['q']}, {prev['date']}]\n{prev_text}\n[직전 분기 콜의 수치 발언]\n{prev_nums}"
+                 if prev_text else "\n\n[직전 분기 콜 원문 없음]")
     res = ask_claude_json(
-        f"{CRITERIA}\n\n회사: {cur['company']}\n[이번 콜: {cur['q']}, {cur['date']}]\n{cur_text}{prev_part}\n\n"
+        f"{CRITERIA}\n\n회사: {cur['company']}\n[이번 콜: {cur['q']}, {cur['date']}]\n{cur_text}\n"
+        f"[이번 콜의 수치 발언 (마진·비용·투자 등)]\n{nums_text}{prev_part}\n\n"
         "이번 콜에서 3가지 중 하나에 해당하는 발언을 뽑으세요. 같은 이야기는 하나로 합치고 최대 5개.\n"
+        "- ②는 AI에 쓰는 돈·자원의 방향(GPU·서버·클라우드·토큰 비용, AI 모델 개발 투자, AI 예산 등. 예: 핀터레스트처럼 "
+        "모델 개발과 컴퓨팅 지출을 늘림). 너무 엄격하게 거르지 말고 회사가 AI 투자를 늘리거나 줄인다고 말하면 포함.\n"
+        "- ③은 어떤 식으로든 AI를 써서 좋아지거나 나빠진 것은 모두 포함 (예: 에어비앤비 고객지원, 듀오링고 콘텐츠 제작처럼 "
+        "컴퓨팅 투자와 상관없이 AI 활용으로 비용·속도·매출·마진·생산성이 바뀐 것). 'AI 도구 도입·개발' 발언도 효과를 말하면 ③.\n"
+        "- 같은 원문 문장을 두 항목에 겹쳐 쓰지 마세요.\n"
+        "- numbers: 이 항목과 관련된 수치를 원문(수치 발언 포함)에서 찾아 짧게. 무엇이 얼마나 개선·악화됐는지, "
+        "투자·비용이 얼마인지, 가능하면 전년 동기·직전 분기 대비 변화까지. "
+        "bp(베이시스포인트)는 %p로 바꿔 적으세요 (100bp = 1%p, 110bp = 1.1%p). "
+        "예: '매출총이익률 39.2% (전년 대비 +1.1%p), 매출총이익 +8%', 'CAPEX 올해 $210B (작년 $150B 대비 +40%)'. "
+        "AI 덕분이라고 회사가 직접 연결한 수치와 단순 실적 수치는 구분해 적고(예: '회사 설명: AI 배분 시스템 영향'), "
+        "원문에 수치가 전혀 없으면 '수치 언급 없음'.\n"
         "- topic: 1, 2, 3 중 하나\n"
         "- tag: ①이면 '순조' 또는 '방해', ②이면 '확대'·'유지'·'축소', ③이면 '개선' 또는 '악화'\n"
         "- who: 말한 사람 이름과 직책(짧게, 예: 'Marvin Ellison CEO')\n"
@@ -204,9 +216,29 @@ def extract(cur, cur_text, prev, prev_text, model):
         "  예: '직전 분기(8/5)에는 CAPEX $190B 예상 → 이번에 $210B로 상향', '직전 분기에는 생산성 +20% 개선 예상'.\n"
         "  직전 분기 원문에 같은 항목이 없으면 '직전 분기 콜에는 관련 언급 없음'. 원문 자체가 없으면 ''.\n"
         "  직전 분기 원문에 없는 숫자를 지어내지 마세요.\n"
-        '형식: {"items": [{"topic": 1, "tag": "방해", "who": "...", "ko": "...", "compare": "..."}]}',
-        max_tokens=2500, model=model)
+        "  compare에도 가능하면 직전 분기 수치와 이번 수치를 나란히 적으세요.\n"
+        '형식: {"items": [{"topic": 1, "tag": "방해", "who": "...", "ko": "...", "numbers": "...", "compare": "..."}]}',
+        max_tokens=3000, model=model)
     return [i for i in (res.get("items") or []) if i.get("ko") and str(i.get("topic")) in "123"]
+
+
+NUM = re.compile(r"\d[\d,.]*\s?(%|percent|bps?|basis points|billion|million|thousand|x\b)|\$\s?\d", re.I)
+METRIC = re.compile(r"margin|cost|expense|capex|capital expenditure|spend|productivity|efficien|headcount|"
+                    r"revenue|sales|conversion|retention|engagement|tokens?|compute|inventory|turn|savings|opex", re.I)
+
+
+def numeric_paras(paras, roles, exclude, cap=9000):
+    """수치가 들어 있는 경영진 발언(마진·비용·CAPEX·생산성 등) — 개선 폭·투자 금액을 숫자로 적기 위해 같이 보냄."""
+    ids, total = [], 0
+    for i, p in enumerate(paras):
+        if i in exclude or p["speaker"] == "Operator":
+            continue
+        if NUM.search(p["text"]) and METRIC.search(p["text"]):
+            total += len(p["text"])
+            if total > cap:
+                break
+            ids.append(i)
+    return numbered(paras, ids, roles)
 
 
 def prev_call(st, ticker, date):
@@ -230,14 +262,17 @@ def process(entry, st, cfg):
     ctx = sorted({j for i in hits for j in (i - 1, i, i + 1) if 0 <= j < len(tr["paras"])})
     cur = {"company": tr["company"], "q": entry["q"], "date": entry["date"]}
     cur_text = numbered(tr["paras"], ctx, tr["roles"])
-    prev, prev_text = prev_call(st, entry["ticker"], entry["date"]), ""
+    nums_text = numeric_paras(tr["paras"], tr["roles"], set(ctx))
+    prev, prev_text, prev_nums = prev_call(st, entry["ticker"], entry["date"]), "", ""
     if prev:
         try:
             pt = read_transcript(prev["url"])
-            prev_text = numbered(pt["paras"], prefilter(pt["paras"], cap=15000), pt["roles"])
+            pids = prefilter(pt["paras"], cap=15000)
+            prev_text = numbered(pt["paras"], pids, pt["roles"])
+            prev_nums = numeric_paras(pt["paras"], pt["roles"], set(pids), cap=6000)
         except Exception as e:
             print(f"직전 분기 원문 실패 {prev['url']}: {e}", file=sys.stderr)
-    items = extract(cur, cur_text, prev, prev_text, cfg["model"])
+    items = extract(cur, cur_text, prev, prev_text, cfg["model"], nums_text, prev_nums)
     if not items:
         return None
     return {"company": tr["company"], "ticker": entry["ticker"], "q": entry["q"],
@@ -257,6 +292,8 @@ def render(r):
         head = f'{MARK.get(tag, "•")} {TOPIC.get(str(it["topic"]), "")} {tag}'
         who = f' — {html_escape(it["who"])}' if it.get("who") else ""
         lines.append(f'{head}: “{html_escape(it["ko"])}”{who}')
+        if it.get("numbers"):
+            lines.append(f'   📊 {html_escape(it["numbers"])}')
         if it.get("compare"):
             lines.append(f'   ({html_escape(it["compare"])})')
     lines.append(f'<a href="{html_escape(r["url"])}">원문</a>')
