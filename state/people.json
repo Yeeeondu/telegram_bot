@@ -649,6 +649,20 @@
       "key": "elonmusksayshesheardanailabmayhavecrackedtheencryptionthatpr",
       "occasion": "AI 연구소의 암호 해독 가능성에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "한 AI 연구소가 인터넷을 보호하는 암호(RSA-2048)를 풀었을 수 있다는 얘기를 들었다고 말했다."
+    },
+    {
+      "date": "2026-12-03",
+      "person": "빌 애크먼",
+      "key": "billackmanwarnsthefedisabouttomakeanothermistakeasfedgoverno",
+      "occasion": "연준 이사의 50bp 인상 주장에 대한 애크먼 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "\"연준이 또 다른 실수를 저지르려 한다\"고 경고했다."
+    },
+    {
+      "date": "2026-12-03",
+      "person": "일론 머스크",
+      "key": "elonmusksaysspacexandnvidias1100poundaidatacenterinspacewill",
+      "occasion": "SpaceX·엔비디아 궤도 AI 데이터센터에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "SpaceX와 엔비디아의 우주 AI 데이터센터가 지금보다 훨씬 가벼워질 것이라고 말했다."
     }
   ]
 }
