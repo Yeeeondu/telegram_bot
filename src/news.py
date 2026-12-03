@@ -121,8 +121,8 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
         body["tool_choice"] = {"type": "auto"}
         body["system"] = ((system + "\n\n") if system else "") + \
             f"결과는 반드시 '{tool['name']}' 도구를 한 번 호출해서 제출하라. 일반 글로 답하지 마라."
-    for attempt in range(3):
-        r = requests.post("https://api.anthropic.com/v1/messages", json=body, timeout=180, headers={
+    for attempt in range(4):
+        r = requests.post("https://api.anthropic.com/v1/messages", json=body, timeout=300, headers={
             "x-api-key": os.environ["ANTHROPIC_API_KEY"],
             "anthropic-version": "2023-06-01",
             "content-type": "application/json",
@@ -141,7 +141,14 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
                     return _parse_json(text)
                 except Exception:  # noqa: BLE001
                     raise RuntimeError(f"형식에 맞는 답이 없음: {text[:300]}")
-            return "".join(b.get("text", "") for b in j["content"])
+            text = "".join(b.get("text", "") for b in j["content"])
+            if not text.strip() and attempt < 3:
+                # 모델이 생각(thinking)에 토큰을 다 써서 답이 비는 경우: 한도를 늘려 다시
+                kinds = [b.get("type") for b in j["content"]]
+                print(f"빈 답 (stop_reason={j.get('stop_reason')}, 블록={kinds}) → 토큰 한도 늘려 다시", file=sys.stderr)
+                body["max_tokens"] = min(body["max_tokens"] * 2 + 2000, 32000)
+                continue
+            return text
         print(f"claude error {r.status_code}: {r.text[:300]}", file=sys.stderr)
         if r.status_code in (429, 500, 502, 503, 529):
             time.sleep(20 * (attempt + 1))

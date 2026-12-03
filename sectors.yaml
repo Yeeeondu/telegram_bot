@@ -55,7 +55,7 @@ AI 하드웨어·인프라:
   # 전력반도체 (800V·SiC·GaN·전원 모듈)
   MPWR: Monolithic Power
   NVTS: Navitas
-  ON: onsemi
+  "ON": onsemi
   WOLF: Wolfspeed
   STM: STMicro
   VICR: Vicor

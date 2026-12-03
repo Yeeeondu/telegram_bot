@@ -186,7 +186,7 @@ def screen(text, model):
     res = ask_claude_json(
         f"{CRITERIA}\n\n아래는 어닝콜 원문에서 단어로 추린 문단입니다(번호 포함).\n"
         "위 3가지 중 하나에 확실히 해당하는 '경영진 발언' 문단 번호만 고르세요. 없으면 빈 목록.\n"
-        '형식: {"ids": [번호, ...]}\n\n' + text, max_tokens=300, model=model)
+        '형식: {"ids": [번호, ...]}\n\n' + text, max_tokens=1500, model=model)
     return [int(i) for i in (res.get("ids") or []) if str(i).isdigit()]
 
 
