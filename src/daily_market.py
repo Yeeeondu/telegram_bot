@@ -217,20 +217,60 @@ NAVER = "https://finance.naver.com"
 SKIP_NAME = re.compile(r"스팩|우$|우B$|우C$|\d우[B]?$|\(전환\)|ETN|KODEX|TIGER|KBSTAR|ARIRANG|HANARO|KOSEF|ACE |SOL |RISE |PLUS |TIMEFOLIO|1Q ", re.I)
 
 
-def kr_universe():
+def _universe_mobile():
+    """네이버 증권 모바일 API (JSON)."""
+    out = {}
+    for mkt in ("KOSPI", "KOSDAQ"):
+        for page in range(1, 40):
+            r = requests.get(f"https://m.stock.naver.com/api/stocks/marketValue/{mkt}",
+                             params={"page": page, "pageSize": 100}, headers=H, timeout=30)
+            if page == 1:
+                print(f"모바일 API {mkt} HTTP {r.status_code}: {r.text[:150]!r}")
+            try:
+                rows = r.json().get("stocks") or []
+            except ValueError:
+                break
+            if not rows:
+                break
+            for x in rows:
+                code, name = x.get("itemCode", ""), (x.get("stockName") or "").strip()
+                if re.fullmatch(r"\d{6}", code) and x.get("stockEndType", "stock") == "stock" and not SKIP_NAME.search(name):
+                    out[code] = name
+            time.sleep(0.2)
+    return out
+
+
+def _universe_desktop():
+    """네이버 금융 시가총액 페이지 (HTML)."""
     out = {}
     for sosok in (0, 1):
         for page in range(1, 60):
-            r = requests.get(f"{NAVER}/sise/sise_market_sum.naver", params={"sosok": sosok, "page": page}, headers=H, timeout=30)
+            r = requests.get(f"{NAVER}/sise/sise_market_sum.naver", params={"sosok": sosok, "page": page},
+                             headers={**H, "Referer": NAVER + "/"}, timeout=30)
             r.encoding = "euc-kr"
-            found = re.findall(r'href="/item/main\.naver\?code=(\d{6})" class="tltle">([^<]+)</a>', r.text)
-            new = [(c, n.strip()) for c, n in found if c not in out]
+            if page == 1:
+                print(f"시총 페이지 {sosok} HTTP {r.status_code}, 길이 {len(r.text)}: {r.text[:150]!r}")
+            found = re.findall(r'code=(\d{6})"[^>]*>([^<]+)</a>', r.text)
+            new = [(c, n.strip()) for c, n in found if c not in out and n.strip()]
             if not new:
                 break
             for c, n in new:
                 if not SKIP_NAME.search(n):
                     out[c] = n
             time.sleep(0.2)
+    return out
+
+
+def kr_universe():
+    for fn in (_universe_mobile, _universe_desktop):
+        try:
+            out = fn()
+        except Exception as e:  # noqa: BLE001
+            print(f"{fn.__name__} 실패: {e}", file=sys.stderr)
+            out = {}
+        print(f"{fn.__name__}: {len(out)}개")
+        if len(out) >= 1000:
+            return out
     return out
 
 
