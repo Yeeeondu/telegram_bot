@@ -279,7 +279,11 @@ def fchart(code, count):
                      params={"symbol": code, "timeframe": "day", "count": count, "requestType": 0}, headers=H, timeout=30)
     out = []
     for d, o, h, lo, c, v in re.findall(r'data="(\d{8})\|([\d.]+)\|([\d.]+)\|([\d.]+)\|([\d.]+)\|(\d*)"', r.text):
-        out.append({"d": f"{d[:4]}-{d[4:6]}-{d[6:]}", "o": float(o), "h": float(h), "l": float(lo), "c": float(c),
+        c = float(c)
+        if c <= 0:
+            continue  # 거래정지 등 값이 0인 날은 뺌
+        o, h, lo = (float(o) or c), (float(h) or c), (float(lo) or c)  # 시가·고가·저가가 0으로 온 날은 종가로 채움
+        out.append({"d": f"{d[:4]}-{d[4:6]}-{d[6:]}", "o": o, "h": max(h, c), "l": min(lo, c), "c": c,
                     "v": float(v or 0)})
     return out
 
@@ -389,7 +393,11 @@ def kr():
         if a[-1]["d"] != day:
             continue  # 거래정지 등
         prev_ath = ath.get(code) or (max(y["h"] for y in a[:-1]) if first else None)
-        s = scan_one(a, prev_ath if not first else None, rule)  # 처음 실행 때는 역사적 신고가 판정 안 함 (기록 쌓는 중)
+        try:
+            s = scan_one(a, prev_ath if not first else None, rule)  # 처음 실행 때는 역사적 신고가 판정 안 함 (기록 쌓는 중)
+        except Exception as e:  # noqa: BLE001  한 종목 오류로 전체가 멈추지 않게
+            print(f"{code} 계산 실패: {e}", file=sys.stderr)
+            s = {}
         ath[code] = max(prev_ath or 0, max(y["h"] for y in a[-1:]))
         for k, v in s.items():
             if k == "_rs5":
