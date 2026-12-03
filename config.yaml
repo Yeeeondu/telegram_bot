@@ -386,3 +386,33 @@ community:
   max_items: 10                 # 화제 + 소수 의견 합쳐서
   pick_model: claude-haiku-5-5  # 글 목록에서 후보 고르기
   model: claude-sonnet-5-5      # 본문 읽고 정리
+
+# ---------- 장 마감 후 시장 정리 (미국 07:03, 한국 16:33) ----------
+daily_market:
+  # 테마 ETF (티커: 이름) — 당일·연초대비 등락. 더하거나 빼도 됨
+  themes:
+    QTUP: 양자
+    ARKG: 유전자편집
+    OZEM: 비만치료
+    SHLD: 방산테크
+    DRNZ: 드론
+    NCLD: 네오클라우드
+    GASZ: 가스발전
+  # 시총 상위 종목 한글 이름 (없으면 영문 이름)
+  us_names: {AAPL: 애플, NVDA: 엔비디아, GOOGL: 알파벳 Class A, GOOG: 알파벳 Class C, MSFT: 마이크로소프트, AMZN: 아마존,
+             TSM: TSMC ADR, SPCX: 스페이스X, TSLA: 테슬라, META: 메타, AVGO: 브로드컴, ANT: 앤트로픽, LLY: 일라이 릴리,
+             BRK.B: 버크셔 해서웨이 B, WMT: 월마트, SKHY: SK하이닉스 ADR, JPM: JP모건, MU: 마이크론 테크놀로지, V: 비자,
+             AMD: AMD, XOM: 엑슨모빌, JNJ: 존슨앤드존슨, MA: 마스터카드, ABBV: 애브비, ASML: ASML 홀딩 ADR, COST: 코스트코,
+             PLTR: 팔란티어 테크놀로지스, CVX: 셰브론, KO: 코카콜라, PG: P&G, CSCO: 시스코, HD: 홈디포, MRK: 머크,
+             GE: GE 에어로스페이스, BAC: 뱅크오브아메리카, PANW: 팔로 알토 네트웍스, ORCL: 오라클, UNH: 유나이티드헬스 그룹,
+             INTC: 인텔, NVS: 노바티스, PM: 필립 모리스 인터내셔널, AZN: 아스트라제네카, HSBC: HSBC, SHEL: 셸, TM: 토요타,
+             RTX: RTX, MS: 모건스탠리, CAT: 캐터필러, AMAT: 어플라이드 머티어리얼즈, AMGN: 암젠, RY: 캐나다왕립은행,
+             TMO: 써모 피셔 사이언티픽, TXN: 텍사스 인스트루먼트, SAP: SAP, ANET: 아리스타 네트웍스, LRCX: 램 리서치,
+             NFLX: 넷플릭스, CRWD: 크라우드스트라이크, WFC: 웰스파고, GS: 골드만삭스, LIN: 린데, IBM: IBM, MUFG: 미쓰비시UFJ,
+             DELL: 델, DIS: 디즈니, GEV: GE 버노바, GILD: 길리어드, AXP: 아메리칸 익스프레스, BABA: 알리바바, APH: 암페놀, VZ: 버라이즌}
+  kr_rules:
+    min_value: 1000000000        # 신호 대상 최소 당일 거래대금 10억원
+    min_value_big: 3000000000    # 거래대금 신호는 30억원 이상만
+    min_value_rs: 5000000000     # 상대강도 순위는 20일 평균 거래대금 50억원 이상만
+    max_per_section: 25
+    rs_top: 20
