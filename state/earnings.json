@@ -60,7 +60,11 @@
     "https://www.fool.com/earnings/call-transcripts/2026/12/03/hovnanian-hov-q4-2026-earnings-call-transcript/": "2026-12-03",
     "https://www.fool.com/earnings/call-transcripts/2026/12/03/royal-bank-ry-q4-2026-earnings-call-transcript/": "2026-12-03",
     "https://www.fool.com/earnings/call-transcripts/2026/12/03/td-bank-td-q4-2026-earnings-call-transcript/": "2026-12-03",
-    "https://www.fool.com/earnings/call-transcripts/2026/12/03/salesforce-crm-q3-2027-earnings-call-transcript/": "2026-12-03"
+    "https://www.fool.com/earnings/call-transcripts/2026/12/03/salesforce-crm-q3-2027-earnings-call-transcript/": "2026-12-03",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/03/victorias-secret-vsxy-q3-2026-earnings-call-transcript/": "2026-12-03",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/03/caleres-cal-q3-2026-earnings-call-transcript/": "2026-12-03",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/03/science-apps-saic-q3-2027-earnings-call-transcript/": "2026-12-03",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/03/dollar-general-dg-q3-2026-earnings-call-transcript/": "2026-12-03"
   },
   "index": {
     "CDLR": [
@@ -945,6 +949,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/vsco-vsxy-q2-2026-earnings-call-transcript/",
         "date": "2026-09-09",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/03/victorias-secret-vsxy-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-03",
+        "q": "Q3 2026"
       }
     ],
     "BBCP": [
@@ -1209,6 +1218,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/caleres-cal-q2-2026-earnings-call-transcript/",
         "date": "2026-09-09",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/03/caleres-cal-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-03",
+        "q": "Q3 2026"
       }
     ],
     "SUNB": [
@@ -23637,6 +23651,20 @@
         "date": "2026-12-03",
         "q": "Q4 2026"
       }
+    ],
+    "SAIC": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/03/science-apps-saic-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-03",
+        "q": "Q3 2027"
+      }
+    ],
+    "DG": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/03/dollar-general-dg-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-03",
+        "q": "Q3 2026"
+      }
     ]
   },
   "full_months": [
@@ -23644,7 +23672,7 @@
     "2026-10"
   ],
   "spend": {
-    "2026Q4": 1.2872
+    "2026Q4": 1.3056
   },
   "fail": {
     "https://www.fool.com/earnings/call-transcripts/2026/12/01/cango-cang-q3-2026-earnings-call-transcript/": 2,
