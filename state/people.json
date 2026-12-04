@@ -663,6 +663,34 @@
       "key": "elonmusksaysspacexandnvidias1100poundaidatacenterinspacewill",
       "occasion": "SpaceX·엔비디아 궤도 AI 데이터센터에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "SpaceX와 엔비디아의 우주 AI 데이터센터가 지금보다 훨씬 가벼워질 것이라고 말했다."
+    },
+    {
+      "date": "2026-12-04",
+      "person": "일론 머스크",
+      "key": "elonmusksaysbitcoinsfutureisgoodseesnoimmediaterisktocryptof",
+      "occasion": "AI 돌파구가 비트코인·암호화폐 보안에 미치는 영향에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "최근 AI 발전이 비트코인에 즉각적인 위험은 아니며 비트코인의 미래는 '좋다'고 말했다."
+    },
+    {
+      "date": "2026-12-04",
+      "person": "일론 머스크",
+      "key": "elonmusksaysaiandrobotcompanieswillbebiggerthantheuseconomya",
+      "occasion": "AI·로봇 기업의 규모와 테슬라 주가에 대한 머스크 본인의 공개 발언",
+      "remark": "AI와 로봇 기업들이 '미국 경제보다 커질' 것이며 테슬라 주식은 '큰 가치를 갖게 될 것'이라고 말했다."
+    },
+    {
+      "date": "2026-12-04",
+      "person": "일론 머스크",
+      "key": "elonmusksaysaiandroboticscouldhelpustacklerecordnationaldebt",
+      "occasion": "AI·로봇공학과 미국 국가부채에 대한 머스크 본인의 공개 발언",
+      "remark": "AI와 로봇공학이 사상 최대 수준의 미국 국가부채 해결에 도움이 될 수 있다고 말했다."
+    },
+    {
+      "date": "2026-12-04",
+      "person": "시트리니 (Citrini Research)",
+      "key": "cybershakedown",
+      "occasion": "Citrini Research 서브스택 글 'Cyber Shakedown'",
+      "remark": "사이버 위협과 이에 따른 시장 영향을 다룬 본인 리서치 글(제목만 확인됨)."
     }
   ]
 }
