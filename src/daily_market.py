@@ -72,7 +72,8 @@ def tech_facts(a):
     while k > 0 and (a[k]["c"] - a[k - 1]["c"]) * sign > 0:
         streak += 1
         k -= 1
-    f["연속"] = f"{streak}일 연속 {'상승' if sign > 0 else '하락'}"
+    if streak >= 2:
+        f["연속"] = f"{streak}일 연속 {'상승' if sign > 0 else '하락'}"
     hi, lo, pc = a[-1]["h"], a[-1]["l"], a[-2]
     if hi <= pc["h"] and lo >= pc["l"]:
         f["캔들"] = "인사이드 데이 (전일 범위 안)"
@@ -130,7 +131,10 @@ def us():
     for nm, s in INDEXES:
         try:
             a = yahoo(s)
-            facts["지수"][nm] = tech_facts(a)
+            tf = tech_facts(a)
+            if s == "^TNX":  # 금리는 이동평균선 얘기 없이 수준·변화만
+                tf = {"금리%": tf["종가"], "변화%p": round(a[-1]["c"] - a[-2]["c"], 3)}
+            facts["지수"][nm] = tf
             last_day = last_day or a[-1]["d"]
         except Exception as e:  # noqa: BLE001
             print(f"{s} 실패: {e}", file=sys.stderr)
@@ -179,7 +183,7 @@ def us():
             "✅ 시장 내러티브의 인과 관계 및 분석  (위 내용을 잇는 2~3개 문장, 데이터·뉴스로 뒷받침되는 것만)\n\n"
             f"[데이터]\n{json.dumps(facts, ensure_ascii=False)}\n\n[뉴스 제목]\n" + "\n".join(news))
         try:
-            send_long(html_escape(ask_claude(prompt, max_tokens=2500).strip()))
+            send_long(html_escape(ask_claude(prompt, max_tokens=8000).strip()))
         except Exception as e:  # noqa: BLE001
             notify_error_once("미국시장정리", e)
 

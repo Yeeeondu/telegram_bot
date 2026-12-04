@@ -1,4 +1,5 @@
-"""브리아셀 보도자료 감시(3시간마다) → 3상 관련 보도자료만 텔레그램 알림, 탑라인은 🚨 표시.
+"""브리아셀 보도자료 감시(6시간마다) → 3상 탑라인 발표(🚨)와 탑라인에 직접 이어지는 진행 소식만 텔레그램 알림.
+(DSMB 권고, 중간분석, 등록 완료, 탑라인 시점 안내) + 자금 조달(💰). 그 밖의 3상 언급·학회 발표·주가 기사는 보내지 않음
 
 소스 1: BriaCell IR 뉴스 위젯(issuerdirect) — 홈페이지와 같은 목록
 소스 2: 구글 뉴스 RSS — 위젯이 막히거나 늦을 때 백업
@@ -73,15 +74,49 @@ def fetch_gnews(query):
              "link": i.findtext("link", ""), "src": "Google News"} for i in root.iter("item")]
 
 
-def classify(title, cfg):
+PRE = re.compile(r"top-?line|interim|primary endpoint|overall survival|dsmb|data safety monitoring|enrol|"
+                 r"phase 3|phase iii|pivotal|bria-abc|statistically|efficacy|"
+                 r"offering|private placement|registered direct|warrant|financing|proceeds|at-the-market|\bATM\b|"
+                 r"raise|priced|pricing|credit facility|convertible|reverse split|share consolidation", re.I)
+
+
+def classify_strict(title, cfg):
+    """Claude를 못 쓸 때: 3상·탑라인 단어가 함께 있을 때만."""
     t = title.lower()
-    is_top = any(re.search(p, t) for p in cfg["topline_patterns"])
-    is_preview = any(re.search(p, t) for p in cfg["preview_patterns"])
-    if is_top and not is_preview:
+    p3 = re.search(r"phase 3|phase iii|pivotal|bria-abc", t)
+    if p3 and re.search(r"top-?line|primary endpoint|met\b|statistically significant", t) and \
+            not any(re.search(p, t) for p in cfg["preview_patterns"]):
         return "topline"
-    if any(re.search(p, t) for p in cfg.get("phase3_patterns") or []):
-        return "phase3"
+    if p3 and re.search(r"dsmb|data safety monitoring|interim analysis|enrollment complet|completes? enrollment", t):
+        return "milestone"
+    if re.search(r"offering|private placement|registered direct|warrant|at-the-market|convertible|reverse split", t):
+        return "funding"
     return None
+
+
+def classify(title, src, cfg):
+    if not PRE.search(title):
+        return None
+    try:
+        from news import ask_claude_schema, llm_available
+        if not llm_available():
+            return classify_strict(title, cfg)
+        res = ask_claude_schema(
+            "브리아셀(BriaCell, BCTX) 관련 뉴스 제목이다. 사용자는 Bria-IMT 3상(Bria-ABC) '탑라인 결과'만 알고 싶어 한다.\n"
+            "- topline: 3상의 탑라인·중간분석 유효성 결과 자체를 발표 (예: 주요 평가변수 달성/실패, 전체생존 결과 발표)\n"
+            "- milestone: 탑라인이 언제 나올지에 직접 영향을 주는 진행 소식만 (DSMB 권고·중간분석 시행, 목표 사건 수 도달, "
+            "환자 등록 완료, 탑라인 발표 시점 안내)\n"
+            "- funding: 브리아셀 자신의 자금 조달 (공모·사모·직접 공모, 워런트 발행·행사, ATM, 전환사채, 대출, 조달 완료·가격 결정, "
+            "주식 병합 등 자본 구조 변화)\n"
+            "- other: 그 밖의 모든 것 (2상·학회 발표, 3상을 배경으로 언급만 한 보도자료, 주가 기사, 특허 등)\n"
+            f"제목: {title}\n출처: {src}",
+            {"type": "object", "properties": {"kind": {"type": "string", "enum": ["topline", "milestone", "funding", "other"]}},
+             "required": ["kind"]}, max_tokens=800, model="claude-haiku-5-5", name="judge")
+        k = (res or {}).get("kind")
+        return None if k in (None, "other") else k
+    except Exception as e:  # noqa: BLE001
+        print(f"판정 실패, 단어 기준으로: {e}", file=sys.stderr)
+        return classify_strict(title, cfg)
 
 
 def main():
@@ -118,15 +153,18 @@ def main():
         if when is None or now - when > dt.timedelta(hours=FRESH_HOURS):
             print(f"오래된 소식이라 건너뜀: {it['date']} {norm}")
             continue
-        kind = classify(norm, cfg)
+        kind = classify(norm, it["src"], cfg)
         kst = when.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M (한국)")
         if kind == "topline":
             send_message(
                 "🚨🚨 <b>브리아셀 탑라인 관련 발표 감지</b>\n\n"
                 f"<b>{html_escape(norm)}</b>\n{kst} · {it['src']}\n\n"
                 f"{html_escape(it['link'])}\nIR: {IR_PAGE}", preview=True)
-        elif kind == "phase3":
-            send_message(f"📰 브리아셀 3상 관련 보도자료\n{html_escape(norm)}\n{kst} · {it['src']}\n"
+        elif kind == "funding":
+            send_message(f"💰 브리아셀 자금 조달 소식\n{html_escape(norm)}\n{kst} · {it['src']}\n"
+                         f"{html_escape(it['link'])}")
+        elif kind == "milestone":
+            send_message(f"📰 브리아셀 3상 탑라인 관련 진행 소식\n{html_escape(norm)}\n{kst} · {it['src']}\n"
                          f"{html_escape(it['link'])}")
 
     if first_run:

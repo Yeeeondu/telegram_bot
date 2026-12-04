@@ -117,3 +117,10 @@ Run workflow → **자금조달기록** 실행 (10~30분). SEC 공시(2020년~)�
 - **미국 (화~토 07:03)**: ① 미국시장정리 — 지수·섹터 ETF 등락과 이동평균선 위치(야후), 큰 폭 움직인 대형주(나스닥 종목표), 뉴스 제목으로 Claude가 정리. 데이터에 없는 숫자는 안 씀. ② 시총 상위 50개 중 상승·하락 Top 10 ③ 테마 ETF 당일·연초대비 (`daily_market.themes`).
 - **한국 (평일 16:33)**: 네이버 금융 전종목(보통주, 우선주·스팩·ETF 제외) 일봉으로 스캔. 역사적 신고가, 52주 신고가, 20일선 돌파(거래량 5일 평균의 2배+), 52주·20일 최고거래대금, VCP 돌파 시도, R/S Flip, 5일 상대강도 상위, 신고가 근접. 거래대금은 종가×거래량 추정치. 기준은 `daily_market.kr_rules`.
 - 첫 실행 때는 최근 약 10년 고점을 기록만 하고, '역사적 신고가'는 다음 거래일부터 판정해요.
+
+## 자동 실행 (시간이 중요한 작업)
+- GitHub 예약 실행은 몇 시간씩 늦을 때가 있어서, 인물 발언·업종일간·이평선·시장정리·자금조달계획·어닝콜은 `src/scheduler.py`가 한국 시각 기준 정해진 시간대에 하루 한 번 실행해요.
+- '자동'은 외부 예약 서비스(cron-job.org)가 매일 07:00·16:00 KST에 불러요. GitHub 예약이 07:31·09:07·16:31·18:07에 예비로 불러요. 같은 날 두 번 보내지 않아요.
+- cron-job.org 설정: URL `https://api.github.com/repos/Yeeeondu/telegram_bot/actions/workflows/tracker.yml/dispatches`, POST,
+  헤더 `Authorization: Bearer (GitHub 토큰)`, `Accept: application/vnd.github+json`, 본문 `{"ref":"main","inputs":{"job":"\uc790\ub3d9"}}`.
+  토큰은 Fine-grained, 이 저장소만, Actions 읽기·쓰기 권한.

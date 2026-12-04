@@ -7,6 +7,7 @@ python src/earnings.py --force  # 이미 처리한 원문도 다시 처리(최�
 """
 import datetime as dt
 import html
+import os
 import re
 import sys
 import time
@@ -130,7 +131,242 @@ def read_transcript(url):
         if m:
             speaker, txt = m.group(1).strip(), m.group(2)
         paras.append({"speaker": speaker, "text": txt})
-    return {"title": title, "company": company, "roles": roles, "paras": paras}
+    pub = re.search(r'dateTime="([0-9T:\-.]+)Z?"\s+itemProp="datePublished"', page)
+    published = None
+    if pub:
+        try:
+            from zoneinfo import ZoneInfo
+            t = dt.datetime.fromisoformat(pub.group(1)[:19]).replace(tzinfo=dt.timezone.utc).astimezone(ZoneInfo("America/New_York"))
+            published = (t.date().isoformat(), t.hour * 60 + t.minute)   # 미국 동부 시각
+        except Exception:  # noqa: BLE001
+            pass
+    cd = re.search(r"DATE</h2>\s*<p>(?:[A-Za-z]+,\s*)?([A-Z][a-z]{2,8}\.? \d{1,2}, \d{4})", page[body_at:] if body_at >= 0 else page)
+    call_date = None
+    if cd:
+        for fmt in ("%b %d, %Y", "%B %d, %Y"):
+            try:
+                call_date = dt.datetime.strptime(cd.group(1).replace(".", "").replace("Sept ", "Sep "), fmt).date().isoformat()
+                break
+            except ValueError:
+                pass
+    greet = (paras[0]["text"][:120].lower() if paras else "")
+    return {"title": title, "company": company, "roles": roles, "paras": paras,
+            "published": published, "call_date": call_date, "greet": greet}
+
+
+# ---------- 2-1. 시가총액·국가 (나스닥 종목표), 재무 (SEC), 실적 발표 후 주가 ----------
+_SCREEN = {}
+_CIK = {}
+
+
+def screener():
+    """티커 → (시가총액, 국가). 한 번만 받음."""
+    if _SCREEN:
+        return _SCREEN
+    try:
+        r = requests.get("https://api.nasdaq.com/api/screener/stocks",
+                         params={"tableonly": "true", "limit": 10000, "offset": 0, "download": "true"},
+                         headers={"User-Agent": UA, "Accept": "application/json"}, timeout=60)
+        for x in r.json()["data"]["rows"]:
+            try:
+                _SCREEN[x["symbol"].replace("/", ".").upper()] = (float(x.get("marketCap") or 0), x.get("country") or "")
+            except ValueError:
+                pass
+    except Exception as e:  # noqa: BLE001
+        print(f"나스닥 종목표 실패: {e}", file=sys.stderr)
+    return _SCREEN
+
+
+CHINA = {"China", "Hong Kong", "Macau"}
+
+
+def is_china_adr(ticker):
+    """중국·홍콩·마카오 회사 중 시가총액 100억달러 미만이면 제외 대상."""
+    mc, country = screener().get(ticker, (0, ""))
+    return country in CHINA and mc < 10e9
+
+
+CUR = {"USD": "달러", "CNY": "위안", "EUR": "유로", "JPY": "엔", "GBP": "파운드", "CAD": "캐나다달러", "KRW": "원",
+       "TWD": "대만달러", "INR": "루피", "BRL": "헤알", "CHF": "스위스프랑", "AUD": "호주달러", "ILS": "셰켈"}
+
+
+def eok(v, cur="USD"):
+    """금액 → '255.17억달러' / '1.48조달러'."""
+    unit = CUR.get(cur, cur)
+    if abs(v) >= 1e12:
+        return f"{v / 1e12:,.2f}조{unit}"
+    return f"{v / 1e8:,.2f}억{unit}" if abs(v) < 1e10 else f"{v / 1e8:,.1f}억{unit}"
+
+
+def sec_get(url):
+    ua = os.environ.get("SEC_USER_AGENT") or "data-tracker contact@example.com"
+    r = requests.get(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip, deflate"}, timeout=60)
+    r.raise_for_status()
+    return r.json()
+
+
+def cik_for(ticker):
+    if not _CIK:
+        try:
+            for x in sec_get("https://www.sec.gov/files/company_tickers.json").values():
+                _CIK[x["ticker"].upper().replace("-", ".")] = int(x["cik_str"])
+        except Exception as e:  # noqa: BLE001
+            print(f"SEC 티커표 실패: {e}", file=sys.stderr)
+    return _CIK.get(ticker.upper())
+
+
+CONCEPTS = {
+    "매출": [("us-gaap", "Revenues"), ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+           ("us-gaap", "SalesRevenueNet"), ("us-gaap", "RevenuesNetOfInterestExpense"),
+           ("ifrs-full", "Revenue"), ("ifrs-full", "RevenueFromContractsWithCustomers")],
+    "영업이익": [("us-gaap", "OperatingIncomeLoss"), ("ifrs-full", "ProfitLossFromOperatingActivities")],
+    "순이익": [("us-gaap", "NetIncomeLoss"), ("ifrs-full", "ProfitLossAttributableToOwnersOfParent"),
+            ("us-gaap", "ProfitLoss"), ("ifrs-full", "ProfitLoss")],
+}
+
+
+def _days(a, b):
+    return (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
+
+
+def financials(ticker):
+    """최근 5개 회계연도 + 올해 누적: 매출·영업이익·순이익 (GAAP/IFRS, SEC 공시). 없으면 None."""
+    cik = cik_for(ticker)
+    if not cik:
+        return None
+    facts = sec_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json").get("facts", {})
+    out, cur = {}, None
+    for label, cands in CONCEPTS.items():
+        best = None
+        for tax, name in cands:
+            units = facts.get(tax, {}).get(name, {}).get("units", {})
+            for u, rows in units.items():
+                if "/" in u:
+                    continue
+                annual, ytd = {}, {}
+                for x in rows:
+                    if not x.get("start") or x.get("form") not in ("10-K", "10-K/A", "20-F", "20-F/A", "40-F", "10-Q", "10-Q/A"):
+                        continue
+                    n = _days(x["start"], x["end"])
+                    if 330 <= n <= 400 and x["form"].startswith(("10-K", "20-F", "40-F")):
+                        annual[x["end"]] = x["val"]
+                    elif 80 <= n < 330 and x["form"].startswith("10-Q"):
+                        ytd[(x["start"], x["end"])] = x["val"]
+                if annual and (best is None or max(annual) > max(best[1])):
+                    best = (u, annual, ytd)
+        if best:
+            out[label] = best
+            cur = cur or best[0]
+    if "매출" not in out and "순이익" not in out:
+        return None
+    ends = sorted({e for v in out.values() for e in v[1]})[-5:]
+    rows = []
+    for e in ends:
+        vals = {k: v[1].get(e) for k, v in out.items()}
+        rows.append((f"FY{e[:4]}" + ("" if e[5:7] == "12" else f"({int(e[5:7])}월 결산)"), vals))
+    last_end = ends[-1] if ends else None
+    ytd_row = None
+    if last_end:
+        fy_start = (dt.date.fromisoformat(last_end) + dt.timedelta(days=1)).isoformat()
+        cand = {}
+        for k, v in out.items():
+            for (st_, en), val in v[2].items():
+                if abs(_days(fy_start, st_)) <= 7 and en > last_end:
+                    if en >= cand.get("_end", ""):
+                        cand["_end"] = en
+                    cand.setdefault(en, {})[k] = val
+        if cand:
+            en = cand["_end"]
+            months = round(_days(fy_start, en) / 30.4)
+            ytd_row = (f"올해 누적({months}개월, ~{en[5:7]}/{en[8:]})", cand[en])
+    return {"cur": cur or "USD", "rows": rows, "ytd": ytd_row}
+
+
+def fin_lines(f):
+    if not f:
+        return []
+    def one(label, vals):
+        parts = [f"{k} {eok(vals[k], f['cur'])}" for k in ("매출", "영업이익", "순이익") if vals.get(k) is not None]
+        return f"   {label}: " + " · ".join(parts) if parts else None
+    lines = ["📈 실적 (GAAP, SEC 공시)"]
+    for label, vals in f["rows"]:
+        ln = one(label, vals)
+        if ln:
+            lines.append(ln)
+    if f["ytd"]:
+        ln = one(*f["ytd"])
+        if ln:
+            lines.append(ln)
+    return lines if len(lines) > 1 else []
+
+
+def yahoo_closes(ticker):
+    r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker.replace('.', '-')}",
+                     params={"range": "3mo", "interval": "1d"}, headers={"User-Agent": UA}, timeout=30)
+    res = r.json()["chart"]["result"][0]
+    off = res["meta"].get("gmtoffset", 0)
+    closes = res["indicators"]["quote"][0]["close"]
+    return [(dt.datetime.utcfromtimestamp(t + off).date().isoformat(), c)
+            for t, c in zip(res["timestamp"], closes) if c is not None]
+
+
+_CAL = {}
+
+
+def nasdaq_timing(ticker, day):
+    """나스닥 실적 캘린더: 'pre'(장 전) / 'after'(장 마감 후) / None(모름)."""
+    if day not in _CAL:
+        try:
+            r = requests.get("https://api.nasdaq.com/api/calendar/earnings", params={"date": day},
+                             headers={"User-Agent": UA, "Accept": "application/json"}, timeout=30)
+            _CAL[day] = {x["symbol"].upper(): x.get("time", "") for x in (r.json().get("data") or {}).get("rows") or []}
+        except Exception as e:  # noqa: BLE001
+            print(f"실적 캘린더 실패 {day}: {e}", file=sys.stderr)
+            _CAL[day] = {}
+    t = _CAL[day].get(ticker.upper())
+    if t is None:
+        return "missing"
+    return {"time-pre-market": "pre", "time-after-hours": "after"}.get(t)
+
+
+def reaction(ticker, tr, url_date):
+    """실적 발표 후 주가 (직전 종가 대비).
+    장 전·장중 발표 → 발표 당일 종가, 장 마감 후 발표 → 다음 거래일 종가.
+    발표 시각은 나스닥 실적 캘린더 → 콜 인사말(good morning/afternoon) → 원문 게시 시각 순으로 판단."""
+    call = tr.get("call_date") or url_date
+    closes = yahoo_closes(ticker)
+    days = [d for d, _ in closes]
+    if not days:
+        return None
+    release, after = call, None
+    tm = nasdaq_timing(ticker, call)
+    if tm in ("pre", "after"):
+        after = tm == "after"
+    elif tm == "missing":
+        prev = [d for d in days if d < call][-1:]
+        if prev and nasdaq_timing(ticker, prev[0]) == "after":
+            release, after = prev[0], True   # 전날 장 마감 후 발표, 다음날 아침 콜
+    if after is None:
+        g = tr.get("greet", "")
+        if "good morning" in g:
+            after = False
+        elif "good afternoon" in g or "good evening" in g:
+            after = True
+        else:
+            pub = tr.get("published")
+            if pub and pub[0] == call:
+                after = pub[1] >= 16 * 60
+            else:
+                return None  # 발표 시각을 알 수 없음
+    prior = [d for d in days if d <= release]
+    if not prior:
+        return None
+    i = days.index(prior[-1])
+    j = i + 1 if after else i
+    if j >= len(closes) or j == 0:
+        return None
+    chg = 100 * (closes[j][1] / closes[j - 1][1] - 1)
+    return f"{'실적 발표 다음날' if after else '실적 발표 당일'} {chg:+.1f}%"
 
 
 # ---------- 3. 단어로 1차 거르기 ----------
@@ -217,9 +453,13 @@ def extract(cur, cur_text, prev, prev_text, model, nums_text="", prev_nums=""):
         "  직전 분기 원문에 같은 항목이 없으면 '직전 분기 콜에는 관련 언급 없음'. 원문 자체가 없으면 ''.\n"
         "  직전 분기 원문에 없는 숫자를 지어내지 마세요.\n"
         "  compare에도 가능하면 직전 분기 수치와 이번 수치를 나란히 적으세요.\n"
-        '형식: {"items": [{"topic": 1, "tag": "방해", "who": "...", "ko": "...", "numbers": "...", "compare": "..."}]}',
+        "- about: 회사 소개를 한국어 1~2문장으로 (어디에 본사를 둔 어떤 사업을 하는 회사인지, 규모·위상, "
+        "최근 AI 관련 움직임이 있으면 괄호로). 예: '트립닷컴 그룹은 중국 상하이에 본사를 둔 다국적 여행사로, "
+        "세계 최대 규모의 온라인 여행 서비스 기업 중 하나.'\n"
+        '형식: {"about": "...", "items": [{"topic": 1, "tag": "방해", "who": "...", "ko": "...", "numbers": "...", "compare": "..."}]}',
         max_tokens=3000, model=model)
-    return [i for i in (res.get("items") or []) if i.get("ko") and str(i.get("topic")) in "123"]
+    items = [i for i in (res.get("items") or []) if i.get("ko") and str(i.get("topic")) in "123"]
+    return items, res.get("about", "")
 
 
 NUM = re.compile(r"\d[\d,.]*\s?(%|percent|bps?|basis points|billion|million|thousand|x\b)|\$\s?\d", re.I)
@@ -249,6 +489,8 @@ def prev_call(st, ticker, date):
 
 def process(entry, st, cfg):
     """한 원문 처리. 결과: None(해당 없음) 또는 메시지에 쓸 dict."""
+    if is_china_adr(entry["ticker"]):
+        return None  # 중국·홍콩·마카오 회사는 시가총액 100억달러 이상만
     tr = read_transcript(entry["url"])
     if not tr["paras"]:
         raise RuntimeError(f"본문을 못 읽음: {entry['url']}")
@@ -272,11 +514,21 @@ def process(entry, st, cfg):
             prev_nums = numeric_paras(pt["paras"], pt["roles"], set(pids), cap=6000)
         except Exception as e:
             print(f"직전 분기 원문 실패 {prev['url']}: {e}", file=sys.stderr)
-    items = extract(cur, cur_text, prev, prev_text, cfg["model"], nums_text, prev_nums)
+    items, about = extract(cur, cur_text, prev, prev_text, cfg["model"], nums_text, prev_nums)
     if not items:
         return None
-    return {"company": tr["company"], "ticker": entry["ticker"], "q": entry["q"],
-            "date": entry["date"], "url": entry["url"], "items": items}
+    t = entry["ticker"]
+    extra = {"mc": screener().get(t, (0, ""))[0], "about": about, "fin": None, "react": None}
+    try:
+        extra["fin"] = financials(t)
+    except Exception as e:  # noqa: BLE001
+        print(f"{t} 재무 실패: {e}", file=sys.stderr)
+    try:
+        extra["react"] = reaction(t, tr, entry["date"])
+    except Exception as e:  # noqa: BLE001
+        print(f"{t} 주가 실패: {e}", file=sys.stderr)
+    return {"company": tr["company"], "ticker": t, "q": entry["q"],
+            "date": tr.get("call_date") or entry["date"], "url": entry["url"], "items": items} | extra
 
 
 # ---------- 5. 메시지 ----------
@@ -286,7 +538,14 @@ MARK = {"방해": "🔴", "악화": "🔴", "축소": "🔻", "순조": "🟢", 
 
 def render(r):
     d = dt.date.fromisoformat(r["date"])
-    lines = [f'🎙 <b>{html_escape(r["company"])} ({r["ticker"]})</b> · {r["q"]} 콜 · {d.month}/{d.day}']
+    head = f'🎙 <b>{html_escape(r["company"])} ({r["ticker"]})</b>'
+    if r.get("mc"):
+        head += f' · 시가총액 {eok(r["mc"])}'
+    if r.get("react"):
+        head += f' · {r["react"]}'
+    lines = [head + f' · {r["q"]} 콜 · {d.month}/{d.day}']
+    if r.get("about"):
+        lines.append(f'<i>{html_escape(r["about"])}</i>')
     for it in sorted(r["items"], key=lambda x: str(x.get("topic"))):
         tag = it.get("tag", "")
         head = f'{MARK.get(tag, "•")} {TOPIC.get(str(it["topic"]), "")} {tag}'
@@ -296,6 +555,7 @@ def render(r):
             lines.append(f'   📊 {html_escape(it["numbers"])}')
         if it.get("compare"):
             lines.append(f'   ({html_escape(it["compare"])})')
+    lines += fin_lines(r.get("fin"))
     lines.append(f'<a href="{html_escape(r["url"])}">원문</a>')
     return "\n".join(lines)
 
@@ -336,8 +596,14 @@ def main():
         return
     st = load_state("earnings")
     st.setdefault("done", {})
+    if not st.get("retry_failed_v2"):  # 빈 답 오류로 건너뛴 콜 다시 처리 (한 번만)
+        for u, n in list(st.get("fail", {}).items()):
+            if n >= 3:
+                st["done"].pop(u, None)
+        st["fail"] = {}
+        st["retry_failed_v2"] = True
     t0 = time.time()
-    budget = cfg.get("budget_min", 45) * 60
+    budget = int(os.environ.get("EARNINGS_BUDGET_MIN") or cfg.get("budget_min", 45)) * 60
     try:
         crawl_index(st, cfg["index_from"])
     except Exception as e:

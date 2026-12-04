@@ -49,13 +49,24 @@ def _tg(method, data=None, files=None):
         print(f"[DRY-RUN] telegram {method}: {data}")
         return None
     data = dict(data or {}, chat_id=chat_id)
-    for attempt in range(3):
-        r = requests.post(f"https://api.telegram.org/bot{token}/{method}",
-                          data=data, files=files, timeout=60)
+    r = None
+    for attempt in range(4):
+        try:
+            if files:
+                for f in files.values():
+                    f.seek(0)
+            r = requests.post(f"https://api.telegram.org/bot{token}/{method}",
+                              data=data, files=files, timeout=60)
+        except requests.RequestException as e:  # 연결이 잠깐 끊긴 경우 다시 시도
+            print(f"telegram 연결 오류({attempt + 1}회): {e}", file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
+            continue
         if r.ok:
             return r.json()
         print(f"telegram error {r.status_code}: {r.text[:300]}", file=sys.stderr)
         time.sleep(3 * (attempt + 1))
+    if r is None:
+        raise RuntimeError("텔레그램에 연결하지 못함")
     r.raise_for_status()
 
 

@@ -142,6 +142,11 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
                 except Exception:  # noqa: BLE001
                     raise RuntimeError(f"형식에 맞는 답이 없음: {text[:300]}")
             text = "".join(b.get("text", "") for b in j["content"])
+            if text.strip() and j.get("stop_reason") == "max_tokens" and attempt < 3 and body["max_tokens"] < 32000:
+                # 답이 중간에 잘림: 한도를 늘려 다시
+                print(f"답이 잘림 (max_tokens={body['max_tokens']}) → 한도 늘려 다시", file=sys.stderr)
+                body["max_tokens"] = min(body["max_tokens"] * 2 + 2000, 32000)
+                continue
             if not text.strip() and attempt < 3:
                 # 모델이 생각(thinking)에 토큰을 다 써서 답이 비는 경우: 한도를 늘려 다시
                 kinds = [b.get("type") for b in j["content"]]
