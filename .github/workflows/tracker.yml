@@ -2,30 +2,28 @@ name: 데이터 트래커
 on:
   schedule:
     # GitHub는 정각(:00)에 예약이 몰려 지연·누락이 잦아서 분을 일부러 어긋나게 잡음
+    # 시간이 중요한 작업(인물 발언·업종일간·이평선·시장정리·자금조달계획·어닝콜)은 src/scheduler.py가 정해진 시간대에 하루 한 번 실행.
+    # 외부 예약(cron-job.org)이 07:00·16:00 KST에 '자동'을 부름. 아래는 그게 안 됐을 때의 예비. 같은 날 두 번 안 보냄.
+    - cron: "31 22 * * *"     # 자동 예비 07:31 KST
+    - cron: "7 0 * * *"       # 자동 예비 09:07 KST
+    - cron: "31 7 * * *"      # 자동 예비 16:31 KST
+    - cron: "7 9 * * *"       # 자동 예비 18:07 KST
     - cron: "17 */6 * * *"     # 브리아셀: 6시간마다
     - cron: "23 22 14-16 * *"  # 오로라: 매월 15~17일 07:23 KST
     - cron: "37 0 2-5 * *"    # ISM PMI: 매월 2~5일 09:37 KST
     - cron: "43 7 8-15 * *"   # 일본 공작기계: 매월 8~15일 16:43 KST
     - cron: "7 0 * * 1"       # 구글 트렌드: 매주 월 09:07 KST
-    - cron: "27 20 * * *"     # 인물 발언: 매일 05:27 KST 시작 → 6시 전후 도착
     - cron: "13 22 1-20 2,5,8,11 *"  # 13F: 제출 시즌(2·5·8·11월 1~20일)에만 07:13 KST 확인, 새 보고서가 있을 때만 전송
     - cron: "17 12 * * 0"     # 블로그 학습 + 쉰 블로거 대신 기사: 매주 일요일 21:17 KST
     - cron: "47 12 * * 0"     # 빅테크 자금 조달 요약: 매주 일요일 21:47 KST (있을 때만)
-    - cron: "47 21 * * 1-5"   # 업종과 다르게 움직인 종목: 화~토 06:47 KST (미국장 마감 후)
     - cron: "17 0 * * 6"      # 약한 업종 속 강한 종목: 매주 토요일 09:17 KST
-    - cron: "23 7 * * 1-5"    # 이평선 국내(코스피·코스닥): 평일 16:23 KST
-    - cron: "53 21 * * 1-5"   # 이평선 미국(나스닥·S&P500·다우): 화~토 06:53 KST
-    - cron: "3 22 * * 1-5"    # 미국 시장 정리: 화~토 07:03 KST
-    - cron: "33 7 * * 1-5"    # 한국 전종목 스캔: 평일 16:33 KST
-    - cron: "33 22 * * *"     # 자금 조달 계획 언급: 매일 07:33 KST (지난 24시간, 있을 때만)
     - cron: "17 23 * * 5"     # 유튜브 주간: 매주 토요일 08:17 KST (금요일 밤까지 1주일 영상 중 블로거 관심 영상 5편 안팎 요약)
-    - cron: "13 21 * * *"     # 어닝콜 AI 체크: 매일 06:13 KST 시작 → 8시 전후 취합 전송 (해당 내용 있을 때만)
   workflow_dispatch:
     inputs:
       job:
         description: "실행할 항목"
         type: choice
-        options: [브리아셀, 오로라, ISM, 공작기계, 구글트렌드, 인물브리핑, 13F, 블로그주간, 자금조달, 자금조달기록, 업종일간, 업종주간, 어닝콜, 자금조달계획, 유튜브요약, 유튜브주간, 이평선국내, 이평선미국, 시장정리미국, 시장정리한국]
+        options: [자동, 브리아셀, 오로라, ISM, 공작기계, 구글트렌드, 인물브리핑, 13F, 블로그주간, 자금조달, 자금조달기록, 업종일간, 업종주간, 어닝콜, 자금조달계획, 유튜브요약, 유튜브주간, 이평선국내, 이평선미국, 시장정리미국, 시장정리한국]
       url:
         description: "영상 주소 (유튜브요약을 고를 때만)"
         type: string
@@ -40,7 +38,7 @@ permissions:
 
 concurrency:
   # 어닝콜은 예약 실행과 수동 실행이 겹치지 않게 같은 그룹으로 묶음
-  group: tracker-${{ (github.event.schedule == '13 21 * * *' || inputs.job == '어닝콜') && 'earnings' || (github.event.schedule || inputs.job) }}
+  group: tracker-${{ (github.event.schedule == '31 22 * * *' || github.event.schedule == '7 0 * * *' || github.event.schedule == '31 7 * * *' || github.event.schedule == '7 9 * * *' || inputs.job == '자동' || inputs.job == '어닝콜') && 'auto' || (github.event.schedule || inputs.job) }}
 
 jobs:
   run:
@@ -56,6 +54,7 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: |
           case "$SCHED$JOB" in
+            "31 22 * * *"|"7 0 * * *"|"31 7 * * *"|"7 9 * * *"|자동) cmd="scheduler.py";;
             "17 */6 * * *"|브리아셀)     cmd="briacell.py";;
             "23 22 14-16 * *"|오로라)    cmd="aurora.py";;
             "37 0 2-5 * *"|ISM)         cmd="macro.py --only=ism_pmi";;
@@ -80,7 +79,7 @@ jobs:
           esac
           if [ "$FORCE" = "true" ]; then case "$cmd" in blog_collect.py*) cmd="$cmd --force-send";; *) cmd="$cmd --force";; esac; fi
           echo "cmd=$cmd" >> "$GITHUB_OUTPUT"
-          case "$cmd" in aurora.py*|people.py*|thirteenf.py*|blog_collect.py*|funding.py*|macro.py*|strength.py*|earnings.py*|youtube.py*|ma_alert.py*|community.py*|daily_market.py*) echo "browser=false" >> "$GITHUB_OUTPUT";; *) echo "browser=true" >> "$GITHUB_OUTPUT";; esac
+          case "$cmd" in aurora.py*|people.py*|thirteenf.py*|blog_collect.py*|funding.py*|macro.py*|strength.py*|earnings.py*|youtube.py*|ma_alert.py*|community.py*|daily_market.py*|scheduler.py*) echo "browser=false" >> "$GITHUB_OUTPUT";; *) echo "browser=true" >> "$GITHUB_OUTPUT";; esac
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -110,3 +109,4 @@ jobs:
           git commit -m "state 업데이트"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
           exit 1
+
