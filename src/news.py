@@ -106,6 +106,29 @@ def llm_available():
 
 
 USAGE = {}  # 모델별 사용 토큰 {model: [입력, 출력]}
+PRICE = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0)}  # 달러 / 100만 토큰
+
+
+def _log_cost():
+    """실행이 끝날 때 이 기능이 쓴 Claude 이용료를 state/costs.json에 날짜·기능별로 쌓음."""
+    if not USAGE:
+        return
+    try:
+        import datetime as _dt
+        from common import load_state, save_state
+        cost = sum(i / 1e6 * PRICE.get(m, (3, 15))[0] + o / 1e6 * PRICE.get(m, (3, 15))[1] for m, (i, o) in USAGE.items())
+        name = os.path.basename(sys.argv[0]).replace(".py", "") + "".join(a for a in sys.argv[1:2] if a.startswith("--"))
+        st = load_state("costs")
+        day = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date().isoformat()
+        st.setdefault(day, {})[name] = round(st.get(day, {}).get(name, 0) + cost, 4)
+        save_state("costs", st)
+        print(f"Claude 이용료 이번 실행 약 ${cost:.3f}")
+    except Exception as e:  # noqa: BLE001
+        print(f"이용료 기록 실패: {e}", file=sys.stderr)
+
+
+import atexit as _atexit  # noqa: E402
+_atexit.register(_log_cost)
 
 
 def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):

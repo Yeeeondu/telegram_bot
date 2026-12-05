@@ -29,6 +29,7 @@ TASKS = [
     ("자금조달계획", EVERYDAY, "06:30", "14:00", ["funding.py", "--plans"]),
     ("시장정리한국", WEEKDAYS, "15:50", "22:00", ["daily_market.py", "--kr"]),
     ("이평선국내", WEEKDAYS, "15:50", "22:00", ["ma_alert.py", "--kr"]),
+    ("이용료보고", {SUN}, "15:50", "23:00", ["costs.py"]),
     ("어닝콜", EVERYDAY, "06:30", "14:00", ["earnings.py"]),
 ]
 

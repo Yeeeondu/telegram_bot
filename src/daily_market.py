@@ -106,6 +106,30 @@ def base_name(n):
     return re.sub(r"[,.]?\s+(Inc|Corp|Corporation|Ltd|Limited|plc|N\.V|Holdings?)\.?$", "", n.strip(), flags=re.I).strip()
 
 
+def yahoo_change(t):
+    """야후 일봉으로 마지막 거래일 등락 (나스닥 종목표의 등락은 하루 늦게 갱신될 때가 있어 쓰지 않음)."""
+    try:
+        a = yahoo(t.replace(".", "-"), "5d")
+        if len(a) >= 2:
+            return a[-1]["d"], pct(a[-1]["c"], a[-2]["c"])
+    except Exception:  # noqa: BLE001
+        pass
+    return None, None
+
+
+def refresh_changes(rows, day, n=500):
+    """시가총액 상위 n개의 등락을 야후 기준 '그날'(day) 값으로 바꿈. 날짜가 안 맞으면 뺌."""
+    top = sorted(rows, key=lambda r: -r["mc"])[:n]
+    with ThreadPoolExecutor(8) as ex:
+        res = list(ex.map(lambda r: yahoo_change(r["t"]), top))
+    out = []
+    for r, (d, ch) in zip(top, res):
+        if d == day and ch is not None:
+            out.append(r | {"chg": ch})
+    print(f"야후 등락 {len(out)}/{len(top)}개 ({day})")
+    return out
+
+
 def top50(rows):
     seen, out = set(), []
     for x in sorted(rows, key=lambda r: -r["mc"]):
@@ -152,7 +176,7 @@ def us():
 
     rows = []
     try:
-        rows = nasdaq_screener()
+        rows = refresh_changes(nasdaq_screener(), last_day)  # 순위는 시가총액(나스닥 표), 등락은 야후
     except Exception as e:  # noqa: BLE001
         print(f"나스닥 종목표 실패: {e}", file=sys.stderr)
     big = [x for x in rows if x["mc"] >= 10e9 and abs(x["chg"]) >= 5]

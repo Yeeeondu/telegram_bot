@@ -489,6 +489,8 @@ def prev_call(st, ticker, date):
 
 def process(entry, st, cfg):
     """한 원문 처리. 결과: None(해당 없음) 또는 메시지에 쓸 dict."""
+    if entry["ticker"].upper() in {t.upper() for t in cfg.get("exclude", [])}:
+        return None  # 사용자가 빼 달라고 한 회사
     if is_china_adr(entry["ticker"]):
         return None  # 중국·홍콩·마카오 회사는 시가총액 100억달러 이상만
     tr = read_transcript(entry["url"])

@@ -1,5 +1,5 @@
-"""브리아셀 보도자료 감시(6시간마다) → 3상 탑라인 발표(🚨)와 탑라인에 직접 이어지는 진행 소식만 텔레그램 알림.
-(DSMB 권고, 중간분석, 등록 완료, 탑라인 시점 안내) + 자금 조달(💰). 그 밖의 3상 언급·학회 발표·주가 기사는 보내지 않음
+"""브리아셀 감시(6시간마다) → 3상 결과(탑라인·중간분석 유효성 결과) 발표(🚨)와 자금 조달(💰)만 텔레그램 알림.
+같은 종류 소식은 3일 안에 한 번만. 등록 완료 같은 진행 소식·학회 발표·주가 기사는 보내지 않음.
 
 소스 1: BriaCell IR 뉴스 위젯(issuerdirect) — 홈페이지와 같은 목록
 소스 2: 구글 뉴스 RSS — 위젯이 막히거나 늦을 때 백업
@@ -87,8 +87,6 @@ def classify_strict(title, cfg):
     if p3 and re.search(r"top-?line|primary endpoint|met\b|statistically significant", t) and \
             not any(re.search(p, t) for p in cfg["preview_patterns"]):
         return "topline"
-    if p3 and re.search(r"dsmb|data safety monitoring|interim analysis|enrollment complet|completes? enrollment", t):
-        return "milestone"
     if re.search(r"offering|private placement|registered direct|warrant|at-the-market|convertible|reverse split", t):
         return "funding"
     return None
@@ -104,13 +102,12 @@ def classify(title, src, cfg):
         res = ask_claude_schema(
             "브리아셀(BriaCell, BCTX) 관련 뉴스 제목이다. 사용자는 Bria-IMT 3상(Bria-ABC) '탑라인 결과'만 알고 싶어 한다.\n"
             "- topline: 3상의 탑라인·중간분석 유효성 결과 자체를 발표 (예: 주요 평가변수 달성/실패, 전체생존 결과 발표)\n"
-            "- milestone: 탑라인이 언제 나올지에 직접 영향을 주는 진행 소식만 (DSMB 권고·중간분석 시행, 목표 사건 수 도달, "
-            "환자 등록 완료, 탑라인 발표 시점 안내)\n"
+            "  (환자 등록 완료, DSMB 권고, 탑라인 시점 안내 같은 진행 소식은 결과가 아니므로 other)\n"
             "- funding: 브리아셀 자신의 자금 조달 (공모·사모·직접 공모, 워런트 발행·행사, ATM, 전환사채, 대출, 조달 완료·가격 결정, "
             "주식 병합 등 자본 구조 변화)\n"
             "- other: 그 밖의 모든 것 (2상·학회 발표, 3상을 배경으로 언급만 한 보도자료, 주가 기사, 특허 등)\n"
             f"제목: {title}\n출처: {src}",
-            {"type": "object", "properties": {"kind": {"type": "string", "enum": ["topline", "milestone", "funding", "other"]}},
+            {"type": "object", "properties": {"kind": {"type": "string", "enum": ["topline", "funding", "other"]}},
              "required": ["kind"]}, max_tokens=800, model="claude-haiku-5-5", name="judge")
         k = (res or {}).get("kind")
         return None if k in (None, "other") else k
@@ -154,6 +151,12 @@ def main():
             print(f"오래된 소식이라 건너뜀: {it['date']} {norm}")
             continue
         kind = classify(norm, it["src"], cfg)
+        if kind:
+            last = st.setdefault("last_sent", {}).get(kind)
+            if last and now - dt.datetime.fromisoformat(last) < dt.timedelta(hours=FRESH_HOURS):
+                print(f"같은 종류({kind}) 소식을 최근에 보내서 건너뜀: {norm}")
+                continue  # 같은 일을 다룬 기사가 여러 개 나와도 하나만
+            st["last_sent"][kind] = now.isoformat()
         kst = when.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M (한국)")
         if kind == "topline":
             send_message(
@@ -163,9 +166,7 @@ def main():
         elif kind == "funding":
             send_message(f"💰 브리아셀 자금 조달 소식\n{html_escape(norm)}\n{kst} · {it['src']}\n"
                          f"{html_escape(it['link'])}")
-        elif kind == "milestone":
-            send_message(f"📰 브리아셀 3상 탑라인 관련 진행 소식\n{html_escape(norm)}\n{kst} · {it['src']}\n"
-                         f"{html_escape(it['link'])}")
+
 
     if first_run:
         latest = next((i for i in items if i["src"] == "IR"), items[0])

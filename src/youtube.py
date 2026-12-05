@@ -113,9 +113,6 @@ STYLE = """너는 투자 블로거처럼 영상(인터뷰·강연·팟캐스트)
 {
  "headline": "[화자 소속 또는 이름] 핵심 주제 (예: '[Altimeter] 현시점 AI 투자 전략')",
  "speaker": "화자 이름과 소속",
- "quotes": ["화자가 실제로 한 말을 한국어로 옮긴 인상적인 문장 8~10개 (따옴표 없이)"],
- "overview": "전체 내용을 3~4문장 한 문단으로. 주요 숫자 포함",
- "tldr": ["핵심 10개 안팎, 각 1문장, 숫자 그대로"],
  "details": ["영상 흐름 순서대로 핵심 내용을 30~45개 문장으로. 각 문장은 '~라고 본다/설명한다/말한다'처럼 화자의 주장임을 드러내고,
              전사문에서 기준·기간·출처가 불분명한 숫자는 '전사문에는 ~가 나오지 않는다'처럼 짚어라"]
 }"""
@@ -130,14 +127,8 @@ def summarize(text, title, channel):
 def render(s, url, title, channel):
     out = [f"🎬 <b>{html_escape(s.get('headline') or title)}</b>",
            f"<i>{html_escape(title)} · {html_escape(channel)}</i>", ""]
-    for q in s.get("quotes") or []:
-        out.append(f"“{html_escape(q)}”")
-    if s.get("overview"):
-        out += ["", html_escape(s["overview"])]
-    if s.get("tldr"):
-        out += ["", "<b>TL;DR</b>"] + [f"• {html_escape(x)}" for x in s["tldr"]]
-    if s.get("details"):
-        out += ["", "<b>핵심 요약</b>"] + [f"• {html_escape(x)}" for x in s["details"]]
+    if s.get("details"):  # 인용·개요·TL;DR 없이 핵심 요약만
+        out += ["<b>핵심 요약</b>"] + [f"• {html_escape(x)}" for x in s["details"]]
     out += ["", f'<a href="{html_escape(url)}">영상 보기</a>']
     return "\n".join(out)
 
