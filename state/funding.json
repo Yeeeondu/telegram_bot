@@ -807,6 +807,24 @@
       "company": "CoreWeave",
       "occasion": "코어위브 2027년 수주잔고 이행에 50억 달러 미만 신규 자본 필요",
       "key": "coreweaveseesunder5billioninnewcapitalneededfor2027backlogas"
+    },
+    {
+      "date": "2026-12-06",
+      "company": "Nebius",
+      "occasion": "네비우스 450억 달러 AI 구축 자금 조달 계획 발표",
+      "key": "nebiusgroupoutlinesfundingplanfor45billionaibuildoutamidcapa"
+    },
+    {
+      "date": "2026-12-06",
+      "company": "OpenAI",
+      "occasion": "OpenAI 약 110억 달러 투자 유치 마무리 보도",
+      "key": "openaireportedlyclosesroughly11billioninfundingata125trillio"
+    },
+    {
+      "date": "2026-12-06",
+      "company": "OpenAI",
+      "occasion": "OpenAI 자체 칩 300MW 배치 금융 난항 보도",
+      "key": "openaishomegrownjalapeñochipaimstocutpowerusebut300megawattd"
     }
   ]
 }

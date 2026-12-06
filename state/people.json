@@ -691,6 +691,27 @@
       "key": "cybershakedown",
       "occasion": "Citrini Research 서브스택 글 'Cyber Shakedown'",
       "remark": "사이버 위협과 이에 따른 시장 영향을 다룬 본인 리서치 글(제목만 확인됨)."
+    },
+    {
+      "date": "2026-12-06",
+      "person": "하워드 막스",
+      "key": "howardmarksbuffettslastinglessonforinvestorsisthedisciplinet",
+      "occasion": "버핏 추모 관련 하워드 막스 본인의 글(메모로 추정)",
+      "remark": "버핏이 투자자에게 남긴 가장 큰 교훈은 기다릴 줄 아는 규율이라고 말했다."
+    },
+    {
+      "date": "2026-12-06",
+      "person": "일론 머스크",
+      "key": "musksaysaiwontshrinkteslassoftwareteamotherssayitwillbutthat",
+      "occasion": "AI와 테슬라 소프트웨어 인력에 대한 머스크 본인의 공개 발언(주주총회로 추정)",
+      "remark": "다른 곳은 AI가 소프트웨어 팀을 줄일 것이라고 하지만 「테슬라는 그렇지 않다」고 말했다."
+    },
+    {
+      "date": "2026-12-06",
+      "person": "일론 머스크",
+      "key": "elonmuskputsouturgentcallforonlinenvidiagb300clusterssaysspa",
+      "occasion": "Grok 추론용 GPU 확보에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "SpaceX가 Grok 추론용 컴퓨팅을 「절실히」 찾고 있으며, Colossus 2는 학습에만 집중하게 하려 한다고 말했다."
     }
   ]
 }
