@@ -87,7 +87,10 @@
     "https://www.fool.com/earnings/call-transcripts/2026/12/04/pagerduty-pd-q3-2027-earnings-call-transcript/": "2026-12-04",
     "https://www.fool.com/earnings/call-transcripts/2026/12/04/veeva-veev-q3-2027-earnings-call-transcript/": "2026-12-04",
     "https://www.fool.com/earnings/call-transcripts/2026/12/04/sentinelone-s-q3-2027-earnings-call-transcript/": "2026-12-04",
-    "https://www.fool.com/earnings/call-transcripts/2026/12/04/moneyhero-mny-q3-2026-earnings-call-transcript/": "2026-12-04"
+    "https://www.fool.com/earnings/call-transcripts/2026/12/04/moneyhero-mny-q3-2026-earnings-call-transcript/": "2026-12-04",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/07/hello-momo-q3-2026-earnings-call-transcript/": "2026-12-07",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/07/zumiez-zumz-q3-2026-earnings-call-transcript/": "2026-12-07",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/07/american-eagle-aeo-q3-2026-earnings-call-transcript/": "2026-12-07"
   },
   "index": {
     "CDLR": [
@@ -969,6 +972,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/hello-group-momo-q2-2026-earnings-call-transcript/",
         "date": "2026-09-09",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/07/hello-momo-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-07",
+        "q": "Q3 2026"
       }
     ],
     "NX": [
@@ -1409,6 +1417,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/10/american-eagle-aeo-q2-2026-earnings-call-transcript/",
         "date": "2026-09-10",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/07/american-eagle-aeo-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-07",
+        "q": "Q3 2026"
       }
     ],
     "AVAV": [
@@ -1632,6 +1645,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/11/zumiez-zumz-q2-2026-earnings-call-transcript/",
         "date": "2026-09-11",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/07/zumiez-zumz-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-07",
+        "q": "Q3 2026"
       }
     ],
     "CPRT": [
@@ -23828,7 +23846,7 @@
     "2026-10"
   ],
   "spend": {
-    "2026Q4": 1.8344
+    "2026Q4": 1.8348
   },
   "fail": {},
   "retry_failed_v2": true

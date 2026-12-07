@@ -712,6 +712,34 @@
       "key": "elonmuskputsouturgentcallforonlinenvidiagb300clusterssaysspa",
       "occasion": "Grok 추론용 GPU 확보에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "SpaceX가 Grok 추론용 컴퓨팅을 「절실히」 찾고 있으며, Colossus 2는 학습에만 집중하게 하려 한다고 말했다."
+    },
+    {
+      "date": "2026-12-07",
+      "person": "빌 애크먼",
+      "key": "ackmansaysbuffettinvestingrulecosthimreturns",
+      "occasion": "버핏 투자 원칙에 대한 애크먼 본인의 공개 발언(SNS 글 또는 인터뷰로 추정)",
+      "remark": "버핏의 투자 원칙 하나를 따른 탓에 자신의 수익률이 깎였다고 말했다."
+    },
+    {
+      "date": "2026-12-07",
+      "person": "켄 피셔",
+      "key": "investorswillinevitablycometosaudiarabiausinvestmenttycoonke",
+      "occasion": "사우디 매체 Al-Eqtisadiah 인터뷰",
+      "remark": "투자자들이 결국 사우디아라비아로 올 수밖에 없다고 말했다."
+    },
+    {
+      "date": "2026-12-07",
+      "person": "일론 머스크",
+      "key": "elonmuskonthetimpoolshowsuperintelligenceaisafetybitcoinencr",
+      "occasion": "Tim Pool Show 팟캐스트 인터뷰(전문 기사)",
+      "remark": "초지능, AI 안전, 비트코인 암호, 일자리의 미래에 대해 이야기했다."
+    },
+    {
+      "date": "2026-12-07",
+      "person": "일론 머스크",
+      "key": "elonmuskclaimshighqualitynetworkingdrivesupgpurentalcostsfor",
+      "occasion": "SpaceX GPU 클러스터 임대 비용에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "고품질 네트워킹이 대규모 AI 클러스터의 GPU 임대 비용을 끌어올린다고 주장했다."
     }
   ]
 }
