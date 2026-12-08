@@ -740,6 +740,20 @@
       "key": "elonmuskclaimshighqualitynetworkingdrivesupgpurentalcostsfor",
       "occasion": "SpaceX GPU 클러스터 임대 비용에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "고품질 네트워킹이 대규모 AI 클러스터의 GPU 임대 비용을 끌어올린다고 주장했다."
+    },
+    {
+      "date": "2026-12-08",
+      "person": "시트리니 (Citrini Research)",
+      "key": "btcethxrpdogereboundvitalikbuterinsayscryptographywillsurviv",
+      "occasion": "Citrini Research의 AI 암호 해독 위협 관련 리서치(Y2K급 하드웨어 교체 수혜 분석)",
+      "remark": "AI가 암호체계를 위협하면서 Y2K 때와 같은 규모의 보안 장비 교체 수요가 생길 수 있다고 봤다."
+    },
+    {
+      "date": "2026-12-08",
+      "person": "하워드 막스",
+      "key": "하워드막스메모일반인의시선으로바라본ai",
+      "occasion": "12월 하워드 막스 메모 '일반인의 시선으로 바라본 AI'",
+      "remark": "AI 기업 중 승자가 누구일지, 수익이 어느 규모일지 예측하기 어렵다고 밝혔다."
     }
   ]
 }
