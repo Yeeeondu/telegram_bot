@@ -23,7 +23,7 @@ on:
       job:
         description: "실행할 항목"
         type: choice
-        options: [자동, 브리아셀, 오로라, ISM, 공작기계, 구글트렌드, 인물브리핑, 13F, 블로그주간, 자금조달, 자금조달기록, 업종일간, 업종주간, 어닝콜, 자금조달계획, 유튜브요약, 유튜브주간, 이평선국내, 이평선미국, 시장정리미국, 시장정리한국]
+        options: [자동, 브리아셀, 오로라, ISM, 공작기계, 구글트렌드, 인물브리핑, 13F, 블로그주간, 자금조달, 자금조달기록, 업종일간, 업종주간, 어닝콜, 자금조달계획, 유튜브요약, 유튜브주간, 이평선국내, 이평선미국, 시장정리미국, 시장정리한국, 원자재]
       url:
         description: "영상 주소 (유튜브요약을 고를 때만)"
         type: string
@@ -38,7 +38,7 @@ permissions:
 
 concurrency:
   # 어닝콜은 예약 실행과 수동 실행이 겹치지 않게 같은 그룹으로 묶음
-  group: tracker-${{ (github.event.schedule == '31 22 * * *' || github.event.schedule == '7 0 * * *' || github.event.schedule == '31 7 * * *' || github.event.schedule == '7 9 * * *' || inputs.job == '자동' || inputs.job == '어닝콜') && 'auto' || (github.event.schedule || inputs.job) }}
+  group: tracker-${{ (github.event.schedule == '31 22 * * *' || github.event.schedule == '7 0 * * *' || github.event.schedule == '31 7 * * *' || github.event.schedule == '7 9 * * *' || inputs.job == '자동' || inputs.job == '어닝콜' || inputs.job == '원자재') && 'auto' || (github.event.schedule || inputs.job) }}
 
 jobs:
   run:
@@ -46,6 +46,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 앞 실행이 저장한 최신 상태(state)를 받아야 같은 걸 두 번 보내지 않음
       - name: 무엇을 실행할지 결정
         id: pick
         env:
@@ -75,11 +77,12 @@ jobs:
             "23 7 * * 1-5"|이평선국내)  cmd="ma_alert.py --kr";;
             "53 21 * * 1-5"|이평선미국) cmd="ma_alert.py --us";;
             "17 23 * * 5"|유튜브주간)  cmd="youtube.py --weekly";;
+            원자재)                    cmd="commodities.py --now";;
             *) echo "알 수 없는 실행: $SCHED$JOB"; exit 1;;
           esac
           if [ "$FORCE" = "true" ]; then case "$cmd" in blog_collect.py*) cmd="$cmd --force-send";; *) cmd="$cmd --force";; esac; fi
           echo "cmd=$cmd" >> "$GITHUB_OUTPUT"
-          case "$cmd" in aurora.py*|people.py*|thirteenf.py*|blog_collect.py*|funding.py*|macro.py*|strength.py*|earnings.py*|youtube.py*|ma_alert.py*|community.py*|daily_market.py*|scheduler.py*) echo "browser=false" >> "$GITHUB_OUTPUT";; *) echo "browser=true" >> "$GITHUB_OUTPUT";; esac
+          case "$cmd" in aurora.py*|people.py*|thirteenf.py*|blog_collect.py*|funding.py*|macro.py*|strength.py*|earnings.py*|youtube.py*|ma_alert.py*|community.py*|daily_market.py*|scheduler.py*|commodities.py*) echo "browser=false" >> "$GITHUB_OUTPUT";; *) echo "browser=true" >> "$GITHUB_OUTPUT";; esac
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
