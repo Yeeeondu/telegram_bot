@@ -150,7 +150,7 @@ thirteenf:
 
 # ───────── 매주 일요일 밤: 블로그 학습 + 쉰 블로거 대신 기사 ─────────
 blogs:
-  ids: ["dhgusdnd44", "travelingcompanion", "mech05", "ironbed2", "rnjs1016k", "lollapalooza-"]
+  ids: ["dhgusdnd44", "travelingcompanion", "mech05", "ironbed2", "rnjs1016k", "lollapalooza-", "opushk", "poly1575"]
   max_articles: 15
   names: {"lollapalooza-": "롤라팔루자"}
   # 사용자가 '이런 걸 받고 싶다'고 보여준 예시 (블로거 글에서 찾은 것). 기사·영상 고를 때 기준으로 씀
@@ -163,7 +163,7 @@ blogs:
   profile:
     updated: "2026-11-17"
     summary: >-
-      여섯 블로거 모두 AI 사이클과 그 파급효과를 중심에 두고 있음.
+      여덟 블로거 대부분 AI 사이클과 그 파급효과를 중심에 두고 있음.
       dhgusdnd44: '흥미로운 데이터' 시리즈(AI capex·금리·헤지펀드 포지션·변동성 펀드)와 산업 알아보기 시리즈(조선·전력기기·엔터·방산·광통신·기판 → 최근 로봇 1부).
       travelingcompanion: 메모리(하이닉스·삼성·HBM), 한국 지배구조·IR·주주환원, 소비재 리레이팅(신세계·에이피알·K뷰티), 드러켄밀러·Citrini·SemiAnalysis·Stratechery 등 투자 대가와 해외 리서치.
       mech05: AI가 경제·일자리·연구에 미치는 영향, 앤트로픽 상장, 연산 가격과 CUDA·TPU 경쟁, GLP-1 파급효과, 머스크·스페이스X, 책 리뷰.
@@ -417,3 +417,120 @@ daily_market:
     min_value_rs: 5000000000     # 상대강도 순위는 20일 평균 거래대금 50억원 이상만
     max_per_section: 25
     rs_top: 20
+
+# ---------- 원자재·경기 업황 (격주 토요일 아침) + 관련 기업 저항대 돌파 ----------
+commodities:
+  every_days: 14
+  model: claude-sonnet-5-5          # 콜 발언 정리·최종 정리
+  pick_model: claude-haiku-5-5      # 기사 고르기
+  max_articles: 60
+  call_days: 120                    # 최근 이 기간 안의 가장 최근 콜을 씀
+  prices:                           # 야후 선물 (못 받으면 건너뜀)
+    - {name: 금, sym: "GC=F", unit: "$/oz"}
+    - {name: 은, sym: "SI=F", unit: "$/oz"}
+    - {name: 구리, sym: "HG=F", unit: "$/lb"}
+    - {name: 알루미늄(COMEX), sym: "ALI=F", unit: "$/t"}
+    - {name: WTI, sym: "CL=F", unit: "$/배럴"}
+    - {name: 브렌트, sym: "BZ=F", unit: "$/배럴"}
+    - {name: 미국 휘발유(RBOB), sym: "RB=F", unit: "$/갤런"}
+    - {name: 미국 디젤(ULSD), sym: "HO=F", unit: "$/갤런"}
+    - {name: 천연가스(헨리허브), sym: "NG=F", unit: "$/MMBtu"}
+    - {name: 달러인덱스, sym: "DX-Y.NYB", unit: ""}
+    - {name: 미 10년물 금리, sym: "^TNX", unit: "%"}
+  queries:                          # 구글 뉴스 (최근 2주)
+    - "Saudi Aramco OSP Asia"
+    - "Asia crude imports refiners"
+    - "India crude imports Russia"
+    - "China crude imports"
+    - "VLCC freight rates"
+    - "product tanker rates"
+    - "refining margins Asia"
+    - "diesel crack Europe"
+    - "Russia refinery drone attack"
+    - "refinery capacity new closure"
+    - "OPEC+ output"
+    - "US crude exports Europe Asia"
+    - "rig count oilfield services"
+    - "offshore drilling dayrates"
+    - "metallurgical coal price"
+    - "coking coal China Australia"
+    - "thermal coal price"
+    - "gold price central banks"
+    - "silver price deficit"
+    - "copper price supply"
+    - "zinc treatment charges"
+    - "aluminium premium"
+    - "tungsten price China export"
+    - "sulphur price"
+    - "phosphate DAP price"
+    - "urea price tender"
+    - "potash price"
+    - "fertilizer prices"
+    - "copper inventories LME COMEX Shanghai"
+    - "China copper demand fabricators"
+    - "copper concentrate treatment charges"
+    - "copper demand data centers grid"
+    - "copper market surplus deficit forecast"
+    - "aluminium inventories China demand"
+    - "iron ore steel demand China"
+    - "oil demand forecast IEA OPEC"
+    - "global oil inventories surplus"
+    - "LNG prices Asia Europe"
+    - "gold ETF flows central bank"
+    - "commodity prices inflation PPI"
+    - "ISM prices paid"
+    - "China PMI new orders"
+    - "rail carloads freight"
+    - "trucking freight market"
+  feeds:                            # 본문까지 읽을 수 있는 업계 매체 RSS
+    - "https://www.hellenicshippingnews.com/feed/"
+    - "https://splash247.com/feed/"
+    - "https://oilprice.com/rss/main"
+    - "https://www.mining.com/feed/"
+    - "https://www.eia.gov/rss/todayinenergy.xml"
+  feed_keywords: "crude|oil|refin|tanker|VLCC|OSP|diesel|gasoline|LNG|coal|gold|silver|copper|zinc|alumin|tungsten|sulph|sulfur|phosph|fertili|urea|potash|ammonia|freight|rail|truck|drill|rig"
+  # 관련 기업 (t: 미국 티커, group: 메시지 묶음)
+  companies:
+    - {t: HCC, name: 워리어 멧 콜, group: 석탄}
+    - {t: METC, name: 라마코, group: 석탄}
+    - {t: AMR, name: 알파 메탈러지컬, group: 석탄}
+    - {t: CNR, name: 코어 내추럴 리소시스, group: 석탄}
+    - {t: BTU, name: 피바디, group: 석탄}
+    - {t: XOM, name: 엑손모빌, group: 석유·정유}
+    - {t: CVX, name: 셰브론, group: 석유·정유}
+    - {t: SHEL, name: 쉘, group: 석유·정유}
+    - {t: VLO, name: 발레로, group: 석유·정유}
+    - {t: MPC, name: 마라톤 페트롤리엄, group: 석유·정유}
+    - {t: PSX, name: 필립스66, group: 석유·정유}
+    - {t: PBF, name: PBF 에너지, group: 석유·정유}
+    - {t: SLB, name: 슐럼버거(SLB), group: 석유 서비스}
+    - {t: HAL, name: 할리버튼, group: 석유 서비스}
+    - {t: BKR, name: 베이커휴즈, group: 석유 서비스}
+    - {t: FRO, name: 프론트라인, group: 유조선}
+    - {t: ECO, name: 오케아니스 에코 탱커스, group: 유조선}
+    - {t: DHT, name: DHT 홀딩스, group: 유조선}
+    - {t: INSW, name: 인터내셔널 시웨이즈, group: 유조선}
+    - {t: TNK, name: 티케이 탱커스, group: 유조선}
+    - {t: STNG, name: 스콜피오 탱커스(제품선), group: 유조선}
+    - {t: NE, name: 노블, group: 해양시추}
+    - {t: RIG, name: 트랜스오션, group: 해양시추}
+    - {t: VAL, name: 발라리스, group: 해양시추}
+    - {t: BORR, name: 보르 드릴링, group: 해양시추}
+    - {t: CSX, name: CSX(철도), group: 화물 운송}
+    - {t: UNP, name: 유니온퍼시픽(철도), group: 화물 운송}
+    - {t: KNX, name: 나이트-스위프트(트럭), group: 화물 운송}
+    - {t: ODFL, name: 올드 도미니언(트럭), group: 화물 운송}
+    - {t: JBHT, name: JB 헌트(트럭·인터모달), group: 화물 운송}
+    - {t: MOS, name: 모자이크(인산·칼륨), group: 비료}
+    - {t: NTR, name: 뉴트리엔, group: 비료}
+    - {t: CF, name: CF 인더스트리즈(질소), group: 비료}
+    - {t: NEM, name: 뉴몬트(금), group: 금·은}
+    - {t: AEM, name: 애그니코 이글(금), group: 금·은}
+    - {t: PAAS, name: 팬아메리칸 실버, group: 금·은}
+    - {t: HL, name: 헤클라(은), group: 금·은}
+    - {t: FCX, name: 프리포트-맥모란(구리), group: 비철}
+    - {t: SCCO, name: 서던 코퍼, group: 비철}
+    - {t: TECK, name: 텍 리소시스(구리·아연), group: 비철}
+    - {t: AA, name: 알코아(알루미늄), group: 비철}
+    - {t: CENX, name: 센추리 알루미늄, group: 비철}
+    - {t: ALM, name: 알몬티(텅스텐), group: 비철}
