@@ -25,6 +25,10 @@
     "earnings": 0.2364
   },
   "2026-12-10": {
-    "briacell": 0.0004
+    "briacell": 0.0004,
+    "people": 0.1255,
+    "daily_market--us": 0.0413,
+    "funding--plans": 0.0962,
+    "earnings": 0.1919
   }
 }
