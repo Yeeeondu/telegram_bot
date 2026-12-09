@@ -29,6 +29,7 @@
     "people": 0.1255,
     "daily_market--us": 0.0413,
     "funding--plans": 0.0962,
-    "earnings": 0.1919
+    "earnings": 0.1919,
+    "macro--only=jp_machine_tool": 0.069
   }
 }
