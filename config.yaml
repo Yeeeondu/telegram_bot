@@ -534,3 +534,25 @@ commodities:
     - {t: AA, name: 알코아(알루미늄), group: 비철}
     - {t: CENX, name: 센추리 알루미늄, group: 비철}
     - {t: ALM, name: 알몬티(텅스텐), group: 비철}
+
+# ---------- 관심 기업 분기 실적 정리 (AI 활용 여부와 관계없이) ----------
+watch_calls:
+  model: claude-sonnet-5-5
+  backfill_days: 100      # 처음 실행 때 이 기간 안의 가장 최근 실적 1건씩을 무음으로 보냄
+  us:                     # 모틀리풀 어닝콜 원문 + SEC 보도자료
+    - {t: PINS, name: 핀터레스트, en: Pinterest}
+    - {t: GRND, name: 그라인더, en: Grindr}
+    - {t: MTCH, name: 매치 그룹, en: Match Group}
+    - {t: TDUP, name: 스레드업, en: ThredUp}
+    - {t: RBLX, name: 로블록스, en: Roblox}
+    - {t: BW, name: 밥콕앤윌콕스, en: Babcock & Wilcox}
+    - {t: PLTR, name: 팔란티어, en: Palantir}
+  jp:                     # TDnet 결산단신·설명자료 (code: 증권코드, ja: 기사 검색용 일본어 이름)
+    - {code: "6098", name: 리크루트 홀딩스, ja: リクルート, recruit: true}
+    - {code: "6136", name: OSG, ja: オーエスジー}
+    - {code: "5253", name: 커버(Cover), ja: カバー}
+    - {code: "5032", name: ANYCOLOR, ja: ANYCOLOR}
+    - {code: "8136", name: 산리오, ja: サンリオ}
+    - {code: "3563", name: 푸드앤드라이프 컴퍼니즈(스시로), ja: FOOD & LIFE COMPANIES}
+  hk:                     # HKEX 공시 (stock_id: HKEX 내부 번호)
+    - {code: "09992", name: 팝마트, en: Pop Mart, stock_id: 1000068054}

@@ -4,3 +4,4 @@ PyYAML>=6.0
 playwright>=1.44
 youtube-transcript-api>=0.6
 yt-dlp>=2024.1
+pypdf>=4.0
