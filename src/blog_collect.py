@@ -290,8 +290,8 @@ def main():
 
     silent = [b for b in cfg["ids"] if db.get(b) and not posted_recently(db[b])]
     print(f"이번 주 글이 없는 블로거: {silent or '없음'}")
-    if silent or "--force-send" in sys.argv:
-        send_for_silent(silent or cfg["ids"], st.get("profile"), cfg.get("profile"), cfg.get("max_articles", 15))
+    # 블로거가 글을 썼든 안 썼든 매주 블로거 전체 관심사로 읽을 만한 기사를 보냄
+    send_for_silent(cfg["ids"], st.get("profile"), cfg.get("profile"), cfg.get("max_articles", 15))
 
 
 if __name__ == "__main__":

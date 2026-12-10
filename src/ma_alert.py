@@ -14,7 +14,7 @@ import sys
 
 import requests
 
-from common import UA, load_config, load_state, save_state, notify_error_once, send_message, html_escape
+from common import UA, load_config, load_state, save_state, notify_error_once, send_message, send_photo, html_escape
 
 DEFAULT = {
     "kr": [{"name": "코스피", "yahoo": "^KS11", "naver": "KOSPI"},
@@ -116,6 +116,32 @@ def events(a, rule, i=-1):
     return out
 
 
+def chart(a, name, mas, path, days=180):
+    """일봉(종가 캔들 간이) + 이평선 차트 이미지."""
+    from charts import plt
+    import matplotlib.dates as mdates
+    import datetime as _dt
+    n = len(a)
+    start = max(0, n - days)
+    xs = [_dt.date.fromisoformat(x["d"]) for x in a[start:]]
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    for k, x in enumerate(a[start:]):  # 캔들: 양봉 빨강, 음봉 파랑 (한국식)
+        col = "#dc2626" if x["c"] >= x["o"] else "#2563eb"
+        ax.vlines(xs[k], x["l"], x["h"], color=col, linewidth=0.6)
+        ax.vlines(xs[k], min(x["o"], x["c"]), max(x["o"], x["c"]), color=col, linewidth=2.2)
+    colors = ["#f59e0b", "#10b981", "#8b5cf6", "#6b7280"]
+    for m, col in zip(mas, colors):
+        ys = [sma(a, i, m) for i in range(start, n)]
+        ax.plot(xs, ys, color=col, linewidth=1.3, label=f"{m}일선")
+    ax.set_title(f"{name} 일봉과 이동평균선 (최근 {days}거래일)", fontsize=12)
+    ax.legend(loc="upper left", fontsize=8, frameon=False, ncol=4)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%y.%m"))
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    return path
+
+
 def main():
     mkt = "kr" if "--kr" in sys.argv else "us"
     cfg = load_config().get("ma_alert", {})
@@ -140,14 +166,28 @@ def main():
         chg = 100 * (a[-1]["c"] / a[-2]["c"] - 1)
         print(f"{ix['name']} {last}: {len(ev)}건")
         if ev:
-            blocks.append(f"<b>{html_escape(ix['name'])}</b> {fmt(a[-1]['c'])} ({chg:+.2f}%)\n" + "\n".join(f"• {e}" for e in ev))
+            text = f"<b>{html_escape(ix['name'])}</b> {fmt(a[-1]['c'])} ({chg:+.2f}%)\n" + "\n".join(f"• {e}" for e in ev)
+            img = None
+            try:
+                img = chart(a, ix["name"], rule["mas"], f"/tmp/ma_{mkt}_{len(blocks)}.png")
+            except Exception as e:  # noqa: BLE001
+                print(f"차트 실패: {e}", file=sys.stderr)
+            blocks.append((text, img))
     save_state("ma_alert", st)
     if fails and len(fails) == len(indices):
         notify_error_once(f"이평선 알림({mkt})", " / ".join(fails))
     if blocks:
         mas = "·".join(str(n) for n in rule["mas"])
         head = f"📏 <b>{'국내' if mkt == 'kr' else '미국'} 지수 이평선</b> ({day[5:].replace('-', '/')}, {mas}일선)"
-        send_message(head + "\n\n" + "\n\n".join(blocks))
+        send_message(head)
+        for text, img in blocks:  # 지수마다 차트 사진 + 설명
+            if img:
+                try:
+                    send_photo(img, caption=text)
+                    continue
+                except Exception as e:  # noqa: BLE001
+                    print(f"사진 전송 실패: {e}", file=sys.stderr)
+            send_message(text)
 
 
 if __name__ == "__main__":

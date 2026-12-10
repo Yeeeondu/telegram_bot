@@ -14,7 +14,7 @@ import datetime as dt
 import json
 import sys
 
-from common import html_escape, load_config, load_state, notify_error_once, save_state, send_message
+from common import html_escape, load_config, load_state, notify_error_once, save_state, send_message, send_photo
 from news import ask_claude_json, google_news, llm_available
 
 MONTH_EN = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -70,6 +70,60 @@ def value_for(ind, ym, hist):
     return None
 
 
+def backfill(ind, rec, hist, ym, months=24):
+    """차트용: 최근 months개월 중 기록에 없는 달을 발표 기사에서 채움 (실패한 달은 25일 동안 다시 안 찾음)."""
+    miss = rec.setdefault("miss", {})
+    today = dt.date.today()
+    for k in range(months - 1, 0, -1):
+        m = shift(ym, -k)
+        if m in hist:
+            continue
+        tried = miss.get(m)
+        if tried and (today - dt.date.fromisoformat(tried)).days < 25:
+            continue
+        if value_for(ind, m, hist) is None:
+            miss[m] = today.isoformat()
+
+
+def chart(ind, hist, ym, path, months=24):
+    from charts import plt
+    xs = [shift(ym, -k) for k in range(months - 1, -1, -1)]
+    ys = [hist.get(m) for m in xs]
+    labels = [f"{m[2:4]}.{m[5:]}" for m in xs]
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    ax.set_axisbelow(True)
+    if ind["change"] == "point":          # 지수: 선 + 50 기준선
+        pts = [(i, y) for i, y in enumerate(ys) if y is not None]
+        ax.plot([i for i, _ in pts], [y for _, y in pts], color="#2563eb", linewidth=2, marker="o", markersize=3)
+        ax.axhline(50, color="#9ca3af", linestyle="--", linewidth=1)
+        ax.text(0, 50, " 50 (확장/위축 기준)", va="bottom", fontsize=8, color="#6b7280")
+    else:                                 # 금액: 막대 + 전년 같은 달 대비 증감률 선
+        cols = ["#2563eb" if i == len(xs) - 1 else "#93c5fd" for i in range(len(xs))]
+        ax.bar(range(len(xs)), [y or 0 for y in ys], color=cols)
+        ax.set_ylabel(ind["suffix"])
+        yoy = [((hist[m] / hist[shift(m, -12)] - 1) * 100) if hist.get(m) and hist.get(shift(m, -12)) else None for m in xs]
+        if any(v is not None for v in yoy):
+            ax2 = ax.twinx()
+            pts = [(i, v) for i, v in enumerate(yoy) if v is not None]
+            ax2.plot([i for i, _ in pts], [v for _, v in pts], color="#dc2626", linewidth=1.6, marker="o", markersize=3,
+                     label="전년 같은 달 대비(%)")
+            ax2.axhline(0, color="#fca5a5", linewidth=0.8)
+            ax2.set_ylabel("전년 대비 %")
+            ax2.spines["right"].set_visible(True)
+            ax2.grid(False)
+            ax2.legend(loc="upper left", fontsize=8, frameon=False)
+    for i, y in enumerate(ys):
+        if y is None:
+            ax.text(i, ax.get_ylim()[0], "·", ha="center", color="#9ca3af")
+    ax.set_xticks(range(len(xs)))
+    ax.set_xticklabels(labels, rotation=90, fontsize=7)
+    ax.set_title(f"{ind['name']} (최근 {months}개월)", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    return path
+
+
 def fmt(ind, v):
     return f"{v:,.1f}{ind['suffix']}"
 
@@ -121,10 +175,24 @@ def main():
         y, m = ym.split("-")
         src = arts[r["source_idx"]]["link"] if isinstance(r.get("source_idx"), int) and r["source_idx"] < len(arts) else ""
         msg = (f"📈 <b>{html_escape(ind['name'])}</b> — {y}년 {int(m)}월\n"
-               f"{fmt(ind, val)} (MoM {mom}, YoY {yoy})\n"
-               + (f'<a href="{html_escape(src)}">기사</a> · ' if src else "")
-               + f'<a href="{ind["url"]}">차트</a>')
-        send_message(msg)
+               f"{fmt(ind, val)} (MoM {mom}, YoY {yoy})"
+               + (f'\n<a href="{html_escape(src)}">기사</a>' if src else ""))
+        img = None
+        try:
+            backfill(ind, rec, hist, ym)
+            save_state("macro", st)
+            img = chart(ind, hist, ym, f"/tmp/macro_{key}.png")
+        except Exception as e:  # noqa: BLE001
+            print(f"{ind['name']} 차트 실패: {e}", file=sys.stderr)
+        sent = False
+        if img:
+            try:
+                send_photo(img, caption=msg)
+                sent = True
+            except Exception as e:  # noqa: BLE001
+                print(f"사진 전송 실패: {e}", file=sys.stderr)
+        if not sent:
+            send_message(msg)
         rec["last_sent"] = ym
         save_state("macro", st)
     if failed:

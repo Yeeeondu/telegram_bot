@@ -5,7 +5,7 @@
 
 python src/youtube.py                       # 환경변수 YT_URL 의 영상 하나
 python src/youtube.py https://youtu.be/...  # 직접 지정
-python src/youtube.py --weekly              # 매주 토요일 아침 (금요일 밤까지 1주일): 블로거 6명이 관심 가질 이번 주 영상 5편 안팎을 골라 요약
+python src/youtube.py --weekly              # 매주 토요일 아침 (금요일 밤까지 1주일): 블로거들이 관심 가질 이번 주 영상 5편 안팎을 골라 요약
 """
 import glob
 import html
@@ -226,7 +226,7 @@ def profile_text():
 
 def make_queries(prof, n=14):
     res = ask_claude_json(
-        f"아래는 투자 블로거 6명의 관심사다.\n{prof}\n\n"
+        f"아래는 투자 블로거들의 관심사다.\n{prof}\n\n"
         f"이들이 보고 정리할 만한 유튜브 '긴 영상'(투자자·경영진·연구자 인터뷰, 강연, 팟캐스트)을 찾을 검색어 {n}개를 만들어라. "
         "영어 위주, 한국어 2~3개. 인물 이름·회사·주제를 구체적으로 (예: 'Altimeter AI investing lecture', "
         "'Druckenmiller interview', 'SemiAnalysis Dylan Patel podcast', 'humanoid robot supply chain interview'). "
@@ -239,7 +239,7 @@ def pick(prof, cands, n):
                 "when": c["when"], "views": c["views"], "desc": c["desc"]} for k, c in enumerate(cands)]
     ex = load_config()["blogs"].get("examples", [])
     res = ask_claude_json(
-        f"아래는 투자 블로거 6명의 관심사다.\n{prof}\n\n이번 주 올라온 유튜브 영상 후보다. "
+        f"아래는 투자 블로거들의 관심사다.\n{prof}\n\n이번 주 올라온 유튜브 영상 후보다. "
         f"이 블로거들이 정리해 볼 만한 영상을 좋은 순서로 {n + 3}개까지 골라라.\n"
         "고를 것: 핵심 인물(투자자·경영진·연구자·애널리스트)이 직접 오래 말하는 인터뷰·강연·팟캐스트, "
         "산업 구조·수요·공급·설비투자·기술 변화처럼 앞으로를 내다보는 내용. 블로거 관심사와 겹칠수록 좋음.\n"

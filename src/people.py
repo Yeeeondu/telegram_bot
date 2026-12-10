@@ -1,6 +1,7 @@
 """매일 06:00 — 지난 24시간 동안 관심 인물들이 AI·주식시장에 대해 직접 한 말·글(인터뷰·연설·메모·SNS)만 링크 (없으면 안 보냄).
 이미 보낸 자리(같은 인터뷰·같은 메모)는 45일 동안 다시 보내지 않음. 포트폴리오 변동·해석 기사는 뺌."""
 import datetime as dt
+import html
 import json
 import re
 import sys
@@ -48,6 +49,9 @@ def pick_with_llm(bundle, topic_hint, already):
               " - 포트폴리오·13F·매수·매도·지분 변동 기사 (본인이 직접 설명한 인터뷰가 아니면)\n"
               " - 남이 그 사람의 생각·전략을 해석·분석·추측한 기사 ('~가 보는 시장', '~를 따라 할까', '~가 팔았다, 누가 맞나' 류)\n"
               " - 예전 발언을 다시 모아 소개하는 기사, 명언 모음\n"
+              " - 아래 '이미 보낸 자리'의 발언(remark)을 다시 전하거나 재정리한 기사 (다른 매체·다른 제목이어도, "
+              "여러 사람·여러 주제를 섞은 시황·코인 정리 기사 속에 들어 있어도 제외)\n"
+              " - 여러 인물이나 주제를 한데 묶은 시황 정리·뉴스 모음 기사\n"
               " - 부동산·자선·개인사·소송·재산, 그 사람 회사(시타델·버크셔·테슬라 등)의 일반 뉴스, 이름만 나오는 일반 기사\n"
               " - 동명이인\n"
               "같은 자리(같은 인터뷰·같은 메모·같은 글)에서 나온 발언은 기사가 여러 개여도 하나의 occasion으로 묶고 그중 원문에 가장 가까운 기사 1개만.\n"
@@ -63,6 +67,38 @@ def _key(title):
     return re.sub(r"\W+", "", title.lower())[:60]
 
 
+CITADEL = "https://www.citadelsecurities.com"
+CITADEL_SERIES = ("global-macro-strategy", "global-market-intelligence", "macro-thoughts")
+
+
+def citadel_new(st):
+    """시타델 시큐리티즈 코멘터리(Global Macro Strategy 등) 새 글. 처음 실행 때는 최근 3일 글만."""
+    import requests
+    from common import UA
+    seen = set(st.setdefault("citadel_seen", []))
+    first = not seen
+    page = requests.get(f"{CITADEL}/news-and-insights/", headers={"User-Agent": UA}, timeout=30).text
+    paths = re.findall(r"/news-and-insights/(?:" + "|".join(CITADEL_SERIES) + r")/[a-z0-9-]+", page)
+    out = []
+    for path in dict.fromkeys(paths):
+        if path in seen:
+            continue
+        seen.add(path)
+        try:
+            art = requests.get(CITADEL + path + "/", headers={"User-Agent": UA}, timeout=30).text
+        except Exception:  # noqa: BLE001
+            continue
+        d = re.search(r'"datePublished":"(\d{4}-\d{2}-\d{2})', art) or re.search(r'published_time" content="(\d{4}-\d{2}-\d{2})', art)
+        t = re.search(r"<title>(.*?)</title>", art, re.S)
+        if not d or (dt.date.today() - dt.date.fromisoformat(d.group(1))).days > 3:
+            continue
+        title = html.unescape(t.group(1)).replace(" - Citadel Securities", "").strip() if t else path.rsplit("/", 1)[-1]
+        series = path.split("/")[2].replace("-", " ").title()
+        out.append((title, CITADEL + path + "/", series, d.group(1)))
+    st["citadel_seen"] = sorted(seen)
+    return out
+
+
 def main():
     cfg = load_config()["people"]
     st = load_state("people")
@@ -73,8 +109,14 @@ def main():
     for p in cfg["list"]:  # 이미 보낸 기사는 처음부터 제외
         bundle[p["name"]] = [i for i in collect(p) if _key(i["title"]) not in sent_titles
                              and not NOT_REMARK.search(i["title"])]
-    if sum(len(v) for v in bundle.values()) == 0:
+    try:
+        citadel = citadel_new(st)
+    except Exception as e:  # noqa: BLE001
+        print(f"시타델 코멘터리 실패: {e}", file=sys.stderr)
+        citadel = []
+    if sum(len(v) for v in bundle.values()) == 0 and not citadel:
         print("새 기사 없음")
+        save_state("people", st)
         return
 
     chosen, remarks = None, {}
@@ -103,8 +145,8 @@ def main():
             print(f"AI 선별 실패, 키워드로 대신 고름: {e}", file=sys.stderr)
             chosen = None
     if chosen is None:
-        print("AI 선별을 못 해서 오늘은 보내지 않음 (해석 기사가 섞일 수 있어서)")
-        return
+        print("AI 선별을 못 해서 오늘은 인물 기사는 보내지 않음 (해석 기사가 섞일 수 있어서)")
+        chosen = {}
     if False:
         # 영어 단어는 단어 단위로 비교 ('ai'가 'said' 안에서 걸리지 않도록)
         pats = [re.compile(r"\b" + re.escape(k.lower()) + r"\b") if k.isascii() else re.compile(re.escape(k))
@@ -115,7 +157,11 @@ def main():
     blocks = [f"<b>{html_escape(name)}</b>\n" + "\n".join(
         f"  · {link(i['title'][:110], i['link'])} ({html_escape(i['source'])})" for i in items)
         for name, items in chosen.items() if items]
+    if citadel:
+        blocks.append("<b>시타델 시큐리티즈 코멘터리</b>\n" + "\n".join(
+            f"  · {link(t, u)} ({html_escape(sr)}, {d[5:].replace('-', '/')})" for t, u, sr, d in citadel))
     if not blocks:
+        save_state("people", st)
         print("관련 발언 없음 → 메시지 안 보냄")
         return
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%m/%d")

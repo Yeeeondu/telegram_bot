@@ -23,13 +23,13 @@ EVERYDAY = set(range(7))
 # (이름, 요일, 시작, 마감, 명령) — 시작~마감 사이에 처음 불렸을 때 실행. 오래 걸리는 어닝콜은 맨 뒤.
 TASKS = [
     ("인물브리핑", EVERYDAY, "06:30", "12:00", ["people.py"]),
-    ("업종일간", US_DAYS, "06:45", "12:00", ["strength.py", "--daily"]),
     ("이평선미국", US_DAYS, "06:50", "12:00", ["ma_alert.py", "--us"]),
     ("시장정리미국", US_DAYS, "07:00", "12:00", ["daily_market.py", "--us"]),
     ("자금조달계획", EVERYDAY, "06:30", "14:00", ["funding.py", "--plans"]),
     ("시장정리한국", WEEKDAYS, "15:50", "22:00", ["daily_market.py", "--kr"]),
     ("이평선국내", WEEKDAYS, "15:50", "22:00", ["ma_alert.py", "--kr"]),
     ("이용료보고", {SUN}, "15:50", "23:00", ["costs.py"]),
+    ("원자재업황", {SAT}, "06:30", "14:00", ["commodities.py"]),   # 격주: 직전 발송 13일 전이면 스스로 건너뜀
     ("어닝콜", EVERYDAY, "06:30", "14:00", ["earnings.py"]),
 ]
 

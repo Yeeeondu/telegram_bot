@@ -85,8 +85,7 @@ def send_for_silent(silent, ai_prof, cfg_prof, n=15):
             rnd += 1
 
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%m/%d")
-    lines = [f"📚 <b>이번 주 쉰 블로거 대신 고른 기사</b> ({today})",
-             f"<i>{html_escape(', '.join(silent))}</i>"]
+    lines = [f"📚 <b>이번 주 블로거 관심 기사</b> ({today})"]
     for k, c in enumerate(picks, 1):
         lines.append(f"{k}. {link(c['title'][:110], c['link'])}")
     send_long("\n".join(lines))

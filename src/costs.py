@@ -3,7 +3,7 @@ import datetime as dt
 
 from common import load_state, send_message
 
-NAMES = {"earnings": "어닝콜 AI 체크", "people": "투자 거물 발언", "funding--plans": "자금 조달 계획 언급",
+NAMES = {"earnings": "어닝콜 AI 체크", "commodities": "원자재 업황(격주)", "commodities--now": "원자재 업황(수동)", "people": "투자 거물 발언", "funding--plans": "자금 조달 계획 언급",
          "funding": "자금 조달 정리", "daily_market--us": "미국 시장정리", "youtube--weekly": "유튜브 주간 요약",
          "youtube": "유튜브 요약(수동)", "blog_collect": "블로그 학습·기사", "briacell": "브리아셀",
          "thirteenf": "13F", "macro--only=ism_pmi": "ISM", "macro--only=jp_machine_tool": "공작기계"}
