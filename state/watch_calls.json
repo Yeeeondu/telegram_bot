@@ -1,0 +1,83 @@
+{
+  "sent": {
+    "US:RBLX:Q3 2026": "2026-12-10"
+  },
+  "fail": {
+    "US:PINS:Q3 2026": 1,
+    "US:GRND:Q3 2026": 1,
+    "US:MTCH:Q3 2026": 1,
+    "US:BW:Q3 2026": 1,
+    "US:PLTR:Q3 2026": 1,
+    "JP:5253:202703Q2": 1,
+    "JP:6098:202703Q2": 1,
+    "JP:5032:202704Q2": 1
+  },
+  "us_started": true,
+  "jp_pending": {
+    "JP:5253:202703Q2": {
+      "code": "5253",
+      "fy": "202703",
+      "q": 2,
+      "day": "2026-11-11",
+      "time": "15:30",
+      "docs": [
+        {
+          "kind": "deck",
+          "title": "2027年3月期 第2四半期決算説明資料",
+          "url": "https://www.release.tdnet.info/inbs/140120261111573668.pdf"
+        },
+        {
+          "kind": "tanshin",
+          "title": "2027年3月期 第2四半期（中間期）決算短信〔日本基準〕(非連結)",
+          "url": "https://www.release.tdnet.info/inbs/140120261111573347.pdf"
+        }
+      ]
+    },
+    "JP:6098:202703Q2": {
+      "code": "6098",
+      "fy": "202703",
+      "q": 2,
+      "day": "2026-11-11",
+      "time": "15:30",
+      "docs": [
+        {
+          "kind": "tanshin",
+          "title": "2027年3月期 第2四半期(中間期)決算短信〔IFRS〕(連結)",
+          "url": "https://www.release.tdnet.info/inbs/140120261106568174.pdf"
+        },
+        {
+          "kind": "deck",
+          "title": "2027年3月期 第2四半期決算説明",
+          "url": "https://www.release.tdnet.info/inbs/140120261110570885.pdf"
+        }
+      ]
+    },
+    "JP:5032:202704Q2": {
+      "code": "5032",
+      "fy": "202704",
+      "q": 2,
+      "day": "2026-12-09",
+      "time": "15:30",
+      "docs": [
+        {
+          "kind": "tanshin",
+          "title": "2027年４月期 第２四半期（中間期）決算短信〔日本基準〕（非連結）",
+          "url": "https://www.release.tdnet.info/inbs/140120261209593705.pdf"
+        },
+        {
+          "kind": "deck",
+          "title": "2027年４月期 第２四半期決算説明資料",
+          "url": "https://www.release.tdnet.info/inbs/140120261209593710.pdf"
+        },
+        {
+          "kind": "extra",
+          "title": "通期業績予想の修正および配当予想の修正に関するお知らせ",
+          "url": "https://www.release.tdnet.info/inbs/140120261209593718.pdf"
+        }
+      ]
+    }
+  },
+  "tdnet_scanned": "2026-12-09",
+  "jp_started": true,
+  "hk_started": true
+}
