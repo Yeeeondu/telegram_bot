@@ -768,6 +768,21 @@
       "key": "elonmuskpredictshumanoidrobotswillprobablyaccountfor80oftesl",
       "occasion": "휴머노이드 로봇과 테슬라 장기 매출에 대한 머스크 본인의 공개 발언(인터뷰로 추정)",
       "remark": "휴머노이드 로봇이 테슬라 장기 매출의 약 80%를 차지할 것이며, 친구들도 \"아마 1년쯤 뒤\" 로봇을 가질 수 있을 것이라고 말했다."
+    },
+    {
+      "date": "2026-12-10",
+      "person": "일론 머스크",
+      "key": "elonmuskwarnsaidebtcrisisisalreadyhereasneocloudsstruggletof",
+      "occasion": "네오클라우드 자금난과 AI 부채 위기에 대한 머스크 본인의 공개 발언(Nscale의 Anthropic 데이터센터 중단 직후, SNS 글로 추정)",
+      "remark": "투자등급이 아닌 AI 데이터센터 건설업체에는 부채 위기가 이미 와 있고 네오클라우드에는 희망이 거의 없다고 경고했다."
+    },
+    {
+      "date": "2026-12-10",
+      "person": "일론 머스크",
+      "key": "musktheyrerunningoutofmathpuzzlesthataicantsolvegoodnewsfors",
+      "occasion": "AI 수학 문제 해결력에 대한 머스크 본인의 공개 발언",
+      "remark": "\"AI가 풀지 못하는 수학 퍼즐이 바닥나고 있다\"고 말했다."
     }
-  ]
+  ],
+  "citadel_seen": []
 }
