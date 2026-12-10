@@ -23,6 +23,7 @@ EVERYDAY = set(range(7))
 # (이름, 요일, 시작, 마감, 명령) — 시작~마감 사이에 처음 불렸을 때 실행. 오래 걸리는 어닝콜은 맨 뒤.
 TASKS = [
     ("인물브리핑", EVERYDAY, "06:30", "12:00", ["people.py"]),
+    ("pv매거진", EVERYDAY, "06:30", "12:00", ["pvmag.py"]),
     ("이평선미국", US_DAYS, "06:50", "12:00", ["ma_alert.py", "--us"]),
     ("시장정리미국", US_DAYS, "07:00", "12:00", ["daily_market.py", "--us"]),
     ("자금조달계획", EVERYDAY, "06:30", "14:00", ["funding.py", "--plans"]),
