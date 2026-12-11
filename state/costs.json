@@ -41,6 +41,7 @@
     "funding--plans": 0.1061,
     "earnings": 0.3143,
     "watch_calls--us": 0.3544,
-    "macro--only=jp_machine_tool": 0.0267
+    "macro--only=jp_machine_tool": 0.0267,
+    "watch_calls--asia": 0.2405
   }
 }
