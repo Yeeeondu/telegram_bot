@@ -40,6 +40,7 @@
     "daily_market--us": 0.0455,
     "funding--plans": 0.1061,
     "earnings": 0.3143,
-    "watch_calls--us": 0.3544
+    "watch_calls--us": 0.3544,
+    "macro--only=jp_machine_tool": 0.0267
   }
 }
