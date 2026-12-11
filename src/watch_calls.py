@@ -96,8 +96,12 @@ SYSTEM = """너는 기업 실적을 한국 개인투자자에게 정리해 주�
 - 전년 동기 대비(YoY), 직전 분기 대비(QoQ)는 자료에 있거나 계산 가능할 때 붙여라. bp는 %p로(110bp=1.1%p).
 - 금액 표기: 미국은 $35.44B·$120M 형식, 일본은 억엔(예: 1,215.5억엔), 중국·홍콩은 억위안.
 - 조정(Non-GAAP) 수치와 GAAP 수치를 구분해 표시하라.
-- 질의응답(qa)은 자료에 질의응답이 있을 때만 3~10개. 질문자 이름(소속)과 답변자 직책을 who에 적고, 질문·답변은 각 1~2문장.
-  경영진이 답을 피했으면 '답변하지 않았다'고 분명히 써라. 질의응답 자료가 없으면 빈 배열.
+- 질의응답(qa)은 자료에 질의응답이 있을 때만 3~10개. 질문자 이름(소속)과 답변자 직책을 who에 적어라.
+  질문(q)과 답변(a)은 요약하거나 '~라고 했습니다/답했습니다' 식으로 옮겨 쓰지 말고, 원문에서 핵심 문장을 골라 그대로 직역하라.
+  말한 사람의 1인칭 그대로("저희는 ~로 보고 있습니다", "~입니까?")여야 한다. 원문에 없는 말을 덧붙이지 말고,
+  문장을 건너뛴 곳은 '…'로 표시하라. 답변은 핵심 문장 2~5개 정도. 답을 피했으면 피한 그 말을 그대로 옮겨라.
+  일본어·영어 원문 모두 같은 방식. 질의응답 자료가 없으면 빈 배열.
+- message(경영진 핵심 메시지)도 경영진 발언 원문에서 가장 중요한 1~3문장을 그대로 직역해 따옴표로 묶어라. 발언 원문이 없으면 자료 내용을 짧게 정리.
 - quality_score: 1~10. 예상치 대비 매출·이익, 가이던스 방향, 핵심 지표 추세, 이익률 변화를 종합한 실적의 질.
 - 쉬운 한국어, 짧은 문장."""
 
@@ -109,7 +113,7 @@ SCHEMA = {"type": "object", "properties": {
         "label": {"type": "string", "description": "예: 'EPS (Non-GAAP)', '매출', '영업이익', '영업이익률'"},
         "value": {"type": "string", "description": "예: '$3.91 (예상 $3.83, +2.09%)' 또는 '$35.44B (예상 $34.89B, +1.58%, YoY +96.67%)'"}},
         "required": ["label", "value"]}},
-    "message": {"type": "string", "description": "경영진 핵심 메시지 2문장"},
+    "message": {"type": "string", "description": "경영진 발언 원문에서 고른 1~3문장의 직역 (따옴표, 말한 사람 직책 표시)"},
     "kpis": {"type": "array", "items": {"type": "string"},
              "description": "서프라이즈·핵심 KPI 3~6개. 형식 '[짧은 제목]: 내용' (제목 없이 써도 됨)"},
     "reaction_reason": {"type": "string", "description": "주가 반응이 주어졌을 때만: 그 원인 1~2문장"},
@@ -139,7 +143,8 @@ def render(head, session, rep, reaction_txt, foot, links):
         b1.append(f"🎯 실적 퀄리티: {sc}/10 {badge(sc)}")
     b1.append(f"주가 반응: {html_escape(reaction_txt or '아직 반영 전')}")
     b1 += ["", "📮 <b>기업 개요</b>", html_escape(rep.get("about", "")), "", "📊 <b>핵심 실적 vs 컨센서스</b>"]
-    b1 += [f"- {html_escape(r['label'])}: {html_escape(r['value'])}" for r in rep.get("results", [])]
+    b1 += [f"- {html_escape(r['label'])}: {html_escape(r.get('value', ''))}" if r.get("label") else f"- {html_escape(r.get('value', ''))}"
+           for r in rep.get("results", []) if isinstance(r, dict)]
     if foot:
         b1.append(f"<i>* {html_escape(foot)}</i>")
     b1 += ["", "🗣 <b>경영진 핵심 메시지</b>", html_escape(rep.get("message", "")), "", "🔥 <b>서프라이즈 & 핵심 KPI</b>"]
@@ -148,8 +153,9 @@ def render(head, session, rep, reaction_txt, foot, links):
         b1.append(f"- 주가 반응 원인: {html_escape(rep['reaction_reason'])}")
     b1 += ["", "🚀 <b>가이던스</b>", html_escape(rep.get("guidance", ""))]
     blocks = ["\n".join(b1)]
-    if rep.get("qa"):
-        blocks.append(render_qa(rep["qa"]))
+    qa = [x for x in rep.get("qa", []) if isinstance(x, dict) and x.get("q")]
+    if qa:
+        blocks.append(render_qa(qa))
     if links:
         blocks.append(" · ".join(f'<a href="{html_escape(u)}">{html_escape(t)}</a>' for t, u in links))
     return blocks
@@ -158,7 +164,7 @@ def render(head, session, rep, reaction_txt, foot, links):
 def render_qa(qa, title=None):
     out = [title or f"📞 <b>Q&A 요약 ({len(qa)}개)</b>"]
     for i, x in enumerate(qa, 1):
-        out += [f"Q{i}: {html_escape(x['who'])}", f"- 질문: {html_escape(x['q'])}", f"- 답변: {html_escape(x['a'])}", ""]
+        out += [f"Q{i}: {html_escape(x.get('who', ''))}", f"- 질문: {html_escape(x.get('q', ''))}", f"- 답변: {html_escape(x.get('a', ''))}", ""]
     return "\n".join(out).rstrip()
 
 
@@ -502,6 +508,14 @@ def main():
         return
     st = load_state("watch_calls")
     model = cfg.get("model")
+    if not st.get("retry_fail_v1"):   # 형식 오류로 실패 처리된 것 다시 시도
+        bad = [k for k, v in st.get("sent", {}).items() if v == "fail"]
+        for k in bad:
+            st["sent"].pop(k)
+            st.get("fail", {}).pop(k, None)
+        if any(k.startswith("JP:") for k in bad):
+            st["tdnet_scanned"] = (today() - dt.timedelta(days=30)).isoformat()   # TDnet 다시 훑어 이벤트 복구
+        st["retry_fail_v1"] = True
     try:
         if "--us" in sys.argv or "--all" in sys.argv:
             run_us(cfg, st, model)

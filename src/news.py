@@ -228,10 +228,46 @@ def _parse_json(text):
             return json.loads(_escape_inner_quotes(fixed))
 
 
+def _fit(v, sch):
+    """모델이 목록·객체를 JSON 글자로 감싸 보내는 경우가 있어 스키마에 맞게 되돌림."""
+    t = (sch or {}).get("type")
+    if isinstance(v, str) and t in ("array", "object"):
+        try:
+            v = _parse_json(v)
+        except Exception:  # noqa: BLE001
+            return [v] if t == "array" else v   # 그냥 글이면 그대로 두고 아래에서 감쌈
+    if t == "array":
+        if isinstance(v, dict):
+            v = [v]
+        if not isinstance(v, list):
+            return []
+        item = sch.get("items") or {}
+        out = []
+        for x in v:
+            x = _fit(x, item)
+            if item.get("type") == "object" and not isinstance(x, dict):
+                req = item.get("required") or list((item.get("properties") or {}).keys())
+                x = {req[-1]: str(x)} if req else {}
+            out.append(x)
+        return out
+    if t == "object":
+        if not isinstance(v, dict):
+            return v
+        props = sch.get("properties") or {}
+        return {k: (_fit(x, props[k]) if k in props else x) for k, x in v.items()}
+    if t == "string" and v is not None and not isinstance(v, str):
+        return json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else str(v)
+    if t == "integer" and isinstance(v, str):
+        m = re.search(r"-?\d+", v)
+        return int(m.group()) if m else 0
+    return v
+
+
 def ask_claude_schema(prompt, schema, system="", max_tokens=3000, model=None, name="answer"):
-    """정해진 형식(JSON 스키마)으로만 답받기. 형식 오류가 생길 수 없음."""
-    return ask_claude(prompt, system, max_tokens, model=model,
-                      tool={"name": name, "description": "결과를 이 형식으로 제출", "input_schema": schema})
+    """정해진 형식(JSON 스키마)으로 답받기. 모델이 형식을 살짝 어겨도 스키마에 맞게 고쳐서 돌려줌."""
+    res = ask_claude(prompt, system, max_tokens, model=model,
+                     tool={"name": name, "description": "결과를 이 형식으로 제출", "input_schema": schema})
+    return _fit(res, schema)
 
 
 def ask_claude_json(prompt, system="", max_tokens=3000, model=None):
