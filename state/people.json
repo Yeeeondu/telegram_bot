@@ -782,6 +782,20 @@
       "key": "musktheyrerunningoutofmathpuzzlesthataicantsolvegoodnewsfors",
       "occasion": "AI 수학 문제 해결력에 대한 머스크 본인의 공개 발언",
       "remark": "\"AI가 풀지 못하는 수학 퍼즐이 바닥나고 있다\"고 말했다."
+    },
+    {
+      "date": "2026-12-12",
+      "person": "빌 애크먼",
+      "key": "billackmansoundsrecessionalarmsaysfedslatestratehikecouldpus",
+      "occasion": "연준 금리인상에 대한 애크먼 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "연준의 이번 금리인상이 미국 경제를 경기침체로 몰아갈 수 있다고 경고했다."
+    },
+    {
+      "date": "2026-12-12",
+      "person": "일론 머스크",
+      "key": "musksidesagainstthememorybearsthemarketisoftenwrongmicronsde",
+      "occasion": "메모리 시장 전망에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "메모리 약세론에 맞서 \"시장은 종종 틀린다\"고 말했다."
     }
   ],
   "citadel_seen": []

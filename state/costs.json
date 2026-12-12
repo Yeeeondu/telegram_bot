@@ -46,6 +46,11 @@
     "briacell": 0.0002
   },
   "2026-12-12": {
-    "macro--only=jp_machine_tool": 0.0265
+    "macro--only=jp_machine_tool": 0.0265,
+    "people": 0.0541,
+    "pvmag": 0.0006,
+    "daily_market--us": 0.0398,
+    "funding--plans": 0.1079,
+    "commodities": 1.3982
   }
 }

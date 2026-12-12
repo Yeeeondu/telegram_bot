@@ -142,7 +142,8 @@
     "https://www.fool.com/earnings/call-transcripts/2026/12/10/lee-enterprises-lee-q4-2026-earnings-call-transcript/": "2026-12-10",
     "https://www.fool.com/earnings/call-transcripts/2026/12/10/adobe-adbe-q4-2026-earnings-call-transcript/": "2026-12-10",
     "https://www.fool.com/earnings/call-transcripts/2026/12/10/ciena-cien-q4-2026-earnings-call-transcript/": "2026-12-10",
-    "https://www.fool.com/earnings/call-transcripts/2026/12/10/amtech-asys-q4-2026-earnings-call-transcript/": "2026-12-10"
+    "https://www.fool.com/earnings/call-transcripts/2026/12/10/amtech-asys-q4-2026-earnings-call-transcript/": "2026-12-10",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/live-ventures-live-q4-2026-earnings-call-transcript/": "2026-12-11"
   },
   "index": {
     "CDLR": [
@@ -746,6 +747,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/methode-electronics-mei-q1-2027-earnings-call-transcript/",
         "date": "2026-09-09",
         "q": "Q1 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/methode-mei-q2-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q2 2027"
       }
     ],
     "SNOW": [
@@ -1055,6 +1061,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/planet-labs-pl-q2-2027-earnings-call-transcript/",
         "date": "2026-09-09",
         "q": "Q2 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/planet-labs-pl-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q3 2027"
       }
     ],
     "GCO": [
@@ -1576,6 +1587,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/10/lakeland-lake-q2-2027-earnings-call-transcript/",
         "date": "2026-09-10",
         "q": "Q2 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/lakeland-lake-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q3 2027"
       }
     ],
     "NAVN": [
@@ -1729,6 +1745,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/10/lovesac-love-q2-2027-earnings-call-transcript/",
         "date": "2026-09-10",
         "q": "Q2 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/lovesac-love-q3-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q3 2027"
       }
     ],
     "IBEX": [
@@ -1829,6 +1850,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/11/rh-rh-q2-2026-earnings-call-transcript/",
         "date": "2026-09-11",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/rh-rh-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q3 2026"
       }
     ],
     "FEIM": [
@@ -2195,6 +2221,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/24/stitch-fix-sfix-q4-2026-earnings-call-transcript/",
         "date": "2026-09-24",
         "q": "Q4 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/stitch-fix-sfix-q1-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q1 2027"
       }
     ],
     "NEOV": [
@@ -2340,6 +2371,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/29/costco-cost-q4-2026-earnings-call-transcript/",
         "date": "2026-09-29",
         "q": "Q4 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/costco-cost-q1-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q1 2027"
       }
     ],
     "SCHL": [
@@ -2387,6 +2423,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/30/uranium-energy-uec-q4-2026-earnings-call-transcript/",
         "date": "2026-09-30",
         "q": "Q4 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/uranium-energy-uec-q1-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q1 2027"
       }
     ],
     "KMX": [
@@ -2796,6 +2837,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/10/15/comtech-cmtl-q4-2026-earnings-call-transcript/",
         "date": "2026-10-15",
         "q": "Q4 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/comtech-cmtl-q1-2027-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q1 2027"
       }
     ],
     "TSM": [
@@ -24173,6 +24219,48 @@
         "date": "2026-12-10",
         "q": "Q4 2026"
       }
+    ],
+    "LIVE": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/live-ventures-live-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q4 2026"
+      }
+    ],
+    "BIRK": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/birkenstock-birk-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q4 2026"
+      }
+    ],
+    "MITK": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/mitek-mitk-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q4 2026"
+      }
+    ],
+    "DLHC": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/dlh-holdings-dlhc-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q4 2026"
+      }
+    ],
+    "IMPP": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/imperial-petro-impp-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q3 2026"
+      }
+    ],
+    "JOUT": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/11/johnson-outdoors-jout-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-11",
+        "q": "Q4 2026"
+      }
     ]
   },
   "full_months": [
@@ -24182,6 +24270,21 @@
   "spend": {
     "2026Q4": 2.5774
   },
-  "fail": {},
+  "fail": {
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/methode-mei-q2-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/rh-rh-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/stitch-fix-sfix-q1-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/planet-labs-pl-q3-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/costco-cost-q1-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/comtech-cmtl-q1-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/lovesac-love-q3-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/uranium-energy-uec-q1-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/birkenstock-birk-q4-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/mitek-mitk-q4-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/lakeland-lake-q3-2027-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/dlh-holdings-dlhc-q4-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/imperial-petro-impp-q3-2026-earnings-call-transcript/": 1,
+    "https://www.fool.com/earnings/call-transcripts/2026/12/11/johnson-outdoors-jout-q4-2026-earnings-call-transcript/": 1
+  },
   "retry_failed_v2": true
 }
