@@ -80,7 +80,10 @@ def price_table(cfg, since):
             ch = lambda b: c - b  # noqa: E731
         else:
             ch = lambda b: pct(c, b)  # noqa: E731
+        y1 = [x for x in a if x["d"] <= ago(365)][-1:] or a[:1]
         rows.append({"name": p["name"], "unit": p.get("unit", ""), "last": c, "d": a[-1]["d"], "abs": p.get("unit") == "%",
+                     "y1v": y1[0]["c"], "hi52": max(x["c"] for x in a[-252:]), "lo52": min(x["c"] for x in a[-252:]),
+                     "avg2y": sum(x["c"] for x in a) / len(a),
                      "w2": ch(close_on_or_before(a, since)), "m3": ch(close_on_or_before(a, ago(91))),
                      "ytd": ch(ytd_base(a)), "y1": ch(close_on_or_before(a, ago(365)))})
     # 계산 지표: 3-2-1 크랙 스프레드($/배럴), 브렌트–WTI
@@ -382,12 +385,33 @@ SYSTEM = """너는 원자재 수급으로 경기와 물가를 읽는 시니어 �
 - 기업 이야기는 업황 증거(콜에서 말한 수요·재고·가동률·설비 계획)로만 쓰고, 어느 주식이 유리하다는 식의 투자 판단은 쓰지 마라.
 - bp는 %p로 바꿔라(110bp = 1.1%p). 비교 대상(2주 전, 직전 분기, 전년)이 있으면 괄호로.
 - 자료가 없는 주제는 '이번 2주 새 자료 없음' 한 줄만. 자료가 부족해 판단이 어려우면 그렇다고 솔직히 써라.
-- 쉬운 한국어, 짧은 문장. 약어는 처음 한 번 풀어 써라(OSP=공식판매가격, TC/RC=제련 수수료 등)."""
+- 쉬운 한국어, 짧은 문장. 약어는 처음 한 번 풀어 써라(OSP=공식판매가격, TC/RC=제련 수수료 등).
+
+시점·기준 표기 (독자가 '언제, 무엇 대비'를 헷갈리지 않게):
+- 월·분기를 쓸 때는 반드시 연도를 붙여라: '2027년 1월 선적분 OSP', '2026년 11월 철도 물동량', '2026년 3분기 콜'.
+- 근거의 시점을 항목 끝에 대괄호로 붙여라: [2026년 10~11월 기업 콜], [12/8 기사], [가격표 12/11 종가].
+  그러면 '콜은 오래된 자료' 같은 별도 주의 문구는 쓰지 마라.
+- 증감률에는 기준을 반드시 붙여라: '11월 한 달, 전년 같은 달 대비 +7.7%', '1~9월 누적, 전년 대비 -3%', '전월 대비', '전 분기 대비'.
+  자료에 기준이 없으면 '(기준 미표기)'라고 써라.
+- 누적 수치만 있으면 최근 3개월·최근 1개월 흐름도 자료에서 찾아 붙이고, 없으면 '최근 월별 흐름은 자료 없음'이라고 써라.
+- 운임·가격·수수료 같은 수준 수치는 가능하면 직전 분기·전년 같은 때와 비교해 변화 방향과 폭을 함께 써라.
+- 가격 변화는 이 정리가 격주라는 점에 맞춰 '2주 변화'를 기본으로 써라. 3개월·연초 대비는 지금 가격 수준을 설명할 때만,
+  '참고로'처럼 구분해서 짧게.
+- 가격 수준을 말할 때는 가격표의 1년 전 값, 52주 고점·저점, 2년 평균을 써서 '예년·올해 중 어느 수준인지'를 알려라.
+- 특정 인물·회사의 발언이나 주장은 문장 끝 괄호에 누가 했는지 적어라: '(프론트라인 CEO, 2026년 3분기 콜)', '(로이터 12/9 기사)'.
+- 판단(예: '수요 붕괴보다 재고·포지션 요인')을 쓸 때는 그 근거 자료를 구체적으로 나열하고, 반대 증거도 함께 적어라.
+  근거가 약하면 '판단하기에 자료 부족'이라고 써라. 한두 개 수치로 단정하지 마라.
+- 본문 문장 안에 [A12] 같은 자료 번호를 쓰지 마라. 자료 번호는 refs에만.
+
+구성:
+- headline·macro(요약)는 결론과 핵심 수치만 짧게 쓰되, 각 수치의 시점·기준(언제, 무엇 대비)은 꼭 붙여라. 세부 맥락은 넣지 마라.
+- sections(세부)에서 흐름을 충분히 설명하라: 이 사실이 왜 중요한지, 이전과 비교해 얼마나 달라졌는지, 수급·가격에 어떤 의미인지.
+  사실을 나열만 하지 말고 '무엇이 → 어떻게 → 그래서 무엇을 뜻하는지'로 이어서 써라."""
 
 OUT_SCHEMA = {"type": "object", "properties": {
-    "headline": {"type": "array", "items": {"type": "string"}, "description": "한눈에 보기 3~6줄"},
+    "headline": {"type": "array", "items": {"type": "string"}, "description": "한눈에 보기 3~6줄: 결론+핵심 수치(시점·기준 포함), 세부 맥락 없이"},
     "macro": {"type": "object", "properties": {
-        "economy": {"type": "array", "items": {"type": "string"}, "description": "원자재 수요로 본 경기 국면과 근거 2~4줄"},
+        "economy": {"type": "array", "items": {"type": "string"}, "description": "원자재 수요로 본 경기 국면과 근거 2~4줄 (수치마다 시점·기준: 예 '2026년 11월 한 달, 전년 대비')"},
         "inflation": {"type": "array", "items": {"type": "string"}, "description": "물가 압력 방향(커짐/줄어듦)과 경로 2~4줄"},
         "demand_by_industry": {"type": "array", "items": {"type": "string"}, "description": "수요가 늘거나 줄고 있는 산업과 해당 원자재"},
         "supply_stress": {"type": "array", "items": {"type": "string"}, "description": "공급이 꼬인 곳과 수급 불균형 규모"}},
@@ -408,8 +432,13 @@ OUT_SCHEMA = {"type": "object", "properties": {
 
 
 def synthesize(prices, arts, calls, stocks_, prev, model, names):
-    p_lines = [f"{r['name']}: {fmt_num(r['last'])} {r['unit']} ({r['d']}) 2주 {r['w2']:+.2f}{'' if r.get('abs') else '%'}, "
-               f"3개월 {r['m3']:+.2f}{'' if r.get('abs') else '%'}, 연초 {r['ytd']:+.2f}{'' if r.get('abs') else '%'}"
+    def lvl(r):
+        if "y1v" not in r:
+            return ""
+        return (f", 1년 전 {fmt_num(r['y1v'])}, 52주 범위 {fmt_num(r['lo52'])}~{fmt_num(r['hi52'])}, "
+                f"2년 평균 {fmt_num(r['avg2y'])}")
+    p_lines = [f"{r['name']}: {fmt_num(r['last'])} {r['unit']} ({r['d']} 종가) 2주 {r['w2']:+.2f}{'' if r.get('abs') else '%'}, "
+               f"3개월 {r['m3']:+.2f}{'' if r.get('abs') else '%'}, 연초 {r['ytd']:+.2f}{'' if r.get('abs') else '%'}{lvl(r)}"
                for r in prices]
     a_lines = []
     for i, x in enumerate(arts):
@@ -419,7 +448,7 @@ def synthesize(prices, arts, calls, stocks_, prev, model, names):
     c_lines = []
     for j, c in enumerate(calls):
         pts = "\n".join(f"  - [{p['topic']}] {p['text']}" for p in c["points"])
-        c_lines.append(f"[C{j + 1}] {names.get(c['ticker'], c['ticker'])}({c['ticker']}) {c['q']} 콜 ({c['date']})"
+        c_lines.append(f"[C{j + 1}] {names.get(c['ticker'], c['ticker'])}({c['ticker']}) {c['q']} 콜 (콜 날짜 {c['date']}, 근거 표기 예: [{c['date'][:4]}년 {int(c['date'][5:7])}월 콜])"
                        f"{' ← 지난 정리 이후 새 콜' if c.get('new') else ''}\n{pts}")
     s_lines = [f"{s['t']} {s['name']}({s['group']}): 2주 {s['w2']:+.1f}%, 연초 {s['ytd']:+.1f}%" for s in stocks_]
     prompt = ("# 가격표 (야후 선물 종가)\n" + "\n".join(p_lines) +
@@ -448,6 +477,13 @@ def ref_links(refs, arts, calls, names):
             out.append(f'<a href="{html_escape(c["url"])}">{c["ticker"]} 콜</a>')
     out = list(dict.fromkeys(out))
     return f" ({', '.join(out[:3])})" if out else ""
+
+
+def linkify(text, arts, calls, names):
+    """본문에 섞여 들어간 [A12][C3] 같은 자료 번호를 떼어 끝에 출처 링크로 붙임."""
+    refs = re.findall(r"\[([AC]\d+)\]", text)
+    body = re.sub(r"\s*\[[AC]\d+\](?:\s*\[[AC]\d+\])*", "", text).strip()
+    return html_escape(body) + ref_links(refs, arts, calls, names)
 
 
 ICON = {"원유·OSP·유조선": "🛢", "정유·석유제품": "⛽", "석유서비스·해양시추": "🛠", "석탄": "⚫",
@@ -509,14 +545,14 @@ def main():
     # ---- 메시지 1: 업황 ----
     blocks = [f"🌐 <b>원자재·경기 업황 (격주)</b> — {dt.date.fromisoformat(since):%m/%d}~{now:%m/%d}"]
     if rep.get("headline"):
-        blocks.append("<b>한눈에 보기</b>\n" + "\n".join(f"• {html_escape(h)}" for h in rep["headline"]))
+        blocks.append("<b>한눈에 보기</b>\n" + "\n".join(f"• {linkify(h, arts, calls, names)}" for h in rep["headline"]))
     mac = rep.get("macro") or {}
     for key, title in (("economy", "🏭 경기"), ("inflation", "💸 물가 압력"),
                        ("demand_by_industry", "📦 산업별 원자재 수요"), ("supply_stress", "⚠️ 공급 차질·수급 불균형")):
         if mac.get(key):
-            blocks.append(f"<b>{title}</b>\n" + "\n".join(f"• {html_escape(h)}" for h in mac[key]))
+            blocks.append(f"<b>{title}</b>\n" + "\n".join(f"• {linkify(h, arts, calls, names)}" for h in mac[key]))
     if rep.get("changes"):
-        blocks.append("<b>2주 전과 달라진 점</b>\n" + "\n".join(f"• {html_escape(h)}" for h in rep["changes"]))
+        blocks.append("<b>2주 전과 달라진 점</b>\n" + "\n".join(f"• {linkify(h, arts, calls, names)}" for h in rep["changes"]))
     blocks.append("<b>📈 가격</b> (선물 종가)\n" + "\n".join(render_prices(prices)))
     if rep.get("indicators"):
         il = []
@@ -527,11 +563,11 @@ def main():
         blocks.append("<b>📰 기사로 확인한 지표</b>\n" + "\n".join(il))
     order = {t: i for i, t in enumerate(TOPICS)}
     for sec in sorted(rep.get("sections", []), key=lambda s: order.get(s["title"], 99)):
-        pts = [f"• {html_escape(p['text'])}{ref_links(p.get('refs'), arts, calls, names)}" for p in sec["points"]]
-        vd = f"\n<i>진단: {html_escape(sec['verdict'])}</i>" if sec.get("verdict") else ""
+        pts = [f"• {linkify(p['text'] + ''.join(f'[{r}]' for r in (p.get('refs') or [])), arts, calls, names)}" for p in sec["points"]]
+        vd = f"\n<i>진단: {linkify(sec['verdict'], arts, calls, names)}</i>" if sec.get("verdict") else ""
         blocks.append(f"{ICON.get(sec['title'], '•')} <b>{html_escape(sec['title'])}</b>{vd}\n" + "\n".join(pts))
     if rep.get("watch"):
-        blocks.append("<b>👀 다음 2주 확인할 것</b>\n" + "\n".join(f"• {html_escape(h)}" for h in rep["watch"]))
+        blocks.append("<b>👀 다음 2주 확인할 것</b>\n" + "\n".join(f"• {linkify(h, arts, calls, names)}" for h in rep["watch"]))
     new_calls = [c for c in calls if c.get("new")]
     if new_calls:
         blocks.append("🎙 이번에 새로 반영한 콜: " + ", ".join(

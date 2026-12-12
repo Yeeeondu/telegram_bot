@@ -247,7 +247,7 @@ def pick(prof, cands, n):
         f"이 사용자가 '이런 걸 원한다'고 직접 보여준 예시: {json.dumps(ex, ensure_ascii=False)}\n"
         "빼는 것: 15분 미만 영상·쇼츠, 뉴스 클립 재편집, 리액션·요약 채널, 개별 종목 매수·매도 추천, "
         "단기 주가·지수 전망, 같은 인물·같은 주제의 중복(하나만).\n"
-        '형식: {"picks": [{"i": 번호, "why": "어느 블로거 관심사와 맞는지 한 줄"}]}\n\n'
+        '형식: {"picks": [{"i": 번호, "why": "영상 소개 한 줄: 누가(이름·직함) 무엇을 이야기하는지. 블로거 이름·관심사 언급 금지"}]}\n\n'
         + json.dumps(payload, ensure_ascii=False), max_tokens=1500)
     out = []
     for p in res.get("picks") or []:
