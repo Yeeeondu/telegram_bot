@@ -112,5 +112,10 @@ jobs:
           git add state/
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "state 업데이트"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          # 동시에 돈 다른 실행과 같은 파일이 겹치면 이 실행의 기록을 우선해 합침 (예전엔 충돌로 기록이 통째로 사라졌음)
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs -q || { git rebase --abort 2>/dev/null; git pull --no-rebase -X ours -q --no-edit; }
+            git push -q && exit 0
+            sleep $((i * 5))
+          done
           exit 1
