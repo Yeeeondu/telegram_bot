@@ -4,6 +4,7 @@
 제목은 Haiku로 한국어로 옮기고, 원문 제목은 링크 아래 작게 붙임.
 """
 import datetime as dt
+import re
 import sys
 import time
 
@@ -40,7 +41,7 @@ def translate(titles, model):
             "단위(MW, GWh 등)와 숫자는 유지. 순서와 개수를 그대로.\n\n" + "\n".join(f"{i}. {t}" for i, t in enumerate(titles)),
             {"type": "object", "properties": {"ko": {"type": "array", "items": {"type": "string"}}}, "required": ["ko"]},
             max_tokens=4000, model=model, name="translate")
-        ko = res.get("ko", [])
+        ko = [re.sub(r"^\s*\d+\s*[.)]\s*", "", k).strip() for k in res.get("ko", [])]   # 앞에 붙는 "0. " 번호 제거
         return ko if len(ko) == len(titles) else titles
     except Exception as e:  # noqa: BLE001
         print(f"번역 실패: {e}", file=sys.stderr)

@@ -9,8 +9,24 @@ NAMES = {"earnings": "어닝콜 AI 체크", "commodities": "원자재 업황(격
          "thirteenf": "13F", "macro--only=ism_pmi": "ISM", "macro--only=jp_machine_tool": "공작기계"}
 
 
+def load_all():
+    """예전 state/costs.json + 실행별 파일(state/costs/*.json)을 날짜·기능별로 합침."""
+    import glob
+    import json
+    import os
+    st = {d: dict(v) for d, v in load_state("costs").items()}
+    here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state", "costs")
+    for fn in glob.glob(os.path.join(here, "*.json")):
+        try:
+            x = json.load(open(fn))
+            st.setdefault(x["day"], {})[x["name"]] = st.get(x["day"], {}).get(x["name"], 0) + x["usd"]
+        except Exception:  # noqa: BLE001
+            pass
+    return st
+
+
 def main():
-    st = load_state("costs")
+    st = load_all()
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     days = [(today - dt.timedelta(days=i)).isoformat() for i in range(7)]
     tot = {}

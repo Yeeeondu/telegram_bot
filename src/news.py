@@ -110,18 +110,21 @@ PRICE = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0)}  # 
 
 
 def _log_cost():
-    """실행이 끝날 때 이 기능이 쓴 Claude 이용료를 state/costs.json에 날짜·기능별로 쌓음."""
+    """실행이 끝날 때 이 기능이 쓴 Claude 이용료를 state/costs/에 실행별 파일로 남김.
+    (여러 실행이 동시에 같은 파일을 고치면 저장 단계에서 충돌이 나 다른 기록까지 날아가므로 파일을 나눔)"""
     if not USAGE:
         return
     try:
         import datetime as _dt
-        from common import load_state, save_state
+        import json as _json
         cost = sum(i / 1e6 * PRICE.get(m, (3, 15))[0] + o / 1e6 * PRICE.get(m, (3, 15))[1] for m, (i, o) in USAGE.items())
         name = os.path.basename(sys.argv[0]).replace(".py", "") + "".join(a for a in sys.argv[1:2] if a.startswith("--"))
-        st = load_state("costs")
         day = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).date().isoformat()
-        st.setdefault(day, {})[name] = round(st.get(day, {}).get(name, 0) + cost, 4)
-        save_state("costs", st)
+        here = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state", "costs")
+        os.makedirs(here, exist_ok=True)
+        fn = os.path.join(here, f"{day}_{os.environ.get('GITHUB_RUN_ID', 'local')}_{os.getpid()}_{name.replace('=', '-')}.json")
+        with open(fn, "w") as f:
+            _json.dump({"day": day, "name": name, "usd": round(cost, 4)}, f)
         print(f"Claude 이용료 이번 실행 약 ${cost:.3f}")
     except Exception as e:  # noqa: BLE001
         print(f"이용료 기록 실패: {e}", file=sys.stderr)
@@ -134,6 +137,7 @@ _atexit.register(_log_cost)
 def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
     """tool={"name","description","input_schema"}를 주면 그 형식으로만 답하게 강제하고 dict를 돌려줌 (JSON 깨짐 없음)."""
     model = model or os.environ.get("CLAUDE_MODEL") or "claude-sonnet-5-5"
+    prompt = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]", " ", prompt)   # 요청을 깨뜨리는 제어문자 제거
     body = {"model": model, "max_tokens": max_tokens,
             "messages": [{"role": "user", "content": prompt}]}
     if system:
@@ -157,8 +161,12 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
             u[1] += j.get("usage", {}).get("output_tokens", 0)
             if tool:
                 for b in j["content"]:
-                    if b.get("type") == "tool_use":
+                    if b.get("type") == "tool_use" and j.get("stop_reason") != "max_tokens":
                         return b.get("input") or {}
+                if j.get("stop_reason") == "max_tokens" and attempt < 3 and body["max_tokens"] < 32000:
+                    print(f"형식 답이 잘림 (max_tokens={body['max_tokens']}) → 한도 늘려 다시", file=sys.stderr)
+                    body["max_tokens"] = min(body["max_tokens"] * 2, 32000)
+                    continue
                 text = "".join(b.get("text", "") for b in j["content"])
                 try:  # 도구 대신 글로 답했으면 JSON으로 읽어 봄
                     return _parse_json(text)
@@ -181,8 +189,12 @@ def ask_claude(prompt, system="", max_tokens=3000, model=None, tool=None):
         if r.status_code in (429, 500, 502, 503, 529):
             time.sleep(20 * (attempt + 1))
             continue
-        r.raise_for_status()
-    r.raise_for_status()
+        break
+    try:
+        why = r.json().get("error", {}).get("message", "")
+    except Exception:  # noqa: BLE001
+        why = r.text[:200]
+    raise RuntimeError(f"Claude API {r.status_code}: {why}")
 
 
 def _escape_inner_quotes(raw):

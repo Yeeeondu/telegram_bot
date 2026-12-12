@@ -508,14 +508,14 @@ def main():
         return
     st = load_state("watch_calls")
     model = cfg.get("model")
-    if not st.get("retry_fail_v1"):   # 형식 오류로 실패 처리된 것 다시 시도
+    if not st.get("retry_fail_v2"):   # 오류로 실패 처리된 것 다시 시도
         bad = [k for k, v in st.get("sent", {}).items() if v == "fail"]
         for k in bad:
             st["sent"].pop(k)
             st.get("fail", {}).pop(k, None)
         if any(k.startswith("JP:") for k in bad):
             st["tdnet_scanned"] = (today() - dt.timedelta(days=30)).isoformat()   # TDnet 다시 훑어 이벤트 복구
-        st["retry_fail_v1"] = True
+        st["retry_fail_v2"] = True
     try:
         if "--us" in sys.argv or "--all" in sys.argv:
             run_us(cfg, st, model)

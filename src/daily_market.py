@@ -34,6 +34,42 @@ def yahoo(sym, rng="1y"):
     return out
 
 
+def spark(symbols):
+    """야후 묶음 조회(한 번에 20개): {심볼: (날짜, 당일 등락률%)}. 등락률은 야후가 직접 계산한 값이라 일봉 빈칸 영향 없음."""
+    out = {}
+    for i in range(0, len(symbols), 20):
+        chunk = symbols[i:i + 20]
+        try:
+            r = requests.get("https://query1.finance.yahoo.com/v7/finance/spark",
+                             params={"symbols": ",".join(chunk), "range": "5d", "interval": "1d"}, headers=H, timeout=30)
+            for x in r.json()["spark"]["result"]:
+                m = x["response"][0]["meta"]
+                ch, ts = m.get("regularMarketChangePercent"), m.get("regularMarketTime")
+                if ch is None or not ts:
+                    continue
+                d = dt.datetime.utcfromtimestamp(ts + m.get("gmtoffset", 0)).date().isoformat()
+                out[x["symbol"]] = (d, float(ch))
+        except Exception as e:  # noqa: BLE001
+            print(f"야후 묶음 조회 실패 ({chunk[0]}…): {e}", file=sys.stderr)
+        time.sleep(0.4)
+    return out
+
+
+def yahoo_checked(sym, day, prev, rng="1y", tries=3):
+    """일봉을 받되 '마지막 날=day, 그 전날=prev'인지 확인. 빈칸이 있으면 잠시 뒤 다시. 끝내 안 맞으면 None."""
+    for k in range(tries):
+        try:
+            a = yahoo(sym, rng)
+            if len(a) >= 2 and a[-1]["d"] == day and a[-2]["d"] == prev:
+                return a
+            print(f"{sym} 일봉 날짜 이상 ({a[-2]['d'] if len(a) > 1 else '-'}→{a[-1]['d'] if a else '-'}, 기대 {prev}→{day})", file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            print(f"{sym} 실패: {e}", file=sys.stderr)
+        if k < tries - 1:
+            time.sleep(20)
+    return None
+
+
 def sma(a, n, end=None):
     end = len(a) if end is None else end
     return sum(x["c"] for x in a[end - n:end]) / n if end >= n else None
@@ -95,7 +131,7 @@ def nasdaq_screener():
         sym, nm = x["symbol"], x["name"]
         if mc <= 0 or "^" in sym or "." in sym or ("/" in sym and sym != "BRK/B"):
             continue
-        if re.search(r"Depositary Shares represent|ZONES|Warrant|Units? each|Preferred|Notes due|Rights", nm, re.I):
+        if re.search(r"Depositary Shares represent|ZONES|Warrant|Units? each|Corporate Units|Preferred|Notes due|Rights", nm, re.I):
             continue
         out.append({"t": sym.replace("/", "."), "name": nm, "mc": mc, "chg": ch, "sector": x.get("sector", "")})
     return out
@@ -118,16 +154,34 @@ def yahoo_change(t):
 
 
 def refresh_changes(rows, day, n=500):
-    """시가총액 상위 n개의 등락을 야후 기준 '그날'(day) 값으로 바꿈. 날짜가 안 맞으면 뺌."""
+    """시가총액 상위 n개의 '그날'(day) 등락. ①야후 묶음 조회(당일 등락률) ②빠진 것만 다시 ③그래도 빠진 건
+    나스닥 종목표 등락으로 채우되, 나스닥 값이 그날 것인지 야후 값과 대조해 맞을 때만."""
     top = sorted(rows, key=lambda r: -r["mc"])[:n]
-    with ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(lambda r: yahoo_change(r["t"]), top))
-    out = []
-    for r, (d, ch) in zip(top, res):
-        if d == day and ch is not None:
-            out.append(r | {"chg": ch})
-    print(f"야후 등락 {len(out)}/{len(top)}개 ({day})")
-    return out
+    ysym = {r["t"]: r["t"].replace(".", "-") for r in top}
+    got = {}
+    for k in range(3):
+        need = [ysym[r["t"]] for r in top if r["t"] not in got]
+        if not need:
+            break
+        res = spark(need)
+        for r in top:
+            v = res.get(ysym[r["t"]])
+            if v and v[0] == day:
+                got[r["t"]] = v[1]
+        print(f"야후 등락 {len(got)}/{len(top)}개 ({k + 1}차)")
+        if len(got) < len(top) * 0.97 and k < 2:
+            time.sleep(25)
+    miss = [r for r in top if r["t"] not in got]
+    if miss:
+        both = [r for r in top if r["t"] in got]
+        agree = sum(1 for r in both if abs(r["chg"] - got[r["t"]]) <= 0.15)
+        if both and agree / len(both) >= 0.9:   # 나스닥 표가 그날 값으로 갱신돼 있음 → 빈 곳 채움
+            for r in miss:
+                got[r["t"]] = r["chg"]
+            print(f"나스닥 표로 {len(miss)}개 보충 (일치율 {agree / len(both):.0%})")
+        else:
+            print(f"나스닥 표가 그날 값이 아님 (일치율 {agree / max(1, len(both)):.0%}) → {len(miss)}개 제외", file=sys.stderr)
+    return [r | {"chg": got[r["t"]]} for r in top if r["t"] in got]
 
 
 def top50(rows):
@@ -151,7 +205,7 @@ def us():
     cfg = load_config().get("daily_market", {})
     names = cfg.get("us_names", {})
     facts = {"지수": {}, "섹터": {}}
-    last_day = None
+    last_day = prev_day = None
     for nm, s in INDEXES:
         try:
             a = yahoo(s)
@@ -159,15 +213,24 @@ def us():
             if s == "^TNX":  # 금리는 이동평균선 얘기 없이 수준·변화만
                 tf = {"금리%": tf["종가"], "변화%p": round(a[-1]["c"] - a[-2]["c"], 3)}
             facts["지수"][nm] = tf
-            last_day = last_day or a[-1]["d"]
+            if not last_day:
+                last_day, prev_day = a[-1]["d"], a[-2]["d"]
         except Exception as e:  # noqa: BLE001
             print(f"{s} 실패: {e}", file=sys.stderr)
         time.sleep(0.3)
+    sec_chg = spark([s for _, s in SECTORS]) if last_day else {}
     for nm, s in SECTORS:
-        try:
-            facts["섹터"][f"{nm}({s})"] = tech_facts(yahoo(s))
-        except Exception as e:  # noqa: BLE001
-            print(f"{s} 실패: {e}", file=sys.stderr)
+        a = yahoo_checked(s, last_day, prev_day) if last_day else None
+        ch = sec_chg.get(s)
+        if a:
+            tf = tech_facts(a)
+            if ch and ch[0] == last_day:
+                tf["등락%"] = round(ch[1], 2)
+            facts["섹터"][f"{nm}({s})"] = tf
+        elif ch and ch[0] == last_day:   # 일봉에 빈칸이 있으면 이평선 정보 없이 등락만
+            facts["섹터"][f"{nm}({s})"] = {"등락%": round(ch[1], 2)}
+        else:
+            print(f"{s} 제외 (그날 시세 없음)", file=sys.stderr)
         time.sleep(0.3)
     st = load_state("daily_market")
     if st.get("us_last") == last_day and "--force" not in sys.argv:
@@ -179,6 +242,7 @@ def us():
         rows = refresh_changes(nasdaq_screener(), last_day)  # 순위는 시가총액(나스닥 표), 등락은 야후
     except Exception as e:  # noqa: BLE001
         print(f"나스닥 종목표 실패: {e}", file=sys.stderr)
+    short_rows = 0 < len(rows) < 300   # 그래도 시세가 모자라면 순위표는 빼고 보냄 (엉터리 순위 방지)
     big = [x for x in rows if x["mc"] >= 10e9 and abs(x["chg"]) >= 5]
     big.sort(key=lambda x: -abs(x["chg"]))
     facts["큰 폭 움직인 대형주(시총 100억달러+)"] = [f"{x['t']} {short(x, names)} {x['chg']:+.1f}% ({x['sector']})" for x in big[:20]]
@@ -213,7 +277,9 @@ def us():
 
     # 2) 시총 상위 50 상승·하락 Top 10 + 3) 테마 ETF
     lines = []
-    if rows:
+    if short_rows:
+        lines.append(f"📊 시총 상위 50개 상승/하락: 시세가 {len(rows)}/500개만 들어와 이번엔 생략")
+    elif rows:
         t50 = top50(rows)
         up = sorted(t50, key=lambda x: -x["chg"])[:10]
         dn = sorted(t50, key=lambda x: x["chg"])[:10]
@@ -222,10 +288,16 @@ def us():
         lines.append("\n<b>하락률 Top 10</b>")
         lines += [f"{x['t']}({html_escape(short(x, names))})ㅣ{x['chg']:+.1f}%" for x in dn]
     themes = []
-    for t, label in (cfg.get("themes") or {}).items():
+    th = cfg.get("themes") or {}
+    th_chg = spark(list(th)) if th else {}
+    for t, label in th.items():
         try:
+            ch = th_chg.get(t)
+            if not ch or ch[0] != last_day:
+                print(f"테마 {t}: 그날 시세 없음 → 제외", file=sys.stderr)
+                continue
             a = yahoo(t)
-            themes.append((t, label, pct(a[-1]["c"], a[-2]["c"]), pct(a[-1]["c"], ytd_base(a))))
+            themes.append((t, label, ch[1], pct(a[-1]["c"], ytd_base(a))))
         except Exception as e:  # noqa: BLE001
             print(f"테마 {t} 실패: {e}", file=sys.stderr)
         time.sleep(0.3)
