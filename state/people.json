@@ -796,6 +796,20 @@
       "key": "musksidesagainstthememorybearsthemarketisoftenwrongmicronsde",
       "occasion": "메모리 시장 전망에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "메모리 약세론에 맞서 \"시장은 종종 틀린다\"고 말했다."
+    },
+    {
+      "date": "2026-12-12",
+      "person": "일론 머스크",
+      "key": "agentswilluse1000xmoretokensthanhumanselonmusksharesstarkaip",
+      "occasion": "AI 에이전트의 토큰 사용량에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "2~3년 안에 AI 에이전트가 사람보다 토큰을 1,000배 더 쓰게 될 것이라고 예측했다."
+    },
+    {
+      "date": "2026-12-12",
+      "person": "일론 머스크",
+      "key": "muskputsprobabilityofsuperintelligentaibyendof2028near100",
+      "occasion": "초지능 AI 도래 시점에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "2028년 말까지 초지능 AI가 등장할 확률이 거의 100%라고 말했다."
     }
   ],
   "citadel_seen": []

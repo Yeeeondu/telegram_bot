@@ -4,16 +4,13 @@
     "JP:5032:202704Q2": "2026-12-10",
     "US:PINS:Q3 2026": "2026-12-11",
     "US:GRND:Q3 2026": "2026-12-11",
-    "US:MTCH:Q3 2026": "fail",
-    "US:BW:Q3 2026": "fail",
-    "US:PLTR:Q3 2026": "fail"
+    "US:MTCH:Q3 2026": "2026-12-13",
+    "US:BW:Q3 2026": "2026-12-13",
+    "US:PLTR:Q3 2026": "2026-12-13"
   },
   "fail": {
     "US:PINS:Q3 2026": 1,
     "US:GRND:Q3 2026": 1,
-    "US:MTCH:Q3 2026": 3,
-    "US:BW:Q3 2026": 3,
-    "US:PLTR:Q3 2026": 3,
     "JP:5032:202704Q2": 1
   },
   "us_started": true,
@@ -21,5 +18,6 @@
   "tdnet_scanned": "2026-11-12",
   "jp_started": true,
   "hk_started": true,
-  "retry_fail_v1": true
+  "retry_fail_v1": true,
+  "retry_fail_v2": true
 }
