@@ -44,5 +44,8 @@
     "macro--only=jp_machine_tool": 0.0267,
     "watch_calls--asia": 0.2405,
     "briacell": 0.0002
+  },
+  "2026-12-12": {
+    "macro--only=jp_machine_tool": 0.0265
   }
 }
