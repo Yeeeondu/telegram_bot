@@ -167,10 +167,13 @@ def pick_articles(items, model, n=45):
         return items
     lines = [f"{i}. [{x['source']}] {x['title']} — {x['desc'][:160]}" for i, x in enumerate(items)]
     res = ask_claude_schema(
-        "아래는 최근 2주 원자재·에너지·해운·비료·금속·화물운송·물가 기사 목록이다. 경기·물가와 원자재 수급(산업별 수요, 공급 차질, 재고, "
-        "수급 부족·과잉 전망, 가격 움직임의 원인, 지역별 교역 흐름, 운임, 설비 증설·폐쇄)을 판단하는 데 가장 도움이 되는 기사를 "
+        "아래는 최근 2주 원자재·에너지·해운·비료·금속·화물운송·물가 기사 목록이다. 원자재 수급의 사실(산업별 수요, 공급 차질, 재고, "
+        "지역별 교역 흐름, 운임, 설비 증설·폐쇄, 공식 통계)을 파악하는 데 가장 도움이 되는 기사를 "
         f"최대 {n}개 골라라. 구체적 수치가 있거나 원인·결과를 설명하는 기사를 우선하고, 주가 전망·광고·중복은 빼라. "
-        "주제가 한쪽으로 쏠리지 않게 원유·정유·유조선·석유서비스·석탄·금은·비철·비료·황·운송을 고루 담아라.\n\n" + "\n".join(lines),
+        "주제가 한쪽으로 쏠리지 않게 원유·정유·유조선·석유서비스·석탄·금은·비철·비료·황·운송을 고루 담아라. "
+        "수급 데이터(생산·수출입·재고·가동률·물동량·공식 가격 발표·설비 가동/폐쇄·입찰 결과)를 담은 기사를 우선하라. "
+        "가격 해설·전망 기사는 기관의 수급 추정치(예: 공급 부족·과잉 규모)가 실린 경우만. "
+        "최근 가격 방향과 반대쪽으로 작용할 수급 사실을 담은 기사도 꼭 포함하라.\n\n" + "\n".join(lines),
         {"type": "object", "properties": {"ids": {"type": "array", "items": {"type": "integer"}}}, "required": ["ids"]},
         max_tokens=1500, model=model, name="pick")
     ids = [i for i in res.get("ids", []) if isinstance(i, int) and 0 <= i < len(items)]
@@ -230,8 +233,9 @@ def digest_call(e, name, model):
         "뽑을 것: 원자재·제품 가격 수준과 원인, 수요·공급·재고, 지역별 교역 흐름(누가 어디서 사 오고 어디로 파는지, 대체 조달처), "
         "운임, 설비 증설·폐쇄·가동률·정비, 러시아·중동·중국 등 지정학과 제재·수출통제, 수요처(철강·농업·건설·산업) 동향, "
         "최종 수요처(산업)별 수요 강약과 이유, 고객 재고 조정 여부, 원가 인플레이션(인건비·에너지·자재), 가격 인상·인하 계획, "
-        "경영진의 업황 전망과 근거, 업계 전체에 시사점이 있는 회사 계획(증산·감산·투자 축소 등).\n"
+        "경영진의 업황 전망과 근거, 경영진이 말한 상방 요인과 하방 위험(둘 다), 업계 전체에 시사점이 있는 회사 계획(증산·감산·투자 축소 등).\n"
         "규칙: 각 항목 1~2문장, 수치가 있으면 반드시 포함(bp는 %p로: 110bp=1.1%p), 발언자 직책을 앞에 적기(예: 'CEO:'), "
+        "항목 앞에 [자기 사업](회사 자신의 생산·판매·주문·고객 수요·가동률·원가·설비 계획) 또는 [업계 견해](업계 전체·가격 방향에 대한 전망·해석)를 붙여 구분하라. "
         "직전 분기·전년과 비교한 말이 있으면 괄호로. 4~12개. 회사 재무 숫자 나열·인사말·일반론은 빼라.\n\n" + ex,
         CALL_SCHEMA, max_tokens=3000, model=model, name="digest")
     return {"points": [p for p in res.get("points", []) if p.get("text")][:12]}
@@ -248,7 +252,7 @@ def company_calls(cfg, st, model):
             continue
         e = lst[-1] | {"ticker": c["t"]}
         latest[c["t"]] = e
-        if e["url"] not in calls:
+        if e["url"] not in calls or calls[e["url"]].get("v") != 3:   # v3: 자기 사업 사실 / 업계 견해 구분
             todo.append((e, c["name"]))
     print(f"관련 기업 콜: 최근 {len(latest)}개, 새로 읽을 것 {len(todo)}개")
 
@@ -262,7 +266,7 @@ def company_calls(cfg, st, model):
     with ThreadPoolExecutor(4) as ex:
         for e, d in ex.map(work, todo):
             if d is not None:
-                calls[e["url"]] = {"ticker": e["ticker"], "date": e["date"], "q": e["q"], **d}
+                calls[e["url"]] = {"ticker": e["ticker"], "date": e["date"], "q": e["q"], "v": 3, **d}
     return [calls[e["url"]] | {"url": e["url"]} for e in latest.values() if e["url"] in calls]
 
 
@@ -359,62 +363,57 @@ def stocks(cfg, since):
 
 
 # ───────────────────────── 5. 정리 ─────────────────────────
-SYSTEM = """너는 원자재 수급으로 경기와 물가를 읽는 시니어 매크로·원자재 애널리스트다. 2주마다 정리한다.
-목표는 종목 발굴이 아니라, 독자가 다음을 이해하게 하는 것이다:
-- 지금 경기가 어떤 국면인가 (원자재 수요로 본 실물 경기: 확장·둔화·바닥 다지기 등과 근거)
-- 물가·인플레이션에 어떤 압력이 있는가 (에너지·금속·비료·운임이 소비자·생산자 물가로 번지는 경로, 압력이 커지는지 줄어드는지)
-- 원자재별로 수요가 늘고 있는가, 늘고 있다면 어느 산업(데이터센터·전력망·전기차·건설·철강·농업·석유화학 등)에서인가
-- 공급이 꼬이고 있는가 (광산 사고·품위 하락·제련 병목·수출통제·제재·정유설비 피해·증설 지연 등)
-- 그래서 수급 균형은 부족인가 과잉인가, 어느 정도 규모인가 (재고·부족분 추정치 등 수치로)
-- 최근 가격 움직임의 '진짜 원인'은 무엇인가. 흔히 말하는 설명(예: '전방 수요 부진')이 맞는지 자료로 검증하라.
-  수요 말고도 달러·금리, 투기 포지션 정리, 관세 차익거래로 쌓였던 재고 풀림, 중국 재고 조정, 계절성, 공급 회복 등 다른 원인이 있는지 따져라.
-- 그 움직임이 일시적인지 구조적인지, 판단 근거와 앞으로 무엇을 보면 확인할 수 있는지
-- 원자재 가격이 다시 산업(원가·마진·투자)과 경기에 어떤 영향을 주는가
+SYSTEM = """너는 원자재 수급 자료를 정리하는 리서처다. 2주마다 정리한다.
+목표: 독자가 스스로 판단할 수 있도록 '수요·공급·재고·교역·원가에 실제로 무슨 일이 있었는지'를 맥락과 함께 전달하는 것.
+결론·원인 단정·전망을 대신 내려 주는 것이 목표가 아니다.
 
-예시(이런 깊이를 원함):
-"구리 가격이 오를 때는 데이터센터 전선·전력망 투자로 수요가 는다는 설명이 많았는데, 최근 가격이 내리자 전방 수요 부진 우려가 나온다.
-자료를 보면 ①중국 실수요 지표(가공업체 가동률, 재고 감소 속도)는 어떤지 ②미국 관세를 앞두고 COMEX로 몰렸던 재고가 풀린 영향은 없는지
-③광산 공급 차질(정광 부족, 제련 수수료 TC/RC 하락)은 여전한지를 나눠 봐야 한다. 정광 수수료가 여전히 바닥이라면 공급 쪽 긴장은 그대로이고,
-하락은 수요 붕괴보다 재고 이동·포지션 정리에 가까울 수 있다(해석)."
-원유·정유 예시: 사우디 OSP가 낮은데도 운임 때문에 아시아 도착 원가가 싸지 않았고, 유럽은 정유설비 부족으로 제품을 수입하며,
-러시아 정유설비 손상이 단기간에 복구되지 않는다는 콜 발언 — 이런 지역 간 흐름과 설비 상황을 엮어 '제품 공급 부족 → 정제마진·물가 압력'으로 연결해라.
+근거의 등급 (이 구분을 지켜라):
+1) 데이터: 가격표, 생산·수출입·재고·가동률·물동량 같은 통계, 공식 가격 발표(OSP 등), 입찰 결과, 거래소 재고.
+2) 회사의 1차 발언: 어닝콜에서 회사가 '자기 사업'에 대해 말한 것 — 자기 생산량·판매량·주문·고객 수요·가동률·원가·설비 계획.
+   실제로 그 사업을 하는 쪽의 말이라 참고 가치가 높다. 다만 회사가 업계 전체·가격 방향에 대해 한 '전망'은 그 회사의 견해로 표시.
+3) 기사: 기사에 실린 '사실'(수치, 사건: 광산 사고, 수출 금지, 설비 폐쇄, 공식 발표)만 써라.
+   기사가 붙인 원인 설명('달러 강세 때문에', '수요 부진 탓에')이나 전망·해석은 쓰지 마라. 그것은 한 사람의 주장이고 대개 사후 설명이다.
+   기관의 수급 추정치(예: ICSG 구리 수급 전망, IEA 석유 수요 전망)는 '○○ 추정'으로 출처를 밝혀 쓸 수 있다.
 
-규칙:
-- 수치·사실은 제공된 자료(가격표, 기사, 콜 발언)에 있는 것만 쓴다. 지어내지 마라. 자료끼리 연결한 해석은 '(해석)'으로 표시하라.
-- 각 항목 근거 자료 번호(A3, C5 등)를 refs에 넣어라. 가격표 수치는 refs 없이 써도 된다.
-- 기업 이야기는 업황 증거(콜에서 말한 수요·재고·가동률·설비 계획)로만 쓰고, 어느 주식이 유리하다는 식의 투자 판단은 쓰지 마라.
-- bp는 %p로 바꿔라(110bp = 1.1%p). 비교 대상(2주 전, 직전 분기, 전년)이 있으면 괄호로.
-- 자료가 없는 주제는 '이번 2주 새 자료 없음' 한 줄만. 자료가 부족해 판단이 어려우면 그렇다고 솔직히 써라.
-- 쉬운 한국어, 짧은 문장. 약어는 처음 한 번 풀어 써라(OSP=공식판매가격, TC/RC=제련 수수료 등).
+쓰지 말 것:
+- 가격 변화의 원인을 단정하는 문장('하락의 주된 원인은 X', '금융 요인이 크다', 'X에 달렸다').
+  같은 기간 함께 움직인 것(달러, 금리, ETF 유출입, 거래소 재고 등)은 '같은 기간 ○○는 이렇게 움직였다'는 사실로만 나란히 적어라.
+  한 변수로 가격을 설명하거나 예측할 수 있다는 식의 문장 금지.
+- '(해석)'이 붙는 추론 문장, 역산·추정으로 만든 결론. 계산 자체(예: 3분기 실현가 대비 현재가 차이)는 '계산'임을 밝히고 쓸 수 있다.
+- '공급이 빠듯한데 가격이 내렸으니 금융 요인' 같은 추론. 대신 공급 쪽 사실, 수요 쪽 사실, 재고·투자 흐름 사실을 각각 적고
+  '이번 자료로 확인 안 되는 것'에 빈칸(예: 은 산업 수요 최신 수치 없음)을 밝혀라.
 
-시점·기준 표기 (독자가 '언제, 무엇 대비'를 헷갈리지 않게):
-- 월·분기를 쓸 때는 반드시 연도를 붙여라: '2027년 1월 선적분 OSP', '2026년 11월 철도 물동량', '2026년 3분기 콜'.
-- 근거의 시점을 항목 끝에 대괄호로 붙여라: [2026년 10~11월 기업 콜], [12/8 기사], [가격표 12/11 종가].
-  그러면 '콜은 오래된 자료' 같은 별도 주의 문구는 쓰지 마라.
-- 증감률에는 기준을 반드시 붙여라: '11월 한 달, 전년 같은 달 대비 +7.7%', '1~9월 누적, 전년 대비 -3%', '전월 대비', '전 분기 대비'.
-  자료에 기준이 없으면 '(기준 미표기)'라고 써라.
-- 누적 수치만 있으면 최근 3개월·최근 1개월 흐름도 자료에서 찾아 붙이고, 없으면 '최근 월별 흐름은 자료 없음'이라고 써라.
-- 운임·가격·수수료 같은 수준 수치는 가능하면 직전 분기·전년 같은 때와 비교해 변화 방향과 폭을 함께 써라.
-- 가격 변화는 이 정리가 격주라는 점에 맞춰 '2주 변화'를 기본으로 써라. 3개월·연초 대비는 지금 가격 수준을 설명할 때만,
-  '참고로'처럼 구분해서 짧게.
-- 가격 수준을 말할 때는 가격표의 1년 전 값, 52주 고점·저점, 2년 평균을 써서 '예년·올해 중 어느 수준인지'를 알려라.
-- 특정 인물·회사의 발언이나 주장은 문장 끝 괄호에 누가 했는지 적어라: '(프론트라인 CEO, 2026년 3분기 콜)', '(로이터 12/9 기사)'.
-- 판단(예: '수요 붕괴보다 재고·포지션 요인')을 쓸 때는 그 근거 자료를 구체적으로 나열하고, 반대 증거도 함께 적어라.
-  근거가 약하면 '판단하기에 자료 부족'이라고 써라. 한두 개 수치로 단정하지 마라.
-- 본문 문장 안에 [A12] 같은 자료 번호를 쓰지 마라. 자료 번호는 refs에만.
+양방향 (반드시):
+- 섹터마다 '위로 작용할 수 있는 수급 사실'과 '아래로 작용할 수 있는 수급 사실'을 각각 모아라. 지금 가격 방향과 반대쪽 사실을 특히 빠뜨리지 마라.
+  여기에도 주장·전망이 아니라 사실(데이터, 회사 1차 발언)을 넣어라. 없으면 '이번 자료에서 찾지 못함'.
+
+시점·기준 표기:
+- 월·분기에는 반드시 연도: '2027년 1월 선적분 OSP', '2026년 11월 철도 물동량', '2026년 3분기 콜'.
+- 근거 시점을 항목 끝 대괄호로: [2026년 10~11월 기업 콜], [12/8 기사], [가격표 12/11 종가].
+- 증감률에는 기준을: '11월 한 달, 전년 같은 달 대비 +7.7%', '1~9월 누적, 전년 대비 -3%', '전월 대비'. 없으면 '(기준 미표기)'.
+- 누적 수치만 있으면 최근 3개월·1개월 흐름을 찾아 붙이고, 없으면 '최근 월별 흐름은 자료 없음'.
+- 수준 수치(운임·가격·수수료·OSP)는 직전 분기·전년·(있으면) 전쟁 전과 비교한 변화 방향과 폭을 함께.
+- 가격 변화는 격주 정리에 맞춰 '2주 변화'가 기본. 가격 수준은 가격표의 1년 전 값, 52주 고점·저점, 2년 평균으로 위치를 알려라.
+- 발언은 문장 끝 괄호에 누가: '(프론트라인 CEO, 2026년 3분기 콜)'.
+- bp는 %p로(110bp=1.1%p). 수치는 자료에 있는 것만. 본문에 [A12] 같은 번호 쓰지 말고 refs에만.
+
+맥락 설명:
+- 사실을 나열만 하지 말고, 그 사실이 수급에서 어떤 의미의 변화인지(얼마나 큰지, 이전과 비교해 어떤지, 공급·수요 중 어디에 해당하는지)를
+  설명하라. 단, 가격 방향 예측이나 원인 단정으로 넘어가지 마라.
+- 원유·정유는 OSP, 아시아 조달처 변화, 운임, 정제마진, 지역별 정유설비 증설·폐쇄, 러시아 설비 피해 같은 사실을 엮어 흐름을 보여라.
+- 쉬운 한국어, 짧은 문장. 약어는 처음 한 번 풀어 써라(OSP=공식판매가격, TC/RC=제련 수수료, AISC=총유지원가 등).
 
 구성:
-- headline·macro(요약)는 결론과 핵심 수치만 짧게 쓰되, 각 수치의 시점·기준(언제, 무엇 대비)은 꼭 붙여라. 세부 맥락은 넣지 마라.
-- sections(세부)에서 흐름을 충분히 설명하라: 이 사실이 왜 중요한지, 이전과 비교해 얼마나 달라졌는지, 수급·가격에 어떤 의미인지.
-  사실을 나열만 하지 말고 '무엇이 → 어떻게 → 그래서 무엇을 뜻하는지'로 이어서 써라."""
+- headline·macro(요약)는 핵심 사실과 수치만(시점·기준 포함). '확장 국면이다' 같은 규정은 공식 기준이 있는 경우만(예: ISM 50 초과=확장).
+- sections(세부)는 섹터별로 칸을 나눠 사실과 맥락을 충분히."""
 
 OUT_SCHEMA = {"type": "object", "properties": {
     "headline": {"type": "array", "items": {"type": "string"}, "description": "한눈에 보기 3~6줄: 결론+핵심 수치(시점·기준 포함), 세부 맥락 없이"},
     "macro": {"type": "object", "properties": {
-        "economy": {"type": "array", "items": {"type": "string"}, "description": "원자재 수요로 본 경기 국면과 근거 2~4줄 (수치마다 시점·기준: 예 '2026년 11월 한 달, 전년 대비')"},
-        "inflation": {"type": "array", "items": {"type": "string"}, "description": "물가 압력 방향(커짐/줄어듦)과 경로 2~4줄"},
-        "demand_by_industry": {"type": "array", "items": {"type": "string"}, "description": "수요가 늘거나 줄고 있는 산업과 해당 원자재"},
-        "supply_stress": {"type": "array", "items": {"type": "string"}, "description": "공급이 꼬인 곳과 수급 불균형 규모"}},
+        "economy": {"type": "array", "items": {"type": "string"}, "description": "경기 관련 핵심 사실 2~4줄 (수치마다 시점·기준, 규정·해석 없이)"},
+        "inflation": {"type": "array", "items": {"type": "string"}, "description": "물가 관련 핵심 사실 2~4줄 (에너지·금속·비료·운임 가격 변화와 공식 물가 지표, 시점·기준 포함)"},
+        "demand_by_industry": {"type": "array", "items": {"type": "string"}, "description": "산업별 원자재 수요 사실 (어느 산업, 얼마나, 언제, 누가 말했는지)"},
+        "supply_stress": {"type": "array", "items": {"type": "string"}, "description": "공급 차질 사실과 규모 (어디서, 얼마나, 언제까지)"}},
         "required": ["economy", "inflation"]},
     "indicators": {"type": "array", "items": {"type": "object", "properties": {
         "name": {"type": "string"}, "value": {"type": "string"}, "change": {"type": "string"},
@@ -422,12 +421,18 @@ OUT_SCHEMA = {"type": "object", "properties": {
         "description": "가격표에 없는 지표 중 기사에 수치가 있는 것 (OSP, VLCC 운임, 정제마진, DAP·요소·칼륨, 황, 텅스텐 APT, 아연, 제철탄, 철광석 등)"},
     "sections": {"type": "array", "items": {"type": "object", "properties": {
         "title": {"type": "string", "enum": TOPICS},
-        "verdict": {"type": "string", "description": "한 줄 진단: 수급(부족/균형/과잉)·가격 움직임의 주된 원인·일시적인지 구조적인지"},
-        "points": {"type": "array", "items": {"type": "object", "properties": {
-            "text": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}},
-            "required": ["text"]}}}, "required": ["title", "points"]}},
+        "key_change": {"type": "string", "description": "이번 2주 가장 중요한 사실 변화 1~2문장 (원인 단정·전망 없이)"},
+        "supply": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}}, "required": ["text"]}, "description": "공급 쪽 사실과 맥락 2~5개"},
+        "demand": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}}, "required": ["text"]}, "description": "수요 쪽 사실과 맥락 2~5개 (어느 산업·지역인지, 얼마나)"},
+        "flows": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}}, "required": ["text"]}, "description": "재고·교역·운임·투자 흐름(ETF·중앙은행 매입·거래소 재고 등) 사실 0~4개. 같은 기간 함께 움직인 지표는 사실로만"},
+        "cost": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}}, "required": ["text"]}, "description": "원가·마진 사실(회사 1차 발언) 0~3개"},
+        "up": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}}, "required": ["text"]}, "description": "위로 작용할 수 있는 수급 사실 1~4개 (주장·전망 아님)"},
+        "down": {"type": "array", "items": {"type": "object", "properties": {"text": {"type": "string"}, "refs": {"type": "array", "items": {"type": "string"}}}, "required": ["text"]}, "description": "아래로 작용할 수 있는 수급 사실 1~4개 (주장·전망 아님)"},
+        "unknowns": {"type": "array", "items": {"type": "string"}, "description": "이번 자료로 확인 안 되는 중요한 빈칸"},
+        "signposts": {"type": "array", "items": {"type": "string"}, "description": "앞으로 나올 확인용 데이터·이벤트(날짜 알면 함께)"}},
+        "required": ["title", "key_change", "supply", "demand", "up", "down"]}},
     "changes": {"type": "array", "items": {"type": "string"}, "description": "2주 전 정리와 달라진 점"},
-    "watch": {"type": "array", "items": {"type": "string"}, "description": "판단을 확인할 다음 2주 지표·이벤트"},
+    "watch": {"type": "array", "items": {"type": "string"}, "description": "다음 2주 나올 데이터·이벤트"},
 }, "required": ["headline", "sections"]}
 
 
@@ -457,9 +462,8 @@ def synthesize(prices, arts, calls, stocks_, prev, model, names):
               "\n\n# 관련 기업 최근 어닝콜 업황 발언\n" + "\n\n".join(c_lines) +
               ("\n\n# 2주 전 정리의 요점 (달라진 점 비교용)\n" + prev if prev else "") +
               "\n\n위 자료로 격주 원자재·경기 업황 정리를 작성하라. sections는 " + ", ".join(TOPICS) +
-              " 순서로 모두 넣고, 섹션마다 verdict 한 줄과 3~7개 항목. 각 섹션 항목은 ①가격 움직임 ②원인 진단(수요·공급·재고·금융/투기·정책 중 무엇이 주인지, 통념 검증) "
-              "③수급 균형과 규모 ④일시적/구조적 판단 근거 ⑤산업·물가로의 파급 순서로 써라. "
-              "원유·정유는 OSP, 아시아 조달처 변화, 운임, 정제마진, 지역별 정유설비 증설·폐쇄, 러시아 설비 피해를 엮어라.")
+              " 순서로 모두 넣고, 섹션마다 key_change, supply, demand, flows, cost, up, down, unknowns, signposts를 채워라. "
+              "원인 단정·전망·해석 없이, 사실과 그 맥락(규모·이전 대비 변화·수급상 위치)으로만.")
     return ask_claude_schema(prompt, OUT_SCHEMA, system=SYSTEM, max_tokens=14000, model=model, name="report")
 
 
@@ -563,9 +567,23 @@ def main():
         blocks.append("<b>📰 기사로 확인한 지표</b>\n" + "\n".join(il))
     order = {t: i for i, t in enumerate(TOPICS)}
     for sec in sorted(rep.get("sections", []), key=lambda s: order.get(s["title"], 99)):
-        pts = [f"• {linkify(p['text'] + ''.join(f'[{r}]' for r in (p.get('refs') or [])), arts, calls, names)}" for p in sec["points"]]
-        vd = f"\n<i>진단: {linkify(sec['verdict'], arts, calls, names)}</i>" if sec.get("verdict") else ""
-        blocks.append(f"{ICON.get(sec['title'], '•')} <b>{html_escape(sec['title'])}</b>{vd}\n" + "\n".join(pts))
+        def items(key):
+            return [f"• {linkify(x['text'] + ''.join(f'[{r}]' for r in (x.get('refs') or [])), arts, calls, names)}"
+                    for x in sec.get(key) or [] if isinstance(x, dict) and x.get("text")]
+        out = []
+        if sec.get("key_change"):
+            out.append(f"<i>이번 2주: {linkify(sec['key_change'], arts, calls, names)}</i>")
+        for key, title in (("supply", "⛏ <b>공급</b>"), ("demand", "🏭 <b>수요</b>"), ("flows", "🚢 <b>재고·교역·자금 흐름</b>"),
+                           ("cost", "💲 <b>원가</b>"), ("up", "🔼 <b>위로 작용할 수 있는 사실</b>"),
+                           ("down", "🔽 <b>아래로 작용할 수 있는 사실</b>")):
+            xs = items(key)
+            if xs:
+                out += ["", title] + xs
+        if sec.get("unknowns"):
+            out += ["", "❔ <b>이번 자료로 확인 안 되는 것</b>"] + [f"• {linkify(x, arts, calls, names)}" for x in sec["unknowns"]]
+        if sec.get("signposts"):
+            out += ["", "🧭 <b>앞으로 나올 확인용 데이터</b>"] + [f"• {linkify(x, arts, calls, names)}" for x in sec["signposts"]]
+        blocks.append(f"{ICON.get(sec['title'], '•')} <b>{html_escape(sec['title'])}</b>\n" + "\n".join(out))
     if rep.get("watch"):
         blocks.append("<b>👀 다음 2주 확인할 것</b>\n" + "\n".join(f"• {linkify(h, arts, calls, names)}" for h in rep["watch"]))
     new_calls = [c for c in calls if c.get("new")]
@@ -616,8 +634,8 @@ def main():
 
     st["prev_summary"] = "\n".join(rep.get("headline", []) + (rep.get("macro") or {}).get("economy", []) +
                                    (rep.get("macro") or {}).get("inflation", []) + [
-        f"[{s['title']} 진단] {s.get('verdict', '')}" for s in rep.get("sections", [])] + [
-        f"[{s['title']}] " + " / ".join(p["text"] for p in s["points"][:3]) for s in rep.get("sections", [])])[:6000]
+        f"[{s['title']} 2주 변화] {s.get('key_change', '')}" for s in rep.get("sections", [])] + [
+        f"[{s['title']}] " + " / ".join(x.get("text", "") for x in (s.get("supply") or [])[:2] + (s.get("demand") or [])[:2] if isinstance(x, dict)) for s in rep.get("sections", [])])[:6000]
     st["last_sent"] = now.date().isoformat()
     save_state("commodities", st)
 
