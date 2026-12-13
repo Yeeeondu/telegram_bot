@@ -52,6 +52,35 @@ def due(now, st):
     return out
 
 
+def push_state(label):
+    """작업 하나가 끝날 때마다 state/를 바로 저장소에 올림 (GitHub 실행에서만).
+    실행이 중간에 끊기거나 마지막 저장이 실패해도 '보냈음' 기록이 남게 해 중복 발송을 막음."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def git(*a):
+        return subprocess.run(["git", "-c", "user.name=tracker-bot", "-c", "user.email=tracker-bot@users.noreply.github.com", *a],
+                              cwd=root, capture_output=True, text=True)
+    try:
+        git("add", "state")
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            return
+        git("commit", "-q", "-m", f"state 업데이트 ({label})")
+        for i in range(4):
+            if git("pull", "--rebase", "-X", "theirs", "-q").returncode != 0:
+                git("rebase", "--abort")
+                git("pull", "--no-rebase", "-X", "ours", "-q", "--no-edit")
+            if git("push", "-q").returncode == 0:
+                print(f"  state 저장 완료 ({label})")
+                return
+            import time
+            time.sleep(5 * (i + 1))
+        print(f"  state 중간 저장 실패 ({label}) — 마지막 단계에서 다시 시도", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(f"  state 중간 저장 오류: {e}", file=sys.stderr)
+
+
 def main():
     now = dt.datetime.now(KST)
     st = load_state("auto")
@@ -82,6 +111,7 @@ def main():
             if rec["tries"] >= 3:
                 notify_error_once(f"{name} (자동 실행)", f"오늘 3번 실패 (마지막 코드 {code})")
         save_state("auto", st)
+        push_state(name)
 
 
 if __name__ == "__main__":
