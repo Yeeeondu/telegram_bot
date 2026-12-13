@@ -810,6 +810,20 @@
       "key": "muskputsprobabilityofsuperintelligentaibyendof2028near100",
       "occasion": "초지능 AI 도래 시점에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "2028년 말까지 초지능 AI가 등장할 확률이 거의 100%라고 말했다."
+    },
+    {
+      "date": "2026-12-13",
+      "person": "일론 머스크",
+      "key": "elonmuskadmitsgooglesgotabetterhandthanspacexinaiabouttimego",
+      "occasion": "AI 경쟁에서 SpaceX와 구글의 위치에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "AI 분야에서는 구글이 SpaceX보다 \"더 나은 패를 쥐고 있다\"고 인정했다."
+    },
+    {
+      "date": "2026-12-13",
+      "person": "일론 머스크",
+      "key": "muskaihasbeeninrecursiveselfimprovementforawhilethatkeepsnvi",
+      "occasion": "AI 자기개선에 대한 머스크 본인의 공개 발언(SNS 글 또는 인터뷰로 추정)",
+      "remark": "AI는 \"한동안 재귀적 자기개선\" 단계에 있었다고 말했다."
     }
   ],
   "citadel_seen": []
