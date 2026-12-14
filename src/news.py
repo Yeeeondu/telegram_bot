@@ -316,3 +316,30 @@ def send_long(text, silent=False, limit=3800):
 
 def link(title, url):
     return f'<a href="{html_escape(url)}">{html_escape(title)}</a>'
+
+
+def translate_titles(titles, model="claude-haiku-5-5"):
+    """기사 제목 목록을 한국어로 (순서·개수 그대로). 이미 한국어인 제목은 그대로. 실패하면 원문 그대로."""
+    idx = [i for i, t in enumerate(titles) if t and not re.search(r"[가-힣]", t)]
+    out = list(titles)
+    if not idx or not llm_available():
+        return out
+    try:
+        res = ask_claude_schema(
+            "뉴스 기사 제목들을 자연스러운 한국어 제목으로 옮겨라. 인명·회사명·제품명은 원어 그대로 두고(필요하면 한글 병기), "
+            "숫자·단위는 유지. 번호를 붙이지 말고 순서와 개수를 그대로.\n\n" + "\n".join(f"{k}. {titles[i]}" for k, i in enumerate(idx)),
+            {"type": "object", "properties": {"ko": {"type": "array", "items": {"type": "string"}}}, "required": ["ko"]},
+            max_tokens=4000, model=model, name="translate")
+        ko = [re.sub(r"^\s*\d+\s*[.)]\s*", "", k).strip() for k in res.get("ko", [])]
+        if len(ko) == len(idx):
+            for i, k in zip(idx, ko):
+                out[i] = k or titles[i]
+    except Exception as e:  # noqa: BLE001
+        print(f"제목 번역 실패: {e}", file=sys.stderr)
+    return out
+
+
+def link_ko(title, ko, url, extra=""):
+    """한국어 제목에 링크, 원문 제목은 아래 줄에 작게 (같으면 한 줄)."""
+    head = f"{link(ko[:120], url)}{extra}"
+    return head if ko == title else f"{head}\n    <i>{html_escape(title[:140])}</i>"

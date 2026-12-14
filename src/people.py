@@ -7,7 +7,7 @@ import re
 import sys
 
 from common import html_escape, load_config, load_state, save_state
-from news import (ask_claude_json, dedupe, fetch_rss, google_news, link,
+from news import (link_ko, translate_titles, ask_claude_json, dedupe, fetch_rss, google_news, link,
                   llm_available, send_long)
 
 SYSTEM = ("너는 투자 리서치 비서다. 뉴스 제목·요약만 보고, 해당 인물 '본인'이 직접 한 말·글을 전하는 기사만 고른다. "
@@ -154,12 +154,16 @@ def main():
         chosen = {name: [i for i in items if any(p.search(i["title"].lower()) for p in pats)][:3]
                   for name, items in bundle.items()}
 
-    blocks = [f"<b>{html_escape(name)}</b>\n" + "\n".join(
-        f"  · {link(i['title'][:110], i['link'])} ({html_escape(i['source'])})" for i in items)
-        for name, items in chosen.items() if items]
+    all_titles = [i["title"] for items in chosen.values() for i in items] + [t for t, *_ in citadel]
+    ko = dict(zip(all_titles, translate_titles(all_titles)))
+
+    def line(title, url, extra):
+        return "  · " + link_ko(title, ko.get(title, title), url, f" ({extra})")
+    blocks = [f"<b>{html_escape(name)}</b>\n" + "\n".join(line(i["title"], i["link"], html_escape(i["source"])) for i in items)
+              for name, items in chosen.items() if items]
     if citadel:
         blocks.append("<b>시타델 시큐리티즈 코멘터리</b>\n" + "\n".join(
-            f"  · {link(t, u)} ({html_escape(sr)}, {d[5:].replace('-', '/')})" for t, u, sr, d in citadel))
+            line(t, u, f"{html_escape(sr)}, {d[5:].replace('-', '/')}") for t, u, sr, d in citadel))
     if not blocks:
         save_state("people", st)
         print("관련 발언 없음 → 메시지 안 보냄")

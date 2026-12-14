@@ -10,7 +10,7 @@ import re
 import sys
 
 from common import load_config, html_escape
-from news import ask_claude_json, dedupe, google_news, link, llm_available, send_long
+from news import ask_claude_json, dedupe, google_news, link, link_ko, llm_available, send_long, translate_titles
 
 
 def queries_for(blog_ids, ai_prof, cfg_prof):
@@ -86,6 +86,7 @@ def send_for_silent(silent, ai_prof, cfg_prof, n=15):
 
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%m/%d")
     lines = [f"📚 <b>이번 주 블로거 관심 기사</b> ({today})"]
-    for k, c in enumerate(picks, 1):
-        lines.append(f"{k}. {link(c['title'][:110], c['link'])}")
+    ko = translate_titles([c["title"] for c in picks])
+    for k, (c, t) in enumerate(zip(picks, ko), 1):
+        lines.append(f"{k}. {link_ko(c['title'], t, c['link'])}")
     send_long("\n".join(lines))
