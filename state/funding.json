@@ -867,6 +867,24 @@
       "company": "OpenAI",
       "occasion": "OpenAI 2027년 상반기 IPO 검토 보도(자금 조달 옵션 확대)",
       "key": "openaieyesipoasearlyas2027toexpandfundingoptions"
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Oracle",
+      "occasion": "오라클 2분기 실적 발표, AI 구축 2030 회계연도까지 자금 확보 언급",
+      "key": "oraclethumbsitsnoseataibearssaysitsfullyfundedthrough2030for"
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Anthropic",
+      "occasion": "앤트로픽, 테라울프 52.5억 달러 데이터센터 채권 이자비용 보전 제안(블룸버그)",
+      "key": "anthropicoffersrareinterestcostsubsidyfordatacenterdebt"
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Anthropic",
+      "occasion": "브로드컴의 앤트로픽용 350억 달러 칩 금융 패키지(IFR)",
+      "key": "financingpackagebroadcomsus35bnchipfinancingforanthropic"
     }
   ]
 }
