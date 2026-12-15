@@ -555,6 +555,7 @@ watch_calls:
     - {t: RBLX, name: 로블록스, en: Roblox}
     - {t: BW, name: 밥콕앤윌콕스, en: Babcock & Wilcox}
     - {t: PLTR, name: 팔란티어, en: Palantir}
+    - {t: NET, name: 클라우드플레어, en: Cloudflare}
   jp:                     # TDnet 결산단신·설명자료 (code: 증권코드, ja: 기사 검색용 일본어 이름)
     - {code: "6098", name: 리크루트 홀딩스, ja: リクルート, recruit: true}
     - {code: "6136", name: OSG, ja: オーエスジー}
