@@ -22,11 +22,12 @@ EVERYDAY = set(range(7))
 
 # (이름, 요일, 시작, 마감, 명령) — 시작~마감 사이에 처음 불렸을 때 실행. 오래 걸리는 어닝콜은 맨 뒤.
 TASKS = [
-    ("인물브리핑", EVERYDAY, "06:30", "12:00", ["people.py"]),
-    ("pv매거진", EVERYDAY, "06:30", "12:00", ["pvmag.py"]),
-    ("이평선미국", US_DAYS, "06:50", "12:00", ["ma_alert.py", "--us"]),
-    ("시장정리미국", US_DAYS, "07:00", "12:00", ["daily_market.py", "--us"]),
-    ("자금조달계획", EVERYDAY, "06:30", "14:00", ["funding.py", "--plans"]),
+    # 아침 작업: 예비 실행이 몇 시간 늦어도 빠지지 않게 밤까지 (미국 다음 장 열리기 전)
+    ("인물브리핑", EVERYDAY, "06:30", "22:00", ["people.py"]),
+    ("pv매거진", EVERYDAY, "06:30", "22:00", ["pvmag.py"]),
+    ("이평선미국", US_DAYS, "06:50", "22:00", ["ma_alert.py", "--us"]),
+    ("시장정리미국", US_DAYS, "07:00", "22:00", ["daily_market.py", "--us"]),
+    ("자금조달계획", EVERYDAY, "06:30", "22:00", ["funding.py", "--plans"]),
     ("시장정리한국", WEEKDAYS, "15:50", "22:00", ["daily_market.py", "--kr"]),
     ("이평선국내", WEEKDAYS, "15:50", "22:00", ["ma_alert.py", "--kr"]),
     ("이용료보고", {SUN}, "15:50", "23:00", ["costs.py"]),
