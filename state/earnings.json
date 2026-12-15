@@ -159,7 +159,16 @@
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/johnson-outdoors-jout-q4-2026-earnings-call-transcript/": "2026-12-11",
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/mitek-mitk-q4-2026-earnings-call-transcript/": "2026-12-11",
     "https://www.fool.com/earnings/call-transcripts/2026/12/12/quanex-nx-q4-2026-earnings-call-transcript/": "2026-12-12",
-    "https://www.fool.com/earnings/call-transcripts/2026/12/14/zedge-zdge-q1-2027-earnings-call-transcript/": "2026-12-14"
+    "https://www.fool.com/earnings/call-transcripts/2026/12/14/zedge-zdge-q1-2027-earnings-call-transcript/": "2026-12-14",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/champions-oncology-csbr-q2-2027-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/dave-busters-play-q3-2026-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/vince-vnce-q3-2026-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/kestra-medical-kmts-q2-2027-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/rci-hospitality-rick-q4-2026-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/ark-arkr-q4-2026-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/mindwalk-holdings-hyft-q2-2027-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/electrovaya-elva-q4-2026-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/oracle-orcl-q2-2027-earnings-call-transcript/": "2026-12-15"
   },
   "index": {
     "CDLR": [
@@ -1759,6 +1768,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/10/vince-vnce-q2-2026-earnings-call-transcript/",
         "date": "2026-09-10",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/vince-vnce-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q3 2026"
       }
     ],
     "LOVE": [
@@ -1845,6 +1859,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/11/champions-oncology-csbr-q1-2027-earnings-call-transcript/",
         "date": "2026-09-11",
         "q": "Q1 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/champions-oncology-csbr-q2-2027-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q2 2027"
       }
     ],
     "ORCL": [
@@ -1852,6 +1871,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/11/oracle-orcl-q1-2027-earnings-call-transcript/",
         "date": "2026-09-11",
         "q": "Q1 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/oracle-orcl-q2-2027-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q2 2027"
       }
     ],
     "ADBE": [
@@ -2029,6 +2053,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/15/kestra-kmts-q1-2027-earnings-call-transcript/",
         "date": "2026-09-15",
         "q": "Q1 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/kestra-medical-kmts-q2-2027-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q2 2027"
       }
     ],
     "PLAY": [
@@ -2036,6 +2065,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/15/dave-busters-play-q2-2027-earnings-call-transcript/",
         "date": "2026-09-15",
         "q": "Q2 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/dave-busters-play-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q3 2026"
       }
     ],
     "HYFT": [
@@ -2043,6 +2077,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/15/mindwalk-hyft-q1-2027-earnings-call-transcript/",
         "date": "2026-09-15",
         "q": "Q1 2027"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/mindwalk-holdings-hyft-q2-2027-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q2 2027"
       }
     ],
     "BIOX": [
@@ -24287,6 +24326,27 @@
         "date": "2026-12-11",
         "q": "Q4 2026"
       }
+    ],
+    "ELVA": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/electrovaya-elva-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q4 2026"
+      }
+    ],
+    "RICK": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/rci-hospitality-rick-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q4 2026"
+      }
+    ],
+    "ARKR": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/15/ark-arkr-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-15",
+        "q": "Q4 2026"
+      }
     ]
   },
   "full_months": [
@@ -24294,7 +24354,7 @@
     "2026-10"
   ],
   "spend": {
-    "2026Q4": 2.7881
+    "2026Q4": 2.9132
   },
   "fail": {
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/methode-mei-q2-2027-earnings-call-transcript/": 1,
