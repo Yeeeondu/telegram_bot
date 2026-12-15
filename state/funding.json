@@ -885,6 +885,18 @@
       "company": "Anthropic",
       "occasion": "브로드컴의 앤트로픽용 350억 달러 칩 금융 패키지(IFR)",
       "key": "financingpackagebroadcomsus35bnchipfinancingforanthropic"
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Amazon",
+      "occasion": "FT, 엔비디아가 아마존에 AI칩 대금 최대 1년 지급 유예 제공 보도",
+      "key": "nvidiagivesamazonbuynowpaylaterdealonchips"
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Meta",
+      "occasion": "메타 칩 리스 검토 보도(칩 담보 AI 부채 2,320억 달러)",
+      "key": "chipbackedaidebthits232billionmetareportedlyeyeschipleases"
     }
   ]
 }
