@@ -158,7 +158,8 @@
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/imperial-petro-impp-q3-2026-earnings-call-transcript/": "2026-12-11",
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/johnson-outdoors-jout-q4-2026-earnings-call-transcript/": "2026-12-11",
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/mitek-mitk-q4-2026-earnings-call-transcript/": "2026-12-11",
-    "https://www.fool.com/earnings/call-transcripts/2026/12/12/quanex-nx-q4-2026-earnings-call-transcript/": "2026-12-12"
+    "https://www.fool.com/earnings/call-transcripts/2026/12/12/quanex-nx-q4-2026-earnings-call-transcript/": "2026-12-12",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/14/zedge-zdge-q1-2027-earnings-call-transcript/": "2026-12-14"
   },
   "index": {
     "CDLR": [
@@ -5051,6 +5052,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/10/26/zedge-zdge-q4-2026-earnings-call-transcript/",
         "date": "2026-10-26",
         "q": "Q4 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/14/zedge-zdge-q1-2027-earnings-call-transcript/",
+        "date": "2026-12-14",
+        "q": "Q1 2027"
       }
     ],
     "HRI": [
@@ -24288,7 +24294,7 @@
     "2026-10"
   ],
   "spend": {
-    "2026Q4": 2.7877
+    "2026Q4": 2.7881
   },
   "fail": {
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/methode-mei-q2-2027-earnings-call-transcript/": 1,
