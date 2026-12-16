@@ -168,7 +168,12 @@
     "https://www.fool.com/earnings/call-transcripts/2026/12/15/ark-arkr-q4-2026-earnings-call-transcript/": "2026-12-15",
     "https://www.fool.com/earnings/call-transcripts/2026/12/15/mindwalk-holdings-hyft-q2-2027-earnings-call-transcript/": "2026-12-15",
     "https://www.fool.com/earnings/call-transcripts/2026/12/15/electrovaya-elva-q4-2026-earnings-call-transcript/": "2026-12-15",
-    "https://www.fool.com/earnings/call-transcripts/2026/12/15/oracle-orcl-q2-2027-earnings-call-transcript/": "2026-12-15"
+    "https://www.fool.com/earnings/call-transcripts/2026/12/15/oracle-orcl-q2-2027-earnings-call-transcript/": "2026-12-15",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/16/tuniu-tour-q3-2026-earnings-call-transcript/": "2026-12-16",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/16/genasys-gnss-q4-2026-earnings-call-transcript/": "2026-12-16",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/16/abm-abm-q4-2026-earnings-call-transcript/": "2026-12-16",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/16/nordson-ndsn-q4-2026-earnings-call-transcript/": "2026-12-16",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/16/jabil-jbl-q1-2027-earnings-call-transcript/": "2026-12-16"
   },
   "index": {
     "CDLR": [
@@ -195,6 +200,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/01/tuniu-tour-q2-2026-earnings-call-transcript/",
         "date": "2026-09-01",
         "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/16/tuniu-tour-q3-2026-earnings-call-transcript/",
+        "date": "2026-12-16",
+        "q": "Q3 2026"
       }
     ],
     "DKS": [
@@ -1378,6 +1388,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/abm-abm-q3-2026-earnings-call-transcript/",
         "date": "2026-09-09",
         "q": "Q3 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/16/abm-abm-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-16",
+        "q": "Q4 2026"
       }
     ],
     "BRZE": [
@@ -2549,6 +2564,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/10/01/jabil-jbl-q4-2026-earnings-call-transcript/",
         "date": "2026-10-01",
         "q": "Q4 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/16/jabil-jbl-q1-2027-earnings-call-transcript/",
+        "date": "2026-12-16",
+        "q": "Q1 2027"
       }
     ],
     "FDS": [
@@ -24347,6 +24367,20 @@
         "date": "2026-12-15",
         "q": "Q4 2026"
       }
+    ],
+    "GNSS": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/16/genasys-gnss-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-16",
+        "q": "Q4 2026"
+      }
+    ],
+    "NDSN": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/16/nordson-ndsn-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-16",
+        "q": "Q4 2026"
+      }
     ]
   },
   "full_months": [
@@ -24354,7 +24388,7 @@
     "2026-10"
   ],
   "spend": {
-    "2026Q4": 2.9132
+    "2026Q4": 3.0456
   },
   "fail": {
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/methode-mei-q2-2027-earnings-call-transcript/": 1,
