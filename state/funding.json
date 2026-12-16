@@ -897,6 +897,24 @@
       "company": "Meta",
       "occasion": "메타 칩 리스 검토 보도(칩 담보 AI 부채 2,320억 달러)",
       "key": "chipbackedaidebthits232billionmetareportedlyeyeschipleases"
+    },
+    {
+      "date": "2026-12-16",
+      "company": "Anthropic",
+      "occasion": "블룸버그: 앤트로픽 엔비디아 칩 구매용 170억 달러 금융 협상(골드만·아폴로)",
+      "key": "goldmanapolloweigh17billionchipdebtdealforanthropic"
+    },
+    {
+      "date": "2026-12-16",
+      "company": "Oracle",
+      "occasion": "세마포어: 엔비디아가 오라클 157억 달러 장비 금융 제공",
+      "key": "nvidiaprovidedoracles157billionequipmentfinancingsemaforrepo"
+    },
+    {
+      "date": "2026-12-16",
+      "company": "OpenAI",
+      "occasion": "로이터: OpenAI 상장 전 회전신용한도 확대에 은행권 난색",
+      "key": "exclusiveopenaifacesresistancefrombanksinbidforadditionalcre"
     }
   ]
 }
