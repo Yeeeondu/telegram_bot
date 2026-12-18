@@ -831,8 +831,15 @@
       "key": "nvidiastockdown35in2026butbillackmanstillisntbuyingdoesntfit",
       "occasion": "엔비디아 미보유 이유에 대한 애크먼 본인의 공개 발언(Benzinga 인용 보도, 자리는 불명확)",
       "remark": "엔비디아 주가가 2026년 35% 하락했어도 자신의 투자 기준에 \"맞지 않는다\"며 매수하지 않았다고 말했다."
+    },
+    {
+      "date": "2026-12-18",
+      "person": "빌 애크먼",
+      "key": "billackmansaysstocksheknowsarestupidcheapasdowsitsintheredan",
+      "occasion": "12월 애크먼 본인의 SNS 글(미국 증시 'stupid cheap' 발언)",
+      "remark": "AI 우려로 시장이 흔들리는 가운데, 자신이 아는 종목들은 \"말도 안 되게 싸다\"고 말했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-17T22:01:25.642088+00:00"
+  "last_run": "2026-12-18T22:01:02.040614+00:00"
 }
