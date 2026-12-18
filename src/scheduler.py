@@ -28,6 +28,7 @@ TASKS = [
     ("이평선미국", US_DAYS, "06:50", "22:00", ["ma_alert.py", "--us"]),
     ("시장정리미국", US_DAYS, "07:00", "22:00", ["daily_market.py", "--us"]),
     ("자금조달계획", EVERYDAY, "06:30", "22:00", ["funding.py", "--plans"]),
+    ("ETF출시", EVERYDAY, "06:30", "22:00", ["etf_watch.py"]),
     ("시장정리한국", WEEKDAYS, "15:50", "22:00", ["daily_market.py", "--kr"]),
     ("이평선국내", WEEKDAYS, "15:50", "22:00", ["ma_alert.py", "--kr"]),
     ("이용료보고", {SUN}, "15:50", "23:00", ["costs.py"]),
