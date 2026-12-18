@@ -556,6 +556,8 @@ watch_calls:
     - {t: BW, name: 밥콕앤윌콕스, en: Babcock & Wilcox}
     - {t: PLTR, name: 팔란티어, en: Palantir}
     - {t: NET, name: 클라우드플레어, en: Cloudflare}
+    - {t: TTAN, name: 서비스타이탄, en: ServiceTitan}
+    - {t: IOT, name: 삼사라, en: Samsara}
   jp:                     # TDnet 결산단신·설명자료 (code: 증권코드, ja: 기사 검색용 일본어 이름)
     - {code: "6098", name: 리크루트 홀딩스, ja: リクルート, recruit: true}
     - {code: "6136", name: OSG, ja: オーエスジー}
@@ -565,3 +567,16 @@ watch_calls:
     - {code: "3563", name: 푸드앤드라이프 컴퍼니즈(스시로), ja: FOOD & LIFE COMPANIES}
   hk:                     # HKEX 공시 (stock_id: HKEX 내부 번호)
     - {code: "09992", name: 팝마트, en: Pop Mart, stock_id: 1000068054}
+
+# ---------- 국내 테마 ETF 출시 알림 (출시 확정·상장만) ----------
+etf_watch:
+  topics:
+    - name: 사이버보안
+      icon: "🛡"
+      must: "사이버|보안|시큐리티|security|cyber"   # 기사 제목·요약에 이 중 하나가 있어야
+      queries:
+        - "사이버보안 ETF"
+        - "보안 ETF 상장"
+        - "사이버 보안 ETF 출시"
+        - "시큐리티 ETF 상장"
+        - "정보보안 ETF"
