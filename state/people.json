@@ -838,8 +838,22 @@
       "key": "billackmansaysstocksheknowsarestupidcheapasdowsitsintheredan",
       "occasion": "12월 애크먼 본인의 SNS 글(미국 증시 'stupid cheap' 발언)",
       "remark": "AI 우려로 시장이 흔들리는 가운데, 자신이 아는 종목들은 \"말도 안 되게 싸다\"고 말했다."
+    },
+    {
+      "date": "2026-12-19",
+      "person": "일론 머스크",
+      "key": "elonmuskcriticizesanthropiccofoundersclaudeairesearchlimits",
+      "occasion": "Anthropic의 Claude 사전학습 연구 제한 조치에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "Anthropic이 지능 폭발 위험을 막으려고 Claude 연구를 제한한 것을 비판했다."
+    },
+    {
+      "date": "2026-12-19",
+      "person": "일론 머스크",
+      "key": "elonmusksayschinassolaroutputwillexceedcoalin3or4yearsasusde",
+      "occasion": "중국 태양광과 미국 국가부채에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "중국의 태양광 발전량이 3~4년 안에 석탄을 넘어설 것이며, 미국 부채가 40조 달러를 넘어 위험하다고 말했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-18T22:01:02.040614+00:00"
+  "last_run": "2026-12-19T22:01:31.091225+00:00"
 }
