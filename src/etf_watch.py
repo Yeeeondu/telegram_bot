@@ -17,8 +17,10 @@ from news import ask_claude_schema, dedupe, google_news, link, llm_available, se
 SCHEMA = {"type": "object", "properties": {"etfs": {"type": "array", "items": {"type": "object", "properties": {
     "etf_name": {"type": "string", "description": "ETF 정식 이름 (예: 'KODEX ○○사이버보안'). 모르면 운용사+테마"},
     "manager": {"type": "string", "description": "운용사"},
-    "stage": {"type": "string", "enum": ["확정", "상장", "논의"],
-              "description": "확정: 상장일 확정·증권신고서 제출/효력·공식 상장 예정 발표 / 상장: 실제 상장됨 / 논의: 검토·추진·계획·관측"},
+    "stage": {"type": "string", "enum": ["확정", "상장", "기존", "논의"],
+              "description": "확정: 새 ETF의 상장일 확정·증권신고서 제출/효력·공식 상장 예정 발표 / "
+                             "상장: 새 ETF가 기사 시점 기준 최근에 처음 상장된 소식(신규 상장 당일·직후) / "
+                             "기존: 예전에 이미 상장된 ETF의 수익률·순자산·자금 유입·마케팅·편입 변경 기사 / 논의: 검토·추진·계획·관측"},
     "listing_date": {"type": "string", "description": "상장(예정)일 YYYY-MM-DD, 모르면 빈칸"},
     "exchange": {"type": "string", "description": "상장 시장 (예: 한국거래소 유가증권시장)"},
     "index": {"type": "string", "description": "기초지수와 산출 기관 (기사에 있을 때만)"},
@@ -54,12 +56,24 @@ def run_topic(t, st, hours):
     res = ask_claude_schema(
         f"국내 {t['name']} 관련 ETF 기사들이다. 국내(한국거래소)에 상장되는 {t['name']} 테마 ETF를 ETF별로 정리하라.\n"
         "단계 판단은 엄격하게: 상장일이 정해졌거나, 증권신고서를 냈거나, 운용사·거래소가 '○일 상장'을 공식 발표했으면 '확정'. "
-        "실제로 상장돼 거래를 시작했으면 '상장'. '추진·검토·준비 중·출시 예정(날짜 없음)·관측'은 '논의'.\n"
+        "새 ETF가 '오늘·이번 주 신규 상장'처럼 처음 상장된 소식이면 '상장'(listing_date 필수). "
+        "이미 예전에 상장돼 있던 ETF의 수익률·순자산·자금 유입·순위·홍보 기사는 '기존'이다 — 상장 소식이 아니다. "
+        "'추진·검토·준비 중·출시 예정(날짜 없음)·관측'은 '논의'.\n"
         "숫자·종목·날짜는 기사에 있는 것만. 지어내지 마라. 같은 ETF를 다룬 기사는 하나로 묶어라.\n"
         f"[이미 보낸 것 — 같은 ETF·같은 단계면 다시 넣지 마라]\n{json.dumps(sent, ensure_ascii=False)}\n\n" + "\n".join(lines),
         SCHEMA, max_tokens=4000, name="etfs")
     for e in res.get("etfs", []):
         if e.get("stage") not in ("확정", "상장"):
+            continue
+        ld = e.get("listing_date") or ""
+        try:
+            days = (dt.date.today() - dt.date.fromisoformat(ld)).days if ld else None
+        except ValueError:
+            days = None
+        if e["stage"] == "상장" and (days is None or days > 14):   # 상장일이 없거나 2주보다 오래됐으면 신규 상장 소식이 아님
+            print(f"건너뜀(신규 상장 아님): {e['etf_name']} {ld}")
+            continue
+        if e["stage"] == "확정" and days is not None and days > 0:   # 예정일이 이미 지났으면 확정 소식이 아님
             continue
         key = norm(e["etf_name"])
         if not key or e["stage"] in sent.get(key, {}):

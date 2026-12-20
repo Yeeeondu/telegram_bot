@@ -5,7 +5,7 @@
 
 python src/youtube.py                       # 환경변수 YT_URL 의 영상 하나
 python src/youtube.py https://youtu.be/...  # 직접 지정
-python src/youtube.py --weekly              # 매주 토요일 아침 (금요일 밤까지 1주일): 블로거들이 관심 가질 이번 주 영상 5편 안팎을 골라 요약
+python src/youtube.py --weekly              # 매주 토요일 아침 (금요일 밤까지 1주일): 블로거들이 관심 가질 이번 주 영상 최대 10편(주제 안 겹치게)을 골라 요약
 """
 import glob
 import html
@@ -240,7 +240,9 @@ def pick(prof, cands, n):
     ex = load_config()["blogs"].get("examples", [])
     res = ask_claude_json(
         f"아래는 투자 블로거들의 관심사다.\n{prof}\n\n이번 주 올라온 유튜브 영상 후보다. "
-        f"이 블로거들이 정리해 볼 만한 영상을 좋은 순서로 {n + 3}개까지 골라라.\n"
+        f"이 블로거들이 정리해 볼 만한 영상을 좋은 순서로 {n + 3}개까지 골라라. 실제로 보낼 건 최대 {n}개다.\n"
+        "주제가 서로 겹치지 않게 골라라: 같은 회사·같은 인물·같은 이슈(예: 같은 칩, 같은 실적 발표, 같은 정책)를 다룬 영상은 "
+        "가장 좋은 하나만. 겹치지 않는 좋은 영상이 적으면 그만큼만 골라도 된다 (억지로 채우지 마라).\n"
         "고를 것: 핵심 인물(투자자·경영진·연구자·애널리스트)이 직접 오래 말하는 인터뷰·강연·팟캐스트, "
         "산업 구조·수요·공급·설비투자·기술 변화처럼 앞으로를 내다보는 내용. 블로거 관심사와 겹칠수록 좋음.\n"
         "목적: 사용자가 이 블로그들 없이도(블로거들이 글을 멈춰도) 이들이 관심 가질 만한 영상을 계속 보게 하는 것.\n"
@@ -248,7 +250,7 @@ def pick(prof, cands, n):
         "빼는 것: 15분 미만 영상·쇼츠, 뉴스 클립 재편집, 리액션·요약 채널, 개별 종목 매수·매도 추천, "
         "단기 주가·지수 전망, 같은 인물·같은 주제의 중복(하나만).\n"
         '형식: {"picks": [{"i": 번호, "why": "영상 소개 한 줄: 누가(이름·직함) 무엇을 이야기하는지. 블로거 이름·관심사 언급 금지"}]}\n\n'
-        + json.dumps(payload, ensure_ascii=False), max_tokens=1500)
+        + json.dumps(payload, ensure_ascii=False), max_tokens=3000)
     out = []
     for p in res.get("picks") or []:
         i = p.get("i")
