@@ -915,6 +915,18 @@
       "company": "OpenAI",
       "occasion": "로이터: OpenAI 상장 전 회전신용한도 확대에 은행권 난색",
       "key": "exclusiveopenaifacesresistancefrombanksinbidforadditionalcre"
+    },
+    {
+      "date": "2026-12-20",
+      "company": "OpenAI",
+      "occasion": "FT: 대출기관, OpenAI 칩 담보대출 만기 5년→3년 단축 요구",
+      "key": "openaifacesharsherdemandsfromlendersasdoubtsaboutitsfuturegr"
+    },
+    {
+      "date": "2026-12-20",
+      "company": "OpenAI",
+      "occasion": "FT: 브로드컴, OpenAI 자체 칩(Jalapeño) 배치 자금 대부분 보증",
+      "key": "broadcomtobackstopopenaisjalapeñoaichipfundingft"
     }
   ]
 }
