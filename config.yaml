@@ -375,7 +375,7 @@ earnings:
 
 # ---------- 유튜브 주간 요약 (블로거 6명 관심사 기준) ----------
 youtube:
-  per_week: 5
+  per_week: 10       # 최대 개수 (주제가 겹치지 않게, 좋은 게 적으면 그보다 적게)
   query_model: claude-haiku-5-5
   # 매주 새 영상을 확인할 채널 (@핸들). 틀린 핸들은 건너뜀
   channels: ["@BG2Pod", "@DwarkeshPatel", "@joincolossus", "@a16z", "@NoPriorsPodcast", "@AcquiredFM",
