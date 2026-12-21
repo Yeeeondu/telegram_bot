@@ -873,8 +873,15 @@
       "key": "musksaysgrokusagemustbreakevenorusersmustallowdatatraining",
       "occasion": "Grok 이용과 데이터 학습에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "Grok 사용은 수익이 손익분기를 넘기거나, 아니면 사용자가 데이터 학습에 동의해야 한다고 말했다."
+    },
+    {
+      "date": "2026-12-21",
+      "person": "빌 애크먼",
+      "key": "whybuyfireextinguisherfromarsonistsmicrosoftceocallsforaffor",
+      "occasion": "사티아 나델라의 AI 사이버 방어 가격 비판에 대한 애크먼 본인의 SNS 글(12월)",
+      "remark": "AI 기업들이 사이버 위협을 키워 놓고 방어 AI를 비싸게 판다는 나델라의 주장을 두고 '설득력 있는 논거(compelling case)'라고 말했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-20T22:01:14.094125+00:00"
+  "last_run": "2026-12-21T22:01:04.780383+00:00"
 }
