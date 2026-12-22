@@ -201,7 +201,8 @@
     "https://www.fool.com/earnings/call-transcripts/2026/12/18/good-times-gtim-q4-2026-earnings-call-transcript/": "2026-12-18",
     "https://www.fool.com/earnings/call-transcripts/2026/12/18/arqit-arqq-q4-2026-earnings-call-transcript/": "2026-12-18",
     "https://www.fool.com/earnings/call-transcripts/2026/12/18/csp-cspi-q4-2026-earnings-call-transcript/": "2026-12-18",
-    "https://www.fool.com/earnings/call-transcripts/2026/12/20/carnival-ccl-q4-2026-earnings-call-transcript/": "2026-12-20"
+    "https://www.fool.com/earnings/call-transcripts/2026/12/20/carnival-ccl-q4-2026-earnings-call-transcript/": "2026-12-20",
+    "https://www.fool.com/earnings/call-transcripts/2026/12/22/rf-industries-rfil-q4-2026-earnings-call-transcript/": "2026-12-22"
   },
   "index": {
     "CDLR": [
@@ -2095,6 +2096,11 @@
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/14/rf-industries-rfil-q3-2026-earnings-call-transcript/",
         "date": "2026-09-14",
         "q": "Q3 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/12/22/rf-industries-rfil-q4-2026-earnings-call-transcript/",
+        "date": "2026-12-22",
+        "q": "Q4 2026"
       }
     ],
     "HAIN": [
@@ -24570,7 +24576,7 @@
     "2026-10"
   ],
   "spend": {
-    "2026Q4": 3.5016
+    "2026Q4": 3.5022
   },
   "fail": {
     "https://www.fool.com/earnings/call-transcripts/2026/12/11/methode-mei-q2-2027-earnings-call-transcript/": 1,
