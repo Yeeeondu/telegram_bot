@@ -887,8 +887,29 @@
       "key": "elonmuskwarnsofguppyleveldeathforhundredsofaicloudfirms",
       "occasion": "AI 클라우드 업체 경쟁에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "수백 개 AI 클라우드 업체가 'Guppy-Level Death'(작은 물고기 수준의 몰락)를 맞을 것이라고 경고했다."
+    },
+    {
+      "date": "2026-12-23",
+      "person": "빌 애크먼",
+      "key": "billackmanbacksuberagainstelonmusksteslarobotaxithreatuberte",
+      "occasion": "12월 애크먼 본인의 SNS 글(테슬라 로보택시와 우버 관련 분석 공유)",
+      "remark": "테슬라 로보택시가 우버를 무너뜨리지 않을 것이라며 관련 분석을 '훌륭하다(excellent)'고 평가했다."
+    },
+    {
+      "date": "2026-12-23",
+      "person": "일론 머스크",
+      "key": "elonmuskdoesntsoundlikethehumansarefullyincontrolofai",
+      "occasion": "12월 Anthropic AI 안전성 검토 관련 머스크 본인의 SNS 리트윗·발언",
+      "remark": "\"인간이 AI를 완전히 통제하고 있는 것 같지 않다\"고 말했다."
+    },
+    {
+      "date": "2026-12-23",
+      "person": "일론 머스크",
+      "key": "whathappenswhenaiagentsstartmakingtheirownruleselonmusksays2",
+      "occasion": "12월 AI 에이전트와 2027년 전망에 대한 머스크 본인의 SNS 글",
+      "remark": "AI 에이전트가 스스로 규칙을 만드는 가운데 2027년은 '매우 이상한(super weird)' 해가 될 것이라고 말했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-22T22:01:12.998353+00:00"
+  "last_run": "2026-12-23T22:01:37.069289+00:00"
 }
