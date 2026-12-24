@@ -116,15 +116,31 @@ def events(a, rule, i=-1):
     return out
 
 
+def rsi(a, n=14):
+    """와일더 방식 RSI(14). a와 같은 길이 목록 (앞부분은 None)."""
+    out = [None] * len(a)
+    if len(a) <= n:
+        return out
+    gains = [max(a[i]["c"] - a[i - 1]["c"], 0) for i in range(1, len(a))]
+    losses = [max(a[i - 1]["c"] - a[i]["c"], 0) for i in range(1, len(a))]
+    ag, al = sum(gains[:n]) / n, sum(losses[:n]) / n
+    for i in range(n, len(a)):
+        if i > n:
+            ag = (ag * (n - 1) + gains[i - 1]) / n
+            al = (al * (n - 1) + losses[i - 1]) / n
+        out[i] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    return out
+
+
 def chart(a, name, mas, path, days=180):
-    """일봉(종가 캔들 간이) + 이평선 차트 이미지."""
+    """위: 일봉 + 이평선 / 아래: RSI(14)."""
     from charts import plt
     import matplotlib.dates as mdates
     import datetime as _dt
     n = len(a)
     start = max(0, n - days)
     xs = [_dt.date.fromisoformat(x["d"]) for x in a[start:]]
-    fig, ax = plt.subplots(figsize=(9, 4.8))
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(9, 6.2), sharex=True, gridspec_kw={"height_ratios": [3, 1], "hspace": 0.06})
     for k, x in enumerate(a[start:]):  # 캔들: 양봉 빨강, 음봉 파랑 (한국식)
         col = "#dc2626" if x["c"] >= x["o"] else "#2563eb"
         ax.vlines(xs[k], x["l"], x["h"], color=col, linewidth=0.6)
@@ -133,10 +149,20 @@ def chart(a, name, mas, path, days=180):
     for m, col in zip(mas, colors):
         ys = [sma(a, i, m) for i in range(start, n)]
         ax.plot(xs, ys, color=col, linewidth=1.3, label=f"{m}일선")
-    ax.set_title(f"{name} 일봉과 이동평균선 (최근 {days}거래일)", fontsize=12)
+    ax.set_title(f"{name} 일봉·이동평균선·RSI(14) (최근 {days}거래일)", fontsize=12)
     ax.legend(loc="upper left", fontsize=8, frameon=False, ncol=4)
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%y.%m"))
-    fig.tight_layout()
+    r = rsi(a)[start:]
+    ax2.plot(xs, r, color="#7c3aed", linewidth=1.2)
+    for lvl, c in ((70, "#dc2626"), (30, "#2563eb")):
+        ax2.axhline(lvl, color=c, linestyle="--", linewidth=0.8)
+    ax2.axhline(50, color="#9ca3af", linewidth=0.6)
+    ax2.set_ylim(0, 100)
+    ax2.set_yticks([30, 50, 70])
+    if r and r[-1] is not None:
+        ax2.text(xs[-1], r[-1], f" {r[-1]:.0f}", va="center", fontsize=8, color="#7c3aed")
+    ax2.set_ylabel("RSI", fontsize=8)
+    ax2.xaxis.set_major_formatter(mdates.DateFormatter("%y.%m"))
+    fig.subplots_adjust(left=0.08, right=0.95, top=0.93, bottom=0.07)
     fig.savefig(path)
     plt.close(fig)
     return path
@@ -166,13 +192,15 @@ def main():
         chg = 100 * (a[-1]["c"] / a[-2]["c"] - 1)
         print(f"{ix['name']} {last}: {len(ev)}건")
         if ev:
-            text = f"<b>{html_escape(ix['name'])}</b> {fmt(a[-1]['c'])} ({chg:+.2f}%)\n" + "\n".join(f"• {e}" for e in ev)
+            r = rsi(a)[-1]
+            cap = f"<b>{html_escape(ix['name'])}</b> {fmt(a[-1]['c'])} ({chg:+.2f}%)" + (f" · RSI {r:.0f}" if r is not None else "")
+            text = cap + "\n" + "\n".join(f"• {e}" for e in ev)   # 차트를 못 만들었을 때만 글로 설명
             img = None
             try:
                 img = chart(a, ix["name"], rule["mas"], f"/tmp/ma_{mkt}_{len(blocks)}.png")
             except Exception as e:  # noqa: BLE001
                 print(f"차트 실패: {e}", file=sys.stderr)
-            blocks.append((text, img))
+            blocks.append((cap, text, img))
     save_state("ma_alert", st)
     if fails and len(fails) == len(indices):
         notify_error_once(f"이평선 알림({mkt})", " / ".join(fails))
@@ -180,10 +208,10 @@ def main():
         mas = "·".join(str(n) for n in rule["mas"])
         head = f"📏 <b>{'국내' if mkt == 'kr' else '미국'} 지수 이평선</b> ({day[5:].replace('-', '/')}, {mas}일선)"
         send_message(head)
-        for text, img in blocks:  # 지수마다 차트 사진 + 설명
+        for cap, text, img in blocks:  # 지수마다 차트 사진 (설명 글 없이 지수·등락·RSI만)
             if img:
                 try:
-                    send_photo(img, caption=text)
+                    send_photo(img, caption=cap)
                     continue
                 except Exception as e:  # noqa: BLE001
                     print(f"사진 전송 실패: {e}", file=sys.stderr)
