@@ -939,6 +939,18 @@
       "company": "Google",
       "occasion": "은행 컨소시엄, 블랙스톤-알파벳 합작 AI 칩 220억 달러 금융 준비 보도",
       "key": "googlbxstockinfocusbankingconsortiumreportedlylinesup22baich"
+    },
+    {
+      "date": "2026-12-24",
+      "company": "SpaceX",
+      "occasion": "스페이스X 2027년 엔비디아 칩 2,500억 달러 구매 계획, 자금 조달 불확실 보도",
+      "key": "spacexcouldspend250billiononnvidiachipsin2027morethannvidias"
+    },
+    {
+      "date": "2026-12-24",
+      "company": "OpenAI",
+      "occasion": "OpenAI 2027년 컴퓨팅 비용 900억 달러, IPO 압박 보도",
+      "key": "a90billioncomputingbillcouldpushopenaiintoitsipo"
     }
   ]
 }
