@@ -456,15 +456,32 @@ def synthesize(prices, arts, calls, stocks_, prev, model, names):
         c_lines.append(f"[C{j + 1}] {names.get(c['ticker'], c['ticker'])}({c['ticker']}) {c['q']} 콜 (콜 날짜 {c['date']}, 근거 표기 예: [{c['date'][:4]}년 {int(c['date'][5:7])}월 콜])"
                        f"{' ← 지난 정리 이후 새 콜' if c.get('new') else ''}\n{pts}")
     s_lines = [f"{s['t']} {s['name']}({s['group']}): 2주 {s['w2']:+.1f}%, 연초 {s['ytd']:+.1f}%" for s in stocks_]
-    prompt = ("# 가격표 (야후 선물 종가)\n" + "\n".join(p_lines) +
-              "\n\n# 관련 기업 주가\n" + "\n".join(s_lines) +
-              "\n\n# 최근 2주 기사\n" + "\n\n".join(a_lines) +
-              "\n\n# 관련 기업 최근 어닝콜 업황 발언\n" + "\n\n".join(c_lines) +
-              ("\n\n# 2주 전 정리의 요점 (달라진 점 비교용)\n" + prev if prev else "") +
-              "\n\n위 자료로 격주 원자재·경기 업황 정리를 작성하라. sections는 " + ", ".join(TOPICS) +
-              " 순서로 모두 넣고, 섹션마다 key_change, supply, demand, flows, cost, up, down, unknowns, signposts를 채워라. "
-              "원인 단정·전망·해석 없이, 사실과 그 맥락(규모·이전 대비 변화·수급상 위치)으로만.")
-    return ask_claude_schema(prompt, OUT_SCHEMA, system=SYSTEM, max_tokens=14000, model=model, name="report")
+    material = ("# 가격표 (야후 선물 종가)\n" + "\n".join(p_lines) +
+                "\n\n# 관련 기업 주가\n" + "\n".join(s_lines) +
+                "\n\n# 최근 2주 기사\n" + "\n\n".join(a_lines) +
+                "\n\n# 관련 기업 최근 어닝콜 업황 발언\n" + "\n\n".join(c_lines) +
+                ("\n\n# 2주 전 정리의 요점 (달라진 점 비교용)\n" + prev if prev else ""))
+    rule = "원인 단정·전망·해석 없이, 사실과 그 맥락(규모·이전 대비 변화·수급상 위치)으로만."
+    # 한 번에 다 쓰면 응답 한도(3.2만 토큰)를 넘어 잘림 → 요약 1번 + 업종 묶음 3번으로 나눠 씀
+    head_schema = {"type": "object", "properties": {k: v for k, v in OUT_SCHEMA["properties"].items() if k != "sections"},
+                   "required": ["headline"]}
+    rep = ask_claude_schema(material + "\n\n위 자료로 격주 원자재·경기 정리의 요약 부분(headline, macro, indicators, changes, watch)만 작성하라. "
+                            "업종별 세부는 따로 쓰니 넣지 마라. " + rule,
+                            head_schema, system=SYSTEM, max_tokens=8000, model=model, name="summary")
+    sec_schema = {"type": "object", "properties": {"sections": OUT_SCHEMA["properties"]["sections"]}, "required": ["sections"]}
+    rep["sections"] = []
+    for group in (TOPICS[0:3], TOPICS[3:6], TOPICS[6:]):
+        try:
+            part = ask_claude_schema(
+                material + f"\n\n위 자료로 다음 업종의 세부만 작성하라: {', '.join(group)} (이 순서, 이 업종들만). "
+                "섹션마다 key_change, supply, demand, flows, cost, up, down, unknowns, signposts를 채우되, "
+                "각 목록은 중요한 것만 최대 4개, 항목은 1~2문장으로 간결하게. " + rule,
+                sec_schema, system=SYSTEM, max_tokens=12000, model=model, name="sections")
+            rep["sections"] += [x for x in part.get("sections", []) if isinstance(x, dict) and x.get("title") in group]
+        except Exception as e:  # noqa: BLE001 — 한 묶음이 실패해도 나머지는 보냄
+            print(f"업종 묶음 {group} 실패: {e}", file=sys.stderr)
+            rep["sections"] += [{"title": t, "key_change": "이번 정리에서 이 업종은 작성에 실패했어요 (다음 정리 때 다시)."} for t in group]
+    return rep
 
 
 def ref_links(refs, arts, calls, names):
