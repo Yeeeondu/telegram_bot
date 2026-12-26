@@ -376,6 +376,11 @@ earnings:
 # ---------- 유튜브 주간 요약 (블로거 6명 관심사 기준) ----------
 youtube:
   per_week: 10       # 최대 개수 (주제가 겹치지 않게, 좋은 게 적으면 그보다 적게)
+  user_interests: [AI·데이터센터 투자와 수요, 반도체·AI 칩, 전력·에너지 인프라, 원자재 수급, 거시경제·금리·채권·신용, 대형 투자자·운용사의 시장 시각, 빅테크 전략]   # 블로거 관심사 밖이어도 이 주제면 고려
+  feedback:          # 사용자가 직접 평가한 영상 (고를 때 참고)
+    good: ["젠슨 황(엔비디아) 인터뷰", "일론 머스크 인터뷰", "오크트리(하워드 막스 등) 인터뷰", "블랙록 글로벌 채권 CIO 릭 리더 인터뷰",
+           "더블라인 제프리 군들락 인터뷰", "세미애널리시스(SemiAnalysis) 분석"]
+    bad: ["AI Frontier Korea 노정석 (개인 의견 채널)", "Axelera AI 같은 소형 스타트업 대표 인터뷰 (기업가치 약 12억 달러)"]
   query_model: claude-haiku-5-5
   # 매주 새 영상을 확인할 채널 (@핸들). 틀린 핸들은 건너뜀
   channels: ["@BG2Pod", "@DwarkeshPatel", "@joincolossus", "@a16z", "@NoPriorsPodcast", "@AcquiredFM",
