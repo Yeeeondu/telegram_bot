@@ -1,163 +1,175 @@
 {
   "profile": {
-    "shift": "관심은 'AI 하드웨어 급락 이후 자금조달 고리가 실제로 깨지는지'(엔비디아 순환금융, 네오클라우드 신용, 젠슨 황 수사·청문회)와 '워시 연준의 연속 금리 인상'으로 모이고 있다. 한편 토큰 가격 하락은 기업용 AI 지출 재가속 여부(Citadel·Ramp)로, 메모리 슈퍼사이클 균열은 2027년 수요 하방 논쟁으로, 중동·러시아발 공급 쇼크는 비축유 재충전과 탱커 신조 공급 압박으로 이어진다. 버핏 별세 이후에는 가치투자 회고와 승계를 다루는 글이 많아졌고, 다음 단계는 지출 재가속 지표, 앤트로픽 상장 이후 수익성, 1월 FOMC 인상 경로, 메모리 계약가, 원유 재고와 비축유 수요 같은 선행 지표 확인이다.",
+    "shift": "관심은 AI 하드웨어 급락 이후 '자금조달 고리와 감가상각이 버티는가'(엔비디아 수사, 네오클라우드 신용, 기업용 AI 지출 재가속)와 '워시 연준의 매파 기조와 인플레이션 재확산'으로 모이고 있다. 에너지 쪽은 호르무즈·러시아 정유시설 타격 이후 비축유 재충전과 메모리 장기계약(LTA 7년)처럼 공급 부족이 구조화되는 신호를 추적하는 방향으로 옮겨가고 있다. 버핏 별세를 계기로 가치투자 회고와 승계, 의사결정·확률적 사고 같은 메타 주제와, AI 확산이 일자리·교육·안전에 미치는 영향을 다루는 글도 늘고 있다.",
     "by_blog": {
-      "dhgusdnd44": "토큰 가격 84% 하락의 요인 분해(캐싱·오픈소스·입력 토큰 비중)와 AI Capex 증가율 둔화, 엔비디아 7천억 달러 투자 약정, 네오클라우드 취약성으로 관심이 옮겨 갔다. 다음에는 신용 균열의 실제 신호(CDS·공사 중단), 중국 칩 규제, 로봇 시리즈 후속편으로 확장될 가능성이 크다.",
-      "travelingcompanion": "AI·반도체보다 버핏이 존경한 경영자, 자본배분, 환율이 개별 기업 실적에 미치는 영향(삼양식품), IMAX 같은 영업레버리지 기업 스터디로 이동했다. 앞으로는 버크셔 승계와 가치투자 회고, 환율 하락기 수출주 실적, 소비재·콘텐츠 기업의 사이클 점검이 이어질 것이다.",
-      "mech05": "AI의 경제적 파급 효과를 한국은행 통계, 딥마인드의 '인지 산업화', 에이전트 병목, 문체 기반 저자 특정(익명성 붕괴), GLP-1 나비효과 순으로 다루고 있다. 앤트로픽 상장 이후 칩 대체 가능성(CUDA 해자)과 수익성 검증, AI 생산성 통계 괴리, AI 신약·보안 파급이 다음 주제가 될 것이다.",
-      "ironbed2": "엔비디아 대장주 시대의 종말, 젠슨 황 수사 리스크, 워시 연준의 매파 기조와 연속 인상에 대한 비관적 시각이 중심이다. 동시에 매수 시점 판단, 코스닥 정책 회의론, 자본시장 대전환위원회 수혜주(공개매수·지배구조 이슈)로 관심이 번지고 있다.",
-      "lollapalooza-": "버핏 추모(리 루, 토드 콤스)와 가치투자 방법론, 앤트로픽 CEO 인터뷰, AWS CEO의 Trainium과 CUDA 해자 논의, 피클 같은 에이전트 스타트업 인터뷰를 요약하고 있다. 앞으로도 대가·경영진 인터뷰 위주로, 자본배분·AI 컴퓨트 경쟁·에이전트 위임 경제 관련 영상이 늘어날 것이다.",
-      "rnjs1016k": "원유 쪽은 공급 쇼크(IEA 2027 공급 34% 하향), OPEC의 과잉공급 부정, 비축유 재충전 수요가 유가 하방을 막는다는 논리, 미국 리그 카운트와 VLCC 신조 공급 압박으로 나뉘어 이어진다. 삼성전자 텍사스·평택 투자와 메모리 가격 균열, 한국 금융권 해킹 이슈도 새로 섞이고 있다.",
-      "opushk": "Citadel Securities 코멘터리를 통해 기업용 AI 지출의 재가속, 토큰 가격 반등, 12월 FOMC 인상과 2027년 점도표 두 차례 인상 전망을 추적한다. 맥도날드 가맹점주 수익성 같은 프랜차이즈 단위경제 분석도 있다. 다음에는 인상 이후 FOMC 반응, Ramp 지출 데이터, 컴퓨트 현물가격 지표를 후속으로 다룰 가능성이 높다.",
-      "poly1575": "시스템 사고, 베이즈식 확률 판단, 융의 집단무의식 같은 인문 독서와 함께, 현재를 20세기 장기 약세장 초입에 견주는 시리즈가 중심이다. 기업이익의 GDP 비중 정점, 금리와 밸류에이션, AI 생산성 혁신 여부가 약세장 지속을 가르는 변수라는 논지가 이어질 것이다."
+      "dhgusdnd44": "AI 하이퍼스케일러의 감가상각 리스크와 토큰 가격 하락 해부에서, 해석 가능성·AI 안전 인력 이탈, 스마트글래스 같은 차세대 기기와 로봇 산업, 한국 재정·한은 정책으로 관심이 넓어지고 있다. 다음에는 로봇 부품 밸류체인과 내년 AI 아이디어(디바이스·에이전트)를 데이터로 점검할 가능성이 크다.",
+      "travelingcompanion": "버핏 별세 이후 경영자 평가와 가치투자 회고로 무게가 옮겨갔고, 삼양식품·IMAX 같은 개별 기업을 환율과 영업레버리지 관점에서 정밀하게 분석하고 있다. 다음에는 환율 하락기의 수출 소비재 실적, 대작 영화 라인업, 버크셔 승계 이후의 자본배분을 다룰 가능성이 높다.",
+      "mech05": "AI가 일자리·교육·익명성·생산성에 미치는 사회적 파급과, 인지 산업화처럼 AI가 더 똑똑해지지 않아도 세상이 바뀐다는 논의에 집중하고 있다. 한국은행 생산성 통계, 앤트로픽 상장과 연산 경쟁, GLP-1 같은 헬스 파급효과가 다음 글의 후보다.",
+      "ironbed2": "엔비디아·젠슨 황의 수사 및 청문회 리스크, 워시 연준의 연속 금리 인상, 추론칩 경쟁에 따른 엔비디아 독점 약화에 초점을 두고 비관적 분석을 쓰고 있다. 동시에 코스닥·자본시장 대전환위원회 수혜주와 사모펀드 공개매수 같은 국내 지배구조 테마로 매수 시점을 찾고 있다.",
+      "rnjs1016k": "이란 전쟁과 러시아 정유시설 타격에 따른 원유 현물 프리미엄, 비축유 재충전, 공급 다변화를 큰 축으로 본다. 여기에 메모리 LTA 7년 연장, 삼성 팹 투자, 데이터센터 전력(가스·송전망)과 미국 인플레이션 재확산을 연결해 후속 글을 쓸 가능성이 높다.",
+      "lollapalooza-": "a16z의 2027 물리 AI, SemiAnalysis의 데이터센터 50GW 전망, 아모데이 인터뷰, Stratechery AWS 인터뷰 등 AI 인프라·모델 기업의 2027년 지도를 정리하고 있다. 한편 토드 콤스, 리 루의 버핏 회고처럼 투자 대가의 정성적 판단 프레임도 함께 다룬다.",
+      "opushk": "Citadel의 시각 전환(기업용 AI 지출 재가속, 토큰 가격 반등)과 미국 주식시장의 소유 구조 변화(가계·ETF 중심)를 추적한다. 맥도날드 가맹점주 사례처럼 본사와 점주의 수익 배분을 따지는 기업 분석도 병행하고 있다. 다음에는 Ramp 지출 지표, 한계 매수자, 컴퓨트 가격 같은 선행 지표를 더 볼 것이다.",
+      "poly1575": "시스템 사고, 베이즈 확률 사고, 융의 집단무의식처럼 투자 의사결정의 틀과 인간 심리를 다루는 독서 정리형 글이 중심이다. 버블과 역사적 밸류에이션 판단, 군중심리, ESG·시스템 구조를 연결한 후속 글을 쓸 가능성이 높다."
     },
     "themes": [
-      "엔비디아 순환금융과 네오클라우드 신용 균열",
-      "AI Capex 증가율 둔화와 기업용 AI 지출 재가속 여부",
-      "토큰 가격 하락과 모델 기업 수익성·ARR",
-      "젠슨 황 수사·청문회와 대중국 칩 규제",
-      "워시 연준의 연속 금리 인상과 점도표",
-      "앤트로픽 상장 이후 컴퓨트 대체성(CUDA 해자 약화)",
+      "엔비디아 수사·청문회와 AI 칩 독점 약화",
+      "하이퍼스케일러 감가상각과 capex 대비 이익률 압박",
+      "기업용 AI 지출 재가속(Ramp)과 토큰·컴퓨트 가격",
+      "워시 연준의 연속 금리 인상과 기업 가격 인상(인플레이션 3%)",
+      "원유 현물 프리미엄·비축유 재충전·러시아 정유 타격",
+      "메모리 LTA 7년 연장과 삼성 텍사스·평택 투자",
+      "데이터센터 전력 병목과 천연가스·송전망",
+      "앤트로픽 상장과 AI 안전·해석 가능성 인력 이탈",
       "AI 생산성 통계 괴리와 에이전트 위임 경제",
-      "메모리 계약가 하락과 2027 수요 하방",
-      "중동·러시아 원유 공급 쇼크, 비축유 재충전, VLCC 신조 공급",
-      "삼성전자 미국·평택 투자 확대와 주주환원",
-      "버핏 별세 이후 버크셔 승계와 가치투자 회고",
-      "코스닥 활성화·자본시장 대전환위원회와 지배구조 개선 수혜",
-      "환율 변동이 수출 기업 실적에 미치는 영향",
-      "시장 이익 점유율 정점과 장기 약세장 유사성",
-      "AI 추론칩 경쟁과 엔비디아 독점 약화"
+      "자본시장 대전환위원회·코스닥 활성화와 공개매수",
+      "버핏 이후 가치투자 회고와 버크셔 승계",
+      "환율 하락기 수출 소비재 실적",
+      "미국 주식 소유 구조 변화와 한계 매수자",
+      "스마트글래스·로봇 등 AI 이후 신기기",
+      "확률적 사고·시스템 사고 기반 투자 판단"
     ],
     "next_topics": [
-      "엔비디아 투자 약정과 네오클라우드 CDS 스프레드의 실제 확대 여부",
-      "젠슨 황 청문회·기소 가능성과 엔비디아 경영 공백",
-      "1월 FOMC 인상 여부와 AI 버블 해소 시나리오",
-      "12월 기업용 AI 지출(Ramp)과 토큰 가격 반등의 지속성",
-      "앤트로픽 상장 후 첫 실적과 AMD·TPU·트레이니엄 컴퓨트 분산",
-      "메모리 계약가 하락 확산과 삼성·하이닉스 2027 실적 하방",
-      "삼성전자 텍사스 3개 팹과 평택 P5 트리플팹 CAPEX 파급(장비·소재주)",
-      "비축유 재충전 수요, IEA·OPEC 2027 전망 괴리, 유가 하방",
-      "VLCC 운임 정상화와 2027~29년 신조 인도 부담, 수에즈막스 강세",
-      "코스닥 정책 모멘텀과 대주주·일반주주 동일 대우 원칙 수혜 종목",
-      "버크셔 그레그 에이블 체제의 자본배분과 현금 활용",
-      "원화 강세기 수출 소비재 실적과 환헤지 전략",
-      "AI 에이전트 위임 경제와 개인 AI 중심 인터넷 플랫폼 재편",
-      "금융사 해킹과 양자 암호 위협에 따른 보안주 이슈",
-      "기업이익/GDP 비중 정점 논쟁과 1970년대형 약세장 비교"
+      "젠슨 황 청문회 일정과 엔비디아 수사 진행, 중국 우회 수출 기소",
+      "1월 FOMC 금리 인상 경로와 점도표",
+      "Ramp AI 지출 지수·토큰 가격 반등의 지속 여부",
+      "하이퍼스케일러 4Q 실적의 capex·감가상각 가이던스",
+      "메모리 4Q 실적과 LTA 선수금, 2027 수요 하방 논쟁",
+      "미국 SPR 재비축 속도와 2027 유가 하방, VLCC 운임",
+      "러시아 정유시설 타격 이후 원유·제품 수급",
+      "데이터센터 전력 조달(가스 발전·송전 대기)과 변압기 수주",
+      "앤트로픽 상장 일정·ARR와 AI 안전 인력 이동",
+      "코스닥 활성화 후속 정책과 지배구조 개선 수혜주",
+      "휴머노이드 로봇 부품(감속기·액추에이터)과 중국 로봇 기업",
+      "원화 강세가 삼양식품 등 수출 소비재 마진에 미치는 영향",
+      "버크셔 그렉 아벨 체제의 자본배분과 자사주 매입",
+      "맥도날드 점주 수익성과 프랜차이즈 본사·점주 이익 배분",
+      "AI 추론칩(TPU·Trainium) 경쟁과 컴퓨트 가격 하락"
     ],
     "favorite_sources": [
-      "OilPrice.com",
+      "WSJ (닉 티미라오스)",
+      "Financial Times",
       "Bloomberg",
-      "Citadel Securities Market Commentary",
-      "OpenRouter State of AI",
+      "OilPrice.com",
+      "서울경제",
+      "한국경제·조선일보·뉴시스·연합뉴스",
       "한국은행 보고서",
-      "X(트위터) 투자자·AI 연구자 스레드",
+      "Citadel Securities Market Commentary",
+      "SemiAnalysis",
+      "a16z",
+      "Stratechery (Ben Thompson)",
+      "Invest Like the Best",
+      "60 Minutes (Dario Amodei)",
+      "OpenRouter State of AI",
+      "DeepMind Institute·METR",
+      "aimatters.co.kr",
       "arXiv 논문",
-      "DeepMind Institute",
-      "Stratechery(Ben Thompson)",
-      "Invest Like The Best",
-      "60 Minutes(Dario Amodei)",
-      "언더스탠딩",
-      "Al Jazeera English(OPEC 인터뷰)",
-      "IEA 오일마켓리포트",
-      "블로터·전자신문·뉴시스·네이버 뉴스",
-      "메이킹알파(워런 버핏 영상)",
-      "버핏클럽 웹진",
-      "Wall Street Journal"
+      "메이킹알파 (유튜브)",
+      "X(트위터)의 AI 실무자 글",
+      "코인리더스"
     ],
     "queries": [
       {
-        "q": "엔비디아 순환금융",
+        "q": "스마트글래스 출시",
         "lang": "ko",
         "blog": "dhgusdnd44"
       },
       {
-        "q": "neocloud credit default swap",
+        "q": "hyperscaler depreciation capex",
         "lang": "en",
         "blog": "dhgusdnd44"
       },
       {
-        "q": "Nscale data center financing",
-        "lang": "en",
-        "blog": "dhgusdnd44"
-      },
-      {
-        "q": "휴머노이드 감속기 액추에이터",
+        "q": "휴머노이드 감속기",
         "lang": "ko",
         "blog": "dhgusdnd44"
       },
       {
-        "q": "hedge fund deleveraging AI stocks",
+        "q": "AI interpretability safety researchers",
         "lang": "en",
         "blog": "dhgusdnd44"
       },
       {
-        "q": "Nvidia China chip export rules",
+        "q": "한은 잉여금 서민금융",
+        "lang": "ko",
+        "blog": "dhgusdnd44"
+      },
+      {
+        "q": "hedge fund deleveraging",
         "lang": "en",
         "blog": "dhgusdnd44"
       },
       {
-        "q": "삼양식품 별도 영업이익",
+        "q": "삼양식품 4분기 실적",
         "lang": "ko",
         "blog": "travelingcompanion"
       },
       {
-        "q": "원달러 환율 수출주 실적",
+        "q": "원달러 환율 수출기업",
         "lang": "ko",
         "blog": "travelingcompanion"
       },
       {
-        "q": "Berkshire Greg Abel capital allocation",
+        "q": "IMAX box office 2027",
         "lang": "en",
         "blog": "travelingcompanion"
       },
       {
-        "q": "IMAX box office 2027 slate",
+        "q": "Greg Abel Berkshire",
         "lang": "en",
         "blog": "travelingcompanion"
       },
       {
-        "q": "삼성전자 주주환원",
+        "q": "버크셔 해서웨이 승계",
         "lang": "ko",
         "blog": "travelingcompanion"
       },
       {
-        "q": "에이피알 해외 매출",
+        "q": "에이피알 K뷰티 실적",
         "lang": "ko",
         "blog": "travelingcompanion"
       },
       {
-        "q": "Anthropic IPO first earnings",
+        "q": "Anthropic IPO",
         "lang": "en",
         "blog": "mech05"
       },
       {
-        "q": "앤트로픽 상장 수익성",
+        "q": "AI 생산성 통계",
         "lang": "ko",
         "blog": "mech05"
       },
       {
-        "q": "AI productivity statistics BLS",
+        "q": "AI authorship stylometry privacy",
         "lang": "en",
         "blog": "mech05"
       },
       {
-        "q": "AI 도입 생산성 한국은행",
+        "q": "GLP-1 경구 비만약",
         "lang": "ko",
         "blog": "mech05"
       },
       {
-        "q": "AMD Anthropic compute deal",
+        "q": "AI 교육 대입 변화",
+        "lang": "ko",
+        "blog": "mech05"
+      },
+      {
+        "q": "recursive self-improvement AI",
         "lang": "en",
         "blog": "mech05"
       },
       {
-        "q": "oral GLP-1 obesity pill",
-        "lang": "en",
-        "blog": "mech05"
+        "q": "젠슨 황 청문회",
+        "lang": "ko",
+        "blog": "ironbed2"
       },
       {
-        "q": "케빈 워시 금리 인상",
+        "q": "Nvidia chip smuggling indictment",
+        "lang": "en",
+        "blog": "ironbed2"
+      },
+      {
+        "q": "워시 연준 금리 인상",
         "lang": "ko",
         "blog": "ironbed2"
       },
@@ -167,57 +179,17 @@
         "blog": "ironbed2"
       },
       {
-        "q": "코스닥 활성화 정책",
-        "lang": "ko",
-        "blog": "ironbed2"
-      },
-      {
-        "q": "Nvidia congressional hearing Huang",
-        "lang": "en",
-        "blog": "ironbed2"
-      },
-      {
-        "q": "스틱인베스트먼트 공개매수",
-        "lang": "ko",
-        "blog": "ironbed2"
-      },
-      {
         "q": "AI 추론칩 팹리스",
         "lang": "ko",
         "blog": "ironbed2"
       },
       {
-        "q": "Todd Combs JPMorgan",
-        "lang": "en",
-        "blog": "lollapalooza-"
-      },
-      {
-        "q": "Li Lu Himalaya Capital",
-        "lang": "en",
-        "blog": "lollapalooza-"
-      },
-      {
-        "q": "AWS Trainium Matt Garman",
-        "lang": "en",
-        "blog": "lollapalooza-"
-      },
-      {
-        "q": "Altimeter Brad Gerstner AI",
-        "lang": "en",
-        "blog": "lollapalooza-"
-      },
-      {
-        "q": "Berkshire Hathaway succession",
-        "lang": "en",
-        "blog": "lollapalooza-"
-      },
-      {
-        "q": "AI 에이전트 스타트업 피클",
+        "q": "코스닥 활성화 정책",
         "lang": "ko",
-        "blog": "lollapalooza-"
+        "blog": "ironbed2"
       },
       {
-        "q": "OPEC 2027 oil surplus",
+        "q": "SPR refill 2027",
         "lang": "en",
         "blog": "rnjs1016k"
       },
@@ -227,47 +199,72 @@
         "blog": "rnjs1016k"
       },
       {
-        "q": "strategic petroleum reserve refill",
+        "q": "Russia refinery drone attack",
         "lang": "en",
         "blog": "rnjs1016k"
       },
       {
-        "q": "러시아 정유시설 드론 공격",
+        "q": "메모리 장기공급계약",
         "lang": "ko",
         "blog": "rnjs1016k"
       },
       {
-        "q": "DRAM 계약가격 하락",
+        "q": "data center natural gas power",
+        "lang": "en",
+        "blog": "rnjs1016k"
+      },
+      {
+        "q": "효성중공업 변압기 수주",
         "lang": "ko",
         "blog": "rnjs1016k"
       },
       {
-        "q": "Baker Hughes rig count",
+        "q": "SemiAnalysis neocloud financing",
         "lang": "en",
-        "blog": "rnjs1016k"
+        "blog": "lollapalooza-"
       },
       {
-        "q": "Samsung Taylor fab investment",
+        "q": "Trainium 3 demand",
         "lang": "en",
-        "blog": "rnjs1016k"
+        "blog": "lollapalooza-"
       },
       {
-        "q": "Citadel Securities Ramp AI spending",
+        "q": "a16z physical AI",
+        "lang": "en",
+        "blog": "lollapalooza-"
+      },
+      {
+        "q": "Todd Combs JPMorgan",
+        "lang": "en",
+        "blog": "lollapalooza-"
+      },
+      {
+        "q": "스페이스X 상장",
+        "lang": "ko",
+        "blog": "lollapalooza-"
+      },
+      {
+        "q": "Li Lu Himalaya Capital",
+        "lang": "en",
+        "blog": "lollapalooza-"
+      },
+      {
+        "q": "H100 rental price",
+        "lang": "en",
+        "blog": "lollapalooza-"
+      },
+      {
+        "q": "Ramp AI Index",
         "lang": "en",
         "blog": "opushk"
       },
       {
-        "q": "FOMC December rate hike",
-        "lang": "en",
-        "blog": "opushk"
-      },
-      {
-        "q": "점도표 2027 인상",
+        "q": "기업용 AI 지출",
         "lang": "ko",
         "blog": "opushk"
       },
       {
-        "q": "compute spot price GPU rental",
+        "q": "household equity allocation record",
         "lang": "en",
         "blog": "opushk"
       },
@@ -277,50 +274,63 @@
         "blog": "opushk"
       },
       {
-        "q": "core PCE inflation",
+        "q": "ETF inflows marginal buyer",
         "lang": "en",
         "blog": "opushk"
       },
       {
-        "q": "corporate profits share of GDP record",
+        "q": "AI inference efficiency chips",
+        "lang": "en",
+        "blog": "opushk"
+      },
+      {
+        "q": "Citadel Securities outlook 2027",
+        "lang": "en",
+        "blog": "opushk"
+      },
+      {
+        "q": "Superforecasting Tetlock",
         "lang": "en",
         "blog": "poly1575"
       },
       {
-        "q": "secular bear market",
-        "lang": "en",
-        "blog": "poly1575"
-      },
-      {
-        "q": "Shiller CAPE valuation",
-        "lang": "en",
-        "blog": "poly1575"
-      },
-      {
-        "q": "labor share of income",
-        "lang": "en",
-        "blog": "poly1575"
-      },
-      {
-        "q": "AI 생산성 금리 인하",
+        "q": "베이즈 추론 투자",
         "lang": "ko",
         "blog": "poly1575"
       },
       {
-        "q": "버핏 지표 과열",
+        "q": "stock market bubble valuation",
+        "lang": "en",
+        "blog": "poly1575"
+      },
+      {
+        "q": "시스템 사고 도넬라 메도즈",
         "lang": "ko",
+        "blog": "poly1575"
+      },
+      {
+        "q": "ESG 공시 의무화",
+        "lang": "ko",
+        "blog": "poly1575"
+      },
+      {
+        "q": "Howard Marks memo",
+        "lang": "en",
         "blog": "poly1575"
       }
     ],
-    "updated": "2026-12-20"
+    "updated": "2026-12-27"
   },
   "learned_links": [
     "http://creativecommons.org/licenses/by-nc-nd/2.0/kr/",
+    "https://aimatters.co.kr/news-report/67446/",
     "https://arstechnica.com/ai/2026/10/ai-coding-agents-generate-more-code-but-not-more-software/",
     "https://arxiv.org/abs/2611.26216",
     "https://biz.chosun.com/it-science/ict/2026/10/31/HUCCV4FEERBRTIOJXFCSK3HYQA/",
+    "https://heisenberg.kr/end-of-app-openai/",
     "https://hntrbrk.com/investigations/nvidia",
     "https://hyuni.substack.com/",
+    "https://image.yes24.com/goods/199833174/XL",
     "https://institute.deepmind.com/essays/what-comes-after-agi/",
     "https://jonghyun.me/2022/10/haechi/",
     "https://jonghyun.me/2023/04/tokyo-2023/",
@@ -329,15 +339,18 @@
     "https://jonghyun.me/2024/03/newyork/",
     "https://jonghyun.me/2025/10/essence-of-vc-2025/",
     "https://jonghyun.me/category/post/essay/",
+    "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#contents",
     "https://naver.me/xjYnqu0i",
     "https://oilprice.com/Energy/Crude-Oil/Standard-Chartered-Strategic-Stockpiling-Putting-a-Floor-Under-Oil-in-2027.html",
     "https://oilprice.com/Energy/Energy-General/US-Oil-Drilling-Inches-Up-Just-as-Prices-Crash.html",
+    "https://oilprice.com/Latest-Energy-News/World-News/Japans-Crude-Oil-Import-Prices-Soar-82-to-Record-High.html",
     "https://openrouter.ai/state-of-ai/2026#ch-3",
     "https://stratechery.com/2026/an-interview-with-aws-ceo-matt-garman-about-awss-past-and-future/",
     "https://stratechery.com/2026/obituaries/",
     "https://substack.com/home/post/p-224846409",
     "https://wanaen.com/irgc-two-vessels-catch-fire-after-striking-naval-mines-in-strait-of-hormuz/",
     "https://www.404media.co/the-code-is-already-copied-everywhere-the-ai-hacking-tool-causing-havoc-around-the-world-artex-github/",
+    "https://www.anthropic.com/research/economic-index-december-2026-report",
     "https://www.bloomberg.com/news/articles/2026-11-17/former-boj-chief-kuroda-sees-chance-of-rate-rising-above-neutral?cmpid",
     "https://www.bloomberg.com/news/articles/2026-11-17/former-boj-chief-kuroda-sees-chance-of-rate-rising-above-neutral?cmpid=BBD111726_NEF",
     "https://www.bloomberg.com/news/articles/2026-11-17/putin-s-war-on-ukraine-is-ravaging-a-generation-of-russian-men?cmpid",
@@ -347,32 +360,54 @@
     "https://www.bloomberg.com/news/articles/2026-12-03/bitcoin-falls-toward-56-000-as-crypto-remains-under-pressure?srnd",
     "https://www.bloomberg.com/news/articles/2026-12-03/bitcoin-falls-toward-56-000-as-crypto-remains-under-pressure?srnd=homepage-americas",
     "https://www.bloomberg.com/news/articles/2026-12-08/cracks-emerge-in-memory-supercycle-after-threats-to-ai-demand",
+    "https://www.bloomberg.com/news/articles/2026-12-21/amazon-nvidia-among-tech-firms-competing-to-hire-energy-experts-for-ai-boom",
+    "https://www.bloomberg.com/news/articles/2026-12-21/refinery-attacks-force-russia-to-cut-oil-output-to-23-year-low",
     "https://www.bloter.net/news/articleView.html?idxno",
     "https://www.bloter.net/news/articleView.html?idxno=681243",
     "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId",
     "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=10098322&menuNo=200433",
     "https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11066699&menuNo=200433",
     "https://www.buffettclub.co.kr/article-20261202-warren-buffett-passing/",
+    "https://www.chosun.com/economy/economy_general/2026/12/22/LANVEENUIRG2ZAMDMYY4MPMGGA/",
+    "https://www.chosun.com/economy/tech_it/2026/12/21/PUJYTGUFUJG2ZMNB5PWJWBPQW4/",
     "https://www.chosun.com/national/labor/2026/11/15/J2BRRAJ4RFGFHBZU4537ENJX3I/",
     "https://www.citadelsecurities.com/news-and-insights/global-macro-strategy/leaning-bull-ai-sh/",
     "https://www.citadelsecurities.com/news-and-insights/global-macro-strategy/locking-in-the-tightening/",
     "https://www.citadelsecurities.com/news-and-insights/global-macro-strategy/marking-to-mark-ai-t/",
     "https://www.citadelsecurities.com/news-and-insights/global-macro-strategy/what-happened-and-whai/",
     "https://www.citadelsecurities.com/news-and-insights/global-market-intelligence/december-technicals-are-healing/",
+    "https://www.citadelsecurities.com/news-and-insights/global-market-intelligence/who-owns-the-market-the-marginal-buyer-in-2027/",
+    "https://www.citadelsecurities.com/news-and-insights/macro-thoughts/2026-lessons-for-2027/",
     "https://www.citadelsecurities.com/news-and-insights/macro-thoughts/huang-out-to-dry/",
     "https://www.citadelsecurities.com/news-and-insights/macro-thoughts/the-view-from-the-valley/",
+    "https://www.coinreaders.com/279819",
     "https://www.etnews.com/20260719000064",
     "https://www.fisherinvestments.com/en-us/insights/market-commentary/taking-measure-of-the-us-market-correction",
+    "https://www.ft.com/content/26a14a5e-391c-460f-9630-49f12b07bd8d?syn-25a6b1a6",
+    "https://www.ft.com/content/26a14a5e-391c-460f-9630-49f12b07bd8d?syn-25a6b1a6=1",
+    "https://www.hankyung.com/article/202612049965i",
     "https://www.iea.org/reports/oil-market-report-december-2026?utm_",
+    "https://www.joongang.co.kr/article/25489326",
     "https://www.newsis.com/view/NISX20261204_0003895931",
+    "https://www.newsis.com/view/NISX20261222_0003918597",
     "https://www.reuters.com/world/middle-east/yemens-houthis-say-they-attacked-saudi-oil-refinery-riyadh-financial-district-2026-11-25/",
     "https://www.reuters.com/world/middle-east/yemens-houthis-threaten-target-jeddah-other-saudi-red-sea-ports-2026-11-25/",
+    "https://www.sciencedirect.com/science/article/abs/pii/S154461232601295X?via%3Dihub",
     "https://www.sec.gov/Archives/edgar/data/1451505/000110465926133435/tm2630816d3_8k.htm",
+    "https://www.sedaily.com/article/20130359?ref",
+    "https://www.sedaily.com/article/20130359?ref=newsstand",
+    "https://www.sedaily.com/article/20130367?ref",
+    "https://www.sedaily.com/article/20130367?ref=newsstand",
     "https://www.seoul.co.kr/news/politics/2026/11/28/20261128500012?wlog_tag3",
     "https://www.seoul.co.kr/news/politics/2026/11/28/20261128500012?wlog_tag3=naver",
+    "https://www.technologyreview.com/2026/02/27/1133624/ai-is-rewiring-how-the-worlds-best-go-players-think/amp/",
+    "https://www.wsj.com/business/corporate-america-keeps-raising-pricesand-customers-are-paying-e4816587?st",
+    "https://www.wsj.com/business/corporate-america-keeps-raising-pricesand-customers-are-paying-e4816587?st=o1dPhh&reflink=desktopwebshare_permalink",
+    "https://www.yna.co.kr/view/AKR20261221048200009",
     "https://www.youtube.com/watch?v",
     "https://www.youtube.com/watch?v=0kFwIg3Q__4",
     "https://www.youtube.com/watch?v=6r3D-CMJkuI",
+    "https://www.youtube.com/watch?v=GYrXuzZLoP4",
     "https://www.youtube.com/watch?v=HqyLsIUowpM",
     "https://www.youtube.com/watch?v=I9TsMkMIRVw",
     "https://www.youtube.com/watch?v=JEWCK4Uatyc",
@@ -384,8 +419,10 @@
     "https://www.youtube.com/watch?v=YYp8i_GjTSA",
     "https://www.youtube.com/watch?v=ZEL0Oq-xnPI",
     "https://www.youtube.com/watch?v=_z0eTfqzTpk",
+    "https://www.youtube.com/watch?v=ak0hRffAS_0",
     "https://www.youtube.com/watch?v=d8QsrmlH_Vg",
     "https://www.youtube.com/watch?v=drOg1MMECHI",
+    "https://www.youtube.com/watch?v=hEz1-arMuEs",
     "https://www.youtube.com/watch?v=i-dwTuumiPA",
     "https://www.youtube.com/watch?v=x-KnsdKWNpQ",
     "https://www.youtube.com/watch?v=yQJMe2dhV7o",
