@@ -936,8 +936,15 @@
       "key": "imadeopenaiassidehustleelonmuskdaresrivalaicompaniestobuilda",
       "occasion": "Grok의 ChatGPT·Claude 추격과 경쟁 AI 기업에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "\"OpenAI는 부업으로 만들었다\"며, 경쟁 AI 기업들이 SpaceX나 테슬라 같은 회사를 또 만들어 보라고 도발했다."
+    },
+    {
+      "date": "2026-12-27",
+      "person": "일론 머스크",
+      "key": "muskspacexsaiis12theageofanthropicanthropicbrieflypassedspac",
+      "occasion": "Grok 4.8과 경쟁 AI 모델 비교에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "SpaceX의 AI는 Anthropic보다 역사가 절반 수준이라고 말하며, Anthropic이 한때 SpaceX를 앞질렀다고 인정했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-26T22:01:11.073072+00:00"
+  "last_run": "2026-12-27T22:01:00.777979+00:00"
 }
