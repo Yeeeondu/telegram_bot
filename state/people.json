@@ -943,8 +943,29 @@
       "key": "muskspacexsaiis12theageofanthropicanthropicbrieflypassedspac",
       "occasion": "Grok 4.8과 경쟁 AI 모델 비교에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "SpaceX의 AI는 Anthropic보다 역사가 절반 수준이라고 말하며, Anthropic이 한때 SpaceX를 앞질렀다고 인정했다."
+    },
+    {
+      "date": "2026-12-28",
+      "person": "켄 그리핀",
+      "key": "citadelceokengriffinsaysaiisalmostcertainlyabubblebuthisregr",
+      "occasion": "켄 그리핀 본인의 AI 버블 관련 발언(기사에서 직접 인용, 자리는 불명확)",
+      "remark": "AI는 '거의 확실히' 버블이지만, 지난 버블 때 가장 후회되는 일은 아마존 주식을 판 것이라고 말했다."
+    },
+    {
+      "date": "2026-12-28",
+      "person": "일론 머스크",
+      "key": "muskaisintelligencedensitypotentialisvastlygreaterthatmakess",
+      "occasion": "AI 지능 밀도에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "AI의 '지능 밀도 잠재력은 훨씬 더 크다'고 말했다."
+    },
+    {
+      "date": "2026-12-28",
+      "person": "일론 머스크",
+      "key": "muskaislimitingfactorisfundamentallyelectricpowerthatsgoodne",
+      "occasion": "AI의 제약 요인에 대한 머스크 본인의 공개 발언(SNS 글 또는 인터뷰로 추정)",
+      "remark": "AI의 한계 요인은 '근본적으로 전력'이라고 말했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-27T22:01:00.777979+00:00"
+  "last_run": "2026-12-28T22:01:12.673661+00:00"
 }
