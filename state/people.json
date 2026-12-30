@@ -978,8 +978,22 @@
       "key": "elonmuskurgespeopletotriplecheckmedicalresultswithaibecaused",
       "occasion": "12월 말 AI 의료 결과 재확인에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "\"의사들이 자주 틀린다\"며 의료 결과를 AI로 세 번 확인하라고 권했다."
+    },
+    {
+      "date": "2026-12-30",
+      "person": "빌 애크먼",
+      "key": "wehaveamassiveglobalcybersecurityproblembillackmanwarnsofaip",
+      "occasion": "12월 애크먼 본인의 X(SNS) 글: AI 기반 해킹 위협과 CISO들의 방어 전략 공유 촉구",
+      "remark": "\"우리는 거대한 글로벌 사이버 보안 문제를 안고 있다\"며, AI가 단독 해커에게도 국가 수준의 능력을 줬으니 보안 책임자들이 최선의 방어책을 공유해야 한다고 말했다."
+    },
+    {
+      "date": "2026-12-30",
+      "person": "일론 머스크",
+      "key": "musksayshecutoffanthropicatspacexteslaovertainteddatadispute",
+      "occasion": "SpaceX·테슬라의 Anthropic 모델 접근 차단 관련 머스크 본인의 SNS 해명 글",
+      "remark": "Anthropic이 끊은 게 아니라 자신이 '오염된 데이터(tainted data)' 문제로 차단했다고 밝혔다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-29T22:01:33.019668+00:00"
+  "last_run": "2026-12-30T22:01:27.286059+00:00"
 }
