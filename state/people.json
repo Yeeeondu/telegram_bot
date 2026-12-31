@@ -992,8 +992,22 @@
       "key": "musksayshecutoffanthropicatspacexteslaovertainteddatadispute",
       "occasion": "SpaceX·테슬라의 Anthropic 모델 접근 차단 관련 머스크 본인의 SNS 해명 글",
       "remark": "Anthropic이 끊은 게 아니라 자신이 '오염된 데이터(tainted data)' 문제로 차단했다고 밝혔다."
+    },
+    {
+      "date": "2026-12-31",
+      "person": "빌 애크먼",
+      "key": "billackmansaysanthropicanddarioamodeineedtocomecleanonwhyhea",
+      "occasion": "Anthropic과 다리오 아모데이의 '스파이웨어' 의혹에 대한 애크먼 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "Anthropic과 아모데이가 이용자 컴퓨터에 스파이웨어를 심었다는 의혹에 대해 해명해야 한다고 말했다."
+    },
+    {
+      "date": "2026-12-31",
+      "person": "일론 머스크",
+      "key": "elonmusksaystheyarenotlabstheyareliterallyforprofitcorporati",
+      "occasion": "얀 르쿤과의 논쟁 중 AI 기업의 '랩(lab)' 호칭에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "\"그들은 연구소가 아니라 말 그대로 영리 기업\"이라며 AI 기업들이 스스로를 랩이라 부르는 것을 비판했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-30T22:01:27.286059+00:00"
+  "last_run": "2026-12-31T22:01:02.237413+00:00"
 }
