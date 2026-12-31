@@ -96,10 +96,10 @@ SYSTEM = """너는 기업 실적을 한국 개인투자자에게 정리해 주�
 - 전년 동기 대비(YoY), 직전 분기 대비(QoQ)는 자료에 있거나 계산 가능할 때 붙여라. bp는 %p로(110bp=1.1%p).
 - 금액 표기: 미국은 $35.44B·$120M 형식, 일본은 억엔(예: 1,215.5억엔), 중국·홍콩은 억위안.
 - 조정(Non-GAAP) 수치와 GAAP 수치를 구분해 표시하라.
-- 질의응답(qa)은 자료에 질의응답이 있을 때만 3~10개. 질문자 이름(소속)과 답변자 직책을 who에 적어라.
+- 질의응답(qa)이 이 정리의 가장 중요한 부분이다. 자료에 질의응답이 있으면 의미 있는 문답을 최대한 많이(보통 8~15개, 원문 문답 수만큼까지) 담아라. 질문자 이름(소속)과 답변자 직책을 who에 적어라.
   질문(q)과 답변(a)은 요약하거나 '~라고 했습니다/답했습니다' 식으로 옮겨 쓰지 말고, 원문에서 핵심 문장을 골라 그대로 직역하라.
   말한 사람의 1인칭 그대로("저희는 ~로 보고 있습니다", "~입니까?")여야 한다. 원문에 없는 말을 덧붙이지 말고,
-  문장을 건너뛴 곳은 '…'로 표시하라. 답변은 핵심 문장 2~5개 정도. 답을 피했으면 피한 그 말을 그대로 옮겨라.
+  문장을 건너뛴 곳은 '…'로 표시하라. 질문은 1~3문장, 답변은 핵심 문장 4~8개로 충분히 길게. 답을 피했으면 피한 그 말을 그대로 옮겨라.
   일본어·영어 원문 모두 같은 방식. 질의응답 자료가 없으면 빈 배열.
 - message(경영진 핵심 메시지)도 경영진 발언 원문에서 가장 중요한 1~3문장을 그대로 직역해 따옴표로 묶어라. 발언 원문이 없으면 자료 내용을 짧게 정리.
 - quality_score: 1~10. 예상치 대비 매출·이익, 가이던스 방향, 핵심 지표 추세, 이익률 변화를 종합한 실적의 질.
@@ -121,19 +121,107 @@ SCHEMA = {"type": "object", "properties": {
     "qa": {"type": "array", "items": {"type": "object", "properties": {
         "who": {"type": "string"}, "q": {"type": "string"}, "a": {"type": "string"}},
         "required": ["who", "q", "a"]}},
+    "kpi_values": {"type": "array", "items": {"type": "object", "properties": {
+        "metric": {"type": "string", "description": "지표 이름 (예: '분기 판매 대수', '유료 이용자 수', 'ARPU'). 기존 지표 목록이 주어지면 그 이름을 그대로"},
+        "value": {"type": "string", "description": "이번 분기 값과 단위 (예: '21.7만 대', '$27.15', '1.4백만 명')"}},
+        "required": ["metric", "value"]},
+        "description": "이 회사의 핵심 사업 지표(재무 숫자 말고 사업 KPI) 3~5개의 이번 분기 값"},
 }, "required": ["quarter", "about", "quality_score", "results", "message", "kpis", "guidance", "qa"]}
 
-def summarize(name, label, material, reaction_txt, model):
+def summarize(name, label, material, reaction_txt, model, metrics=None):
     prompt = (f"회사: {name} ({label})\n" + (f"발표 후 주가 반응: {reaction_txt}\n" if reaction_txt else "주가 반응: 아직 없음\n") +
+              (f"기존에 추적하는 핵심 지표(이 이름 그대로 kpi_values에): {', '.join(metrics)}\n" if metrics else "") +
               "\n" + material + "\n\n위 자료로 실적 정리를 작성하라.")
-    return ask_claude_schema(prompt, SCHEMA, system=SYSTEM, max_tokens=8000, model=model, name="report")
+    return ask_claude_schema(prompt, SCHEMA, system=SYSTEM, max_tokens=16000, model=model, name="report")
+
+
+# ───────────────────────── 핵심 지표 흐름 (과거 콜 원문에서) ─────────────────────────
+def qlabel(q):
+    """'Q3 2026' → '3Q26'."""
+    m = re.match(r"Q(\d) (\d{4})", q or "")
+    return f"{m.group(1)}Q{m.group(2)[2:]}" if m else (q or "")
+
+
+def qorder(lbl):
+    m = re.match(r"(\d)Q(\d\d)", lbl)
+    return (int(m.group(2)), int(m.group(1))) if m else (0, 0)
+
+
+def past_calls(st, tickers, months_back=27):
+    """모틀리풀 월별 목록에서 관심 회사들의 지난 2년여 원문 주소를 찾아 둠 (새 회사가 생기면 그 회사만 다시)."""
+    from earnings import BASE, get, months, parse_list
+    hi = st.setdefault("hist_index", {})
+    todo = [t for t in tickers if t not in hi]
+    if not todo:
+        return hi
+    start = (today().replace(day=1) - dt.timedelta(days=31 * months_back)).isoformat()
+    for y, m in months(start):
+        try:
+            for e in parse_list(get(f"{BASE}/sitemap/{y}/{m:02d}")):
+                if e["ticker"] in todo:
+                    hi.setdefault(e["ticker"], [])
+                    if e["url"] not in [x["url"] for x in hi[e["ticker"]]]:
+                        hi[e["ticker"]].append(e)
+        except Exception as err:  # noqa: BLE001
+            print(f"사이트맵 {y}-{m:02d} 실패: {err}", file=sys.stderr)
+        time.sleep(0.5)
+    for t in todo:
+        hi.setdefault(t, [])
+    return hi
+
+
+KPI_SCHEMA = {"type": "object", "properties": {"values": {"type": "array", "items": {"type": "object", "properties": {
+    "metric": {"type": "string"}, "value": {"type": "string"}}, "required": ["metric", "value"]}}}, "required": ["values"]}
+
+
+def backfill_kpis(st, ticker, metrics, current_url, limit=8):
+    """지난 분기 콜 원문(최대 8개)에서 같은 지표의 그 분기 값을 뽑아 기록 (회사당 한 번)."""
+    from earnings import read_transcript
+    kp = st.setdefault("kpi", {}).setdefault(ticker, {"vals": {}})
+    done = set(kp.setdefault("backfilled", []))
+    entries = sorted([e for e in past_calls(st, [ticker]).get(ticker, []) if e["url"] != current_url],
+                     key=lambda e: e["date"], reverse=True)[:limit]
+    for e in entries:
+        if e["url"] in done:
+            continue
+        try:
+            tr = read_transcript(e["url"])
+            body = "\n".join(f"{p['speaker']}: {p['text']}" for p in tr["paras"])[:45000]
+            res = ask_claude_schema(
+                f"{ticker} {e['q']} 어닝콜 원문이다. 아래 지표들의 '이 분기({e['q']})' 값을 원문에서 찾아라. "
+                "원문에 그 분기 값이 명시돼 있을 때만 (전년 비교용으로 언급된 다른 분기 값은 넣지 마라). 없으면 빼라.\n"
+                f"지표: {', '.join(metrics)}\n\n{body}",
+                KPI_SCHEMA, max_tokens=1500, model="claude-haiku-5-5", name="kpi")
+            for v in res.get("values", []):
+                if v.get("metric") in metrics and v.get("value"):
+                    kp["vals"].setdefault(v["metric"], {}).setdefault(qlabel(e["q"]), v["value"])
+        except Exception as err:  # noqa: BLE001
+            print(f"  지표 과거값 실패 {e['url']}: {err}", file=sys.stderr)
+        kp["backfilled"].append(e["url"])
+        save_state("watch_calls", st)
+
+
+def kpi_history(st, ticker, rep, q):
+    """이번 분기 값 기록 + '지표: 1Q25 x → … → 3Q26 y' 줄 만들기."""
+    kp = st.setdefault("kpi", {}).setdefault(ticker, {"vals": {}})
+    lbl = qlabel(q)
+    for v in rep.get("kpi_values") or []:
+        if isinstance(v, dict) and v.get("metric") and v.get("value"):
+            kp["vals"].setdefault(v["metric"], {})[lbl] = v["value"]
+    lines = []
+    for metric in [v["metric"] for v in rep.get("kpi_values") or [] if isinstance(v, dict) and v.get("metric")]:
+        hist = kp["vals"].get(metric, {})
+        qs = sorted(hist, key=qorder)[-8:]
+        if len(qs) >= 2:
+            lines.append(f"- {metric}: " + " → ".join(f"{k} {hist[k]}" for k in qs))
+    return lines
 
 
 def badge(s):
     return "🟢" if s >= 8 else "🟡" if s >= 5 else "🔴"
 
 
-def render(head, session, rep, reaction_txt, foot, links):
+def render(head, session, rep, reaction_txt, foot, links, history=None):
     b1 = [f"📊 <b>{html_escape(head)}</b> 실적발표 ({html_escape(rep.get('quarter', ''))})"]
     if session:
         b1.append(f"세션: {html_escape(session)}")
@@ -148,6 +236,8 @@ def render(head, session, rep, reaction_txt, foot, links):
     if foot:
         b1.append(f"<i>* {html_escape(foot)}</i>")
     b1 += ["", "🗣 <b>경영진 핵심 메시지</b>", html_escape(rep.get("message", "")), "", "🔥 <b>서프라이즈 & 핵심 KPI</b>"]
+    if history:
+        b1 += ["📈 <i>핵심 지표 흐름 (지난 콜 원문 기준)</i>"] + [html_escape(h) for h in history] + [""]
     b1 += [f"- {html_escape(k)}" for k in rep.get("kpis", [])]
     if rep.get("reaction_reason") and reaction_txt:
         b1.append(f"- 주가 반응 원인: {html_escape(rep['reaction_reason'])}")
@@ -295,10 +385,15 @@ def run_us(cfg, st, model):
             news = consensus_news(f"{c['en']} earnings revenue estimate", "en", call, hours=24 * 6)
             material = (f"# 나스닥(Zacks 기준) EPS 예상치 — 정의가 회사 조정 EPS와 다를 수 있으니 실제 EPS 값이 회사 발표와 맞을 때만 비교에 써라\n{eps_consensus(c['t'])}\n\n# 관련 기사(예상치 확인용)\n{news}\n\n"
                         f"# 실적 보도자료 (SEC 8-K)\n{pr or '(못 찾음)'}\n\n# 어닝콜 원문 ({call})\n{body}")
-            rep = summarize(c["name"], c["t"], material, rx, model)
+            metrics = list((st.get("kpi", {}).get(c["t"], {}).get("vals") or {}).keys()) or None
+            rep = summarize(c["name"], c["t"], material, rx, model, metrics)
+            names = [v["metric"] for v in rep.get("kpi_values") or [] if isinstance(v, dict) and v.get("metric")]
+            if names:
+                backfill_kpis(st, c["t"], names, e["url"])
+            history = kpi_history(st, c["t"], rep, e["q"])
             links = [("콜 원문", e["url"])] + ([("보도자료", pr_url)] if pr_url else [])
             blocks = render(f"{c['t']} {c['name']}", session, rep, rx,
-                            "컨센서스: 나스닥 EPS 예상치·기사 / 실적: 보도자료·콜 원문 LLM 추출", links)
+                            "컨센서스: 나스닥 EPS 예상치·기사 / 실적: 보도자료·콜 원문 LLM 추출", links, history)
             send_blocks(blocks, silent=first or e["date"] < (today() - dt.timedelta(days=5)).isoformat())
             sent[key] = today().isoformat()
             save_state("watch_calls", st)
