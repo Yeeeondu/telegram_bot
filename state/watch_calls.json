@@ -9,7 +9,10 @@
     "US:PLTR:Q3 2026": "2026-12-13",
     "US:NET:Q3 2026": "2026-12-16",
     "US:TTAN:Q3 2027": "2026-12-19",
-    "US:IOT:Q3 2027": "2026-12-19"
+    "US:IOT:Q3 2027": "2026-12-19",
+    "US:CVNA:Q3 2026": "2027-01-01",
+    "US:CARG:Q3 2026": "2027-01-01",
+    "US:XMTR:Q3 2026": "2027-01-01"
   },
   "fail": {
     "US:PINS:Q3 2026": 1,
@@ -22,5 +25,109 @@
   "jp_started": true,
   "hk_started": true,
   "retry_fail_v1": true,
-  "retry_fail_v2": true
+  "retry_fail_v2": true,
+  "kpi": {
+    "CVNA": {
+      "vals": {
+        "소매 판매 대수": {
+          "4Q25": "163,522대 (Q4 2025, 전년 대비 43% 증가, 사상 최대 분기)",
+          "3Q26": "217,385대 (YoY +39.4%)"
+        },
+        "도매 판매 대수": {
+          "3Q26": "111,119대 (YoY +38.3%)"
+        },
+        "소매 대당 매출": {
+          "3Q26": "$28,263 (YoY +10.3%)"
+        },
+        "소매 GPU / 총 GPU": {
+          "3Q26": "$3,556 / $6,997"
+        },
+        "연환산 판매 속도(run rate)": {
+          "3Q26": "87만 대 (중고차 시장 점유율 약 2%)"
+        }
+      },
+      "backfilled": [
+        "https://www.fool.com/earnings/call-transcripts/2026/02/23/carvana-cvna-q4-2025-earnings-call-transcript/",
+        "https://www.fool.com/earnings/call-transcripts/2025/10/29/carvana-cvna-q3-2025-earnings-call-transcript/"
+      ]
+    },
+    "CARG": {
+      "vals": {}
+    },
+    "XMTR": {
+      "vals": {
+        "활성 구매자 수": {
+          "2Q26": "89,557명 (Q2 2026, 전년 대비 20% 증가)",
+          "4Q25": "81,821명 (Q4 2025, 전년 대비 20% 증가)",
+          "3Q26": "93,812명 (YoY +20%)"
+        },
+        "분기 순증 구매자": {
+          "2Q26": "3,976명 (Q2 2026 순증 활성 구매자)",
+          "4Q25": "3,539명 (Q4 2025 순증 활성 구매자)",
+          "3Q26": "4,255명 (역대 최대)"
+        },
+        "연 $5만 이상 지출 계정 수": {
+          "2Q26": "2,039개 (Q2 2026, 전년 대비 23% 증가; 분기 순증 175개)",
+          "4Q25": "1,760개 (Q4 2025, LTM 지출 $50,000 이상, 전년 대비 18% 증가)",
+          "3Q26": "2,172개 (YoY +26%)"
+        },
+        "마켓플레이스 매출총이익률": {
+          "2Q26": "34.7% (Q2 2026, 전분기 대비 보합)",
+          "4Q25": "35.3% (Q4 2025, 전년 대비 80bp 증가)",
+          "3Q26": "36.0%"
+        },
+        "마켓플레이스 광고비 비중": {
+          "2Q26": "3.4% (마켓플레이스 매출 대비, Q2 2026 사상 최저)",
+          "4Q25": "5.2% (Q4 2025, 마켓플레이스 매출 대비, 전년 대비 40bp 감소)",
+          "3Q26": "마켓플레이스 매출의 3.0% (YoY -2.0%p)"
+        }
+      },
+      "backfilled": [
+        "https://www.fool.com/earnings/call-transcripts/2026/08/11/xometry-xmtr-q2-2026-earnings-call-transcript/",
+        "https://www.fool.com/earnings/call-transcripts/2026/02/24/xometry-xmtr-q4-2025-earnings-call-transcript/"
+      ]
+    }
+  },
+  "hist_index": {
+    "CVNA": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2025/10/29/carvana-cvna-q3-2025-earnings-call-transcript/",
+        "date": "2025-10-29",
+        "ticker": "CVNA",
+        "q": "Q3 2025"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/02/23/carvana-cvna-q4-2025-earnings-call-transcript/",
+        "date": "2026-02-23",
+        "ticker": "CVNA",
+        "q": "Q4 2025"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/10/29/carvana-cvna-q3-2026-earnings-call-transcript/",
+        "date": "2026-10-29",
+        "ticker": "CVNA",
+        "q": "Q3 2026"
+      }
+    ],
+    "XMTR": [
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/02/24/xometry-xmtr-q4-2025-earnings-call-transcript/",
+        "date": "2026-02-24",
+        "ticker": "XMTR",
+        "q": "Q4 2025"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/08/11/xometry-xmtr-q2-2026-earnings-call-transcript/",
+        "date": "2026-08-11",
+        "ticker": "XMTR",
+        "q": "Q2 2026"
+      },
+      {
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/11/03/xometry-xmtr-q3-2026-earnings-call-transcript/",
+        "date": "2026-11-03",
+        "ticker": "XMTR",
+        "q": "Q3 2026"
+      }
+    ]
+  }
 }
