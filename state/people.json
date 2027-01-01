@@ -1006,8 +1006,15 @@
       "key": "elonmusksaystheyarenotlabstheyareliterallyforprofitcorporati",
       "occasion": "얀 르쿤과의 논쟁 중 AI 기업의 '랩(lab)' 호칭에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
       "remark": "\"그들은 연구소가 아니라 말 그대로 영리 기업\"이라며 AI 기업들이 스스로를 랩이라 부르는 것을 비판했다."
+    },
+    {
+      "date": "2027-01-01",
+      "person": "일론 머스크",
+      "key": "elonmusksaysspacexwontlimititsnewgrokmodelwhenusedinrivalair",
+      "occasion": "Grok 5 출시 후 경쟁 AI 연구 사용 제한에 대한 머스크 본인의 공개 발언(SNS 글로 추정)",
+      "remark": "SpaceX의 새 Grok 모델은 경쟁사의 AI 연구에 쓰일 때도 제한하지 않는다고 말했다."
     }
   ],
   "citadel_seen": [],
-  "last_run": "2026-12-31T22:01:02.237413+00:00"
+  "last_run": "2027-01-01T22:01:04.463730+00:00"
 }
