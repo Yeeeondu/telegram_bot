@@ -969,6 +969,42 @@
       "company": "Oracle",
       "occasion": "디인포메이션: 오라클, OpenAI 자체 칩(Jalapeño) 구매용 브로드컴 차입 최대 157억~160억 달러",
       "key": "oracleborrowingupto16billiontobuyopenaisjalapeñochipstheinfo"
+    },
+    {
+      "date": "2027-01-01",
+      "company": "Nebius",
+      "occasion": "네비우스 씨티 35억 달러 확보 및 대형 자산담보대출 예고",
+      "key": "nebiussecures35bfromcitisayslargerassetbackedloansarestillah"
+    },
+    {
+      "date": "2027-01-01",
+      "company": "Nebius",
+      "occasion": "네비우스 부채 조달 계획 50억 달러로 확대 보도",
+      "key": "nebiusincreasesdebtraiseplanto5bneocloudoperatorreportedlybi"
+    },
+    {
+      "date": "2027-01-01",
+      "company": "SpaceX",
+      "occasion": "스페이스X 엔비디아 칩 구매용 400억 달러 조달 추진 보도",
+      "key": "spcxstockslipsafterhoursasspacexreportedlyseeks40bfornvidiac"
+    },
+    {
+      "date": "2027-01-01",
+      "company": "Anthropic",
+      "occasion": "브로드컴의 앤트로픽 컴퓨팅 확장용 600억 달러 AI 칩 금융 마련 보도",
+      "key": "broadcomreportedlylinesup60baichipfinancingasanthropicexpand"
+    },
+    {
+      "date": "2027-01-01",
+      "company": "OpenAI",
+      "occasion": "OpenAI 기업가치 1조 2,500억 달러에 150억 달러 조달 보도",
+      "key": "openaireportedlyraises15bat125trillionvaluation"
+    },
+    {
+      "date": "2027-01-01",
+      "company": "OpenAI",
+      "occasion": "OpenAI 200억 달러 조달 중 나머지 90억 달러 연말 시한 보도",
+      "key": "openais20braise11bin9bduebyyearend"
     }
   ]
 }
